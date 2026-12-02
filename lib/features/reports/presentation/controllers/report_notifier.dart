@@ -39,6 +39,10 @@ abstract class ReportState with _$ReportState {
     ReportPeriod.last6Months => t.reports.prev6Months,
     ReportPeriod.custom => t.reports.prevPeriod,
   };
+
+  /// The active period as a concrete start/end range, used to open the matching transactions.
+  (DateTime, DateTime) get dateRange =>
+      ReportAnalyticsService.dateRange(period, DateTime.now(), customDateStart, customDateEnd);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
