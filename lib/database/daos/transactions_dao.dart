@@ -226,11 +226,14 @@ class TransactionsDao extends DatabaseAccessor<AppDatabase> with _$TransactionsD
         }
       }
 
-      // Debt repayment tracking: reduce remaining amount on linked debt
+      // Debt repayment tracking: reduce remaining amount on linked debt.
+      // The initial disbursement transaction also carries the debt id, but it
+      // created the obligation: only transactions flowing the repayment
+      // direction may move remainingAmount.
       if (transactionHeader.debtId.present && transactionHeader.debtId.value != null) {
         final debtId = transactionHeader.debtId.value!;
         final debtRow = await (select(debts)..where((d) => d.id.equals(debtId))).getSingleOrNull();
-        if (debtRow != null) {
+        if (debtRow != null && _isRepayment(debtRow.type, typeStr)) {
           // Since repayment reduces the remaining amount:
           final newRemaining = (debtRow.remainingAmount - amount).clamp(0, debtRow.amount);
           final newStatus = newRemaining == 0 ? DebtStatus.paid : DebtStatus.active;
@@ -310,11 +313,12 @@ class TransactionsDao extends DatabaseAccessor<AppDatabase> with _$TransactionsD
         }
       }
 
-      // Revert debt repayment
+      // Revert debt repayment. As above, the disbursement transaction is not a
+      // repayment and must not inflate remainingAmount when it is deleted.
       if (tx.debtId != null) {
         final debtId = tx.debtId!;
         final debtRow = await (select(debts)..where((d) => d.id.equals(debtId))).getSingleOrNull();
-        if (debtRow != null) {
+        if (debtRow != null && _isRepayment(debtRow.type, typeStr)) {
           // Since repayment was deleted, we increase the remaining amount
           final newRemaining = (debtRow.remainingAmount + amount).clamp(0, debtRow.amount);
           final newStatus = newRemaining == 0 ? DebtStatus.paid : DebtStatus.active;
@@ -338,6 +342,16 @@ class TransactionsDao extends DatabaseAccessor<AppDatabase> with _$TransactionsD
       await deleteTransaction(headerStr);
       await insertTransactionWithItems(transactionHeader, items);
     });
+  }
+
+  /// Whether a transaction of [transactionType] repays a debt of [debtType]
+  /// (as opposed to the disbursement that created it).
+  ///
+  /// A debt (money borrowed) is repaid with an expense; a loan (money lent out)
+  /// is repaid with an income. The opposite direction is the disbursement.
+  bool _isRepayment(DebtType debtType, String transactionType) {
+    final repaymentType = debtType == DebtType.debt ? 'expense' : 'income';
+    return transactionType == repaymentType;
   }
 
   /// Deletes transactions older than [beforeDate] without altering current account balances.

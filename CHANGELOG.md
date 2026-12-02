@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Fixed editing the date of a debt's initial loan transaction marking the whole debt as paid, by no longer counting the disbursement transaction as a repayment.
+
 ## [v1.1.18] - 2026-10-31
 
 ### Fixed
