@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:poka_ce/features/goals/presentation/widgets/forms/fields/goal_auto_pocket_banner.dart';
 import 'package:poka_ce/i18n/strings.g.dart';

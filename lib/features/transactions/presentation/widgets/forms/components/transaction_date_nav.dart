@@ -2,9 +2,9 @@
 /// Allows stepping forward/backward or selecting a specific date.
 library;
 
-import 'package:flutter/material.dart';
 import 'package:forui/forui.dart';
 import 'package:forui_phosphor/forui_phosphor.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TransactionDateNav extends StatelessWidget {
   const new({

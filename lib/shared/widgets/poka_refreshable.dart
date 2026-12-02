@@ -18,8 +18,8 @@
 /// ```
 library;
 
-import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:poka_ce/app/providers/sync_refresh_provider.dart';
 
 /// A widget that wraps a scrollable [child] with a [RefreshIndicator].

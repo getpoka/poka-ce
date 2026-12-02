@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:poka_ce/theme/theme.dart';
 
 /// Wraps a list of pill chips in a horizontal scroll view, bleeding to the edges.

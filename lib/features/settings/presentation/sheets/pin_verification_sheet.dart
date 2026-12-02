@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:forui/forui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:poka_ce/features/settings/presentation/controllers/app_lock_controller.dart';
 import 'package:poka_ce/features/settings/presentation/widgets/pin_dots.dart';
 import 'package:poka_ce/i18n/strings.g.dart';

@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:forui_phosphor/forui_phosphor.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:poka_ce/features/settings/presentation/controllers/app_lock_controller.dart';
 import 'package:poka_ce/features/settings/presentation/sheets/pin_setup_sheet.dart';
 import 'package:poka_ce/features/settings/presentation/sheets/pin_verification_sheet.dart';
