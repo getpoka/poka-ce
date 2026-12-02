@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v1.1.19] - 2026-12-03
+
 ### Added
 - Tapping a top category in Reports now opens the matching transactions for the selected period.
 
