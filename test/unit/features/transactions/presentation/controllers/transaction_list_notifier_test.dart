@@ -150,6 +150,56 @@ void main() {
       expect(filtered.first.id, '1');
     });
 
+    test('applyReportFilter scopes by absolute range and category', () async {
+      stubWatch(const Success([]));
+      final container = createContainer();
+      await wait();
+
+      container
+          .read(transactionListNotifierProvider.notifier)
+          .applyReportFilter(
+            filter: const TransactionFilter(categoryIds: {'c1'}, types: {TransactionType.expense}),
+            startDate: DateTime(2026, 2, 1),
+            endDate: DateTime(2026, 4, 30, 23, 59, 59),
+          );
+      await wait();
+
+      final state = container.read(transactionListNotifierProvider);
+      expect(state.hasCustomRange, true);
+      expect(state.filter.categoryIds, {'c1'});
+      expect(state.filter.types, {TransactionType.expense});
+      expect(state.periodLabel, contains('2026'));
+
+      verify(
+        () => mockRepo.watchTransactions(
+          startDate: '2026-02-01T00:00:00',
+          endDate: '2026-04-30T23:59:59',
+          accountIds: const <String>{},
+          categoryIds: const {'c1'},
+          types: const {TransactionType.expense},
+        ),
+      ).called(1);
+    });
+
+    test('navigating after a report filter clears the absolute range', () async {
+      stubWatch(const Success([]));
+      final container = createContainer();
+      final notifier = container.read(transactionListNotifierProvider.notifier);
+      await wait();
+
+      notifier.applyReportFilter(
+        filter: const TransactionFilter(categoryIds: {'c1'}),
+        startDate: DateTime(2026, 2, 1),
+        endDate: DateTime(2026, 4, 30, 23, 59, 59),
+      );
+      await wait();
+      expect(container.read(transactionListNotifierProvider).hasCustomRange, true);
+
+      notifier.navigatePrev();
+      await wait();
+      expect(container.read(transactionListNotifierProvider).hasCustomRange, false);
+    });
+
     test('copyWith', () {
       final s = TransactionListState(transactions: const [], isLoading: false, focusedDate: DateTime.utc(2024, 1, 1));
       expect(s.copyWith(isLoading: true).isLoading, true);

@@ -62,7 +62,11 @@ class ReportCategoryItem {
     required this.amount,
     required this.ratio,
     required this.txCount,
+    this.categoryId,
   });
+
+  /// Category identifier, or null for aggregated buckets such as "Other".
+  final String? categoryId;
 
   final String name;
   final String color;
@@ -143,7 +147,7 @@ class ReportAnalyticsService {
     final now = DateTime.now();
 
     // ── Date range ────────────────────────────────────────────────────────────
-    final (DateTime start, DateTime end) = _dateRange(period, now, customStart, customEnd);
+    final (DateTime start, DateTime end) = dateRange(period, now, customStart, customEnd);
 
     // ── Previous period ───────────────────────────────────────────────────────
     final periodLength = end.difference(start);
@@ -210,6 +214,7 @@ class ReportAnalyticsService {
     final expCategoryList = categorySumsExpense.entries.map((e) {
       final cat = categoryMap[e.key];
       return ReportCategoryItem(
+        categoryId: e.key,
         name: cat?.name ?? 'Unknown',
         color: cat?.color ?? '#CCCCCC',
         amount: e.value,
@@ -223,6 +228,7 @@ class ReportAnalyticsService {
     final incCategoryList = categorySumsIncome.entries.map((e) {
       final cat = categoryMap[e.key];
       return ReportCategoryItem(
+        categoryId: e.key,
         name: cat?.name ?? 'Unknown',
         color: cat?.color ?? '#CCCCCC',
         amount: e.value,
@@ -253,12 +259,7 @@ class ReportAnalyticsService {
 
   // ── Helpers ─────────────────────────────────────────────────────────────────
 
-  static (DateTime, DateTime) _dateRange(
-    ReportPeriod period,
-    DateTime now,
-    DateTime? customStart,
-    DateTime? customEnd,
-  ) {
+  static (DateTime, DateTime) dateRange(ReportPeriod period, DateTime now, DateTime? customStart, DateTime? customEnd) {
     return switch (period) {
       ReportPeriod.thisMonth => (
         DateTime(now.year, now.month),

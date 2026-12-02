@@ -12,7 +12,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() => LocaleSettings.setLocaleSync(AppLocale.en));
 
-  Widget wrap(ReportCategoryItem item, {bool? isVisible, bool isBalanceVisible = true}) {
+  Widget wrap(ReportCategoryItem item, {bool? isVisible, bool isBalanceVisible = true, VoidCallback? onTap}) {
     return ProviderScope(
       overrides: [balanceVisibilityProvider.overrideWithValue(isBalanceVisible)],
       child: TranslationProvider(
@@ -21,7 +21,7 @@ void main() {
           home: Scaffold(
             body: Padding(
               padding: const EdgeInsets.all(16),
-              child: CategoryItemTile(item: item, rank: 1, isVisible: isVisible),
+              child: CategoryItemTile(item: item, rank: 1, isVisible: isVisible, onTap: onTap),
             ),
           ),
         ),
@@ -62,6 +62,24 @@ void main() {
 
       expect(find.text('Broken'), findsOneWidget);
       expect(find.text('100.0%'), findsOneWidget);
+    });
+
+    testWidgets('invokes onTap when the row is tapped', (tester) async {
+      var taps = 0;
+      final item = ReportCategoryItem(
+        categoryId: 'c1',
+        name: 'Food',
+        color: '#FF0000',
+        amount: 1500,
+        ratio: 0.5,
+        txCount: 3,
+      );
+      await tester.pumpWidget(wrap(item, onTap: () => taps++));
+
+      await tester.tap(find.text('Food'));
+      await tester.pump();
+
+      expect(taps, 1);
     });
   });
 }

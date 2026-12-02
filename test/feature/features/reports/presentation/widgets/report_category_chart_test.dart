@@ -13,7 +13,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() => LocaleSettings.setLocaleSync(AppLocale.en));
 
-  Widget wrap(ReportData data, {bool isBalanceVisible = true}) {
+  Widget wrap(ReportData data, {bool isBalanceVisible = true, void Function(ReportCategoryItem, bool)? onCategoryTap}) {
     return ProviderScope(
       overrides: [
         reportProvider.overrideWithValue(ReportState(isLoading: false, data: data)),
@@ -22,16 +22,19 @@ void main() {
       child: TranslationProvider(
         child: MaterialApp(
           builder: (context, child) => FTheme(data: lightTheme, child: child!),
-          home: const Scaffold(
-            body: SingleChildScrollView(padding: EdgeInsets.all(16), child: ReportCategoryChart()),
+          home: Scaffold(
+            body: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: ReportCategoryChart(onCategoryTap: onCategoryTap),
+            ),
           ),
         ),
       ),
     );
   }
 
-  ReportCategoryItem item(String name, String color, double amount, double ratio) =>
-      ReportCategoryItem(name: name, color: color, amount: amount, ratio: ratio, txCount: 1);
+  ReportCategoryItem item(String name, String color, double amount, double ratio, {String? categoryId}) =>
+      ReportCategoryItem(categoryId: categoryId, name: name, color: color, amount: amount, ratio: ratio, txCount: 1);
 
   group('ReportCategoryChart', () {
     testWidgets('shows no data when expense list is empty', (tester) async {
@@ -103,6 +106,49 @@ void main() {
 
       expect(find.text('Other'), findsWidgets);
       expect(find.text('F'), findsNothing);
+    });
+
+    testWidgets('invokes the host callback for a category row', (tester) async {
+      ReportCategoryItem? tapped;
+      bool? tappedIsExpense;
+      final data = ReportData(expenseCategoryItems: [item('Food', '#FF0000', 500, 1.0, categoryId: 'c1')]);
+      await tester.pumpWidget(
+        wrap(
+          data,
+          onCategoryTap: (item, isExpense) {
+            tapped = item;
+            tappedIsExpense = isExpense;
+          },
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Food').last);
+      await tester.pump();
+
+      expect(tapped?.categoryId, 'c1');
+      expect(tappedIsExpense, true);
+    });
+
+    testWidgets('does not invoke the callback for the aggregated Other row', (tester) async {
+      var taps = 0;
+      final data = ReportData(
+        expenseCategoryItems: [
+          item('A', '#FF0000', 100, 0.1, categoryId: 'c1'),
+          item('B', '#FF0000', 100, 0.1, categoryId: 'c2'),
+          item('C', '#FF0000', 100, 0.1, categoryId: 'c3'),
+          item('D', '#FF0000', 100, 0.1, categoryId: 'c4'),
+          item('E', '#FF0000', 100, 0.1, categoryId: 'c5'),
+          item('F', '#FF0000', 100, 0.1, categoryId: 'c6'),
+        ],
+      );
+      await tester.pumpWidget(wrap(data, onCategoryTap: (_, __) => taps++));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Other').last);
+      await tester.pump();
+
+      expect(taps, 0);
     });
 
     testWidgets('handles invalid hex color without crashing', (tester) async {

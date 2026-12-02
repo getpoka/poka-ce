@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:poka_ce/app/router/router.dart';
+import 'package:poka_ce/core/enums.dart';
 import 'package:poka_ce/features/reports/domain/services/report_analytics_service.dart';
 import 'package:poka_ce/features/reports/presentation/controllers/report_notifier.dart';
 import 'package:poka_ce/features/reports/presentation/widgets/category_item_tile.dart';
 import 'package:poka_ce/features/reports/presentation/widgets/charts/report_category_pie_chart.dart';
 import 'package:poka_ce/features/reports/presentation/widgets/charts/report_category_tab_toggle.dart';
+import 'package:poka_ce/features/transactions/presentation/controllers/transaction_list_notifier.dart';
 import 'package:poka_ce/i18n/strings.g.dart';
 import 'package:poka_ce/shared/widgets/poka_icon.dart';
 import 'package:poka_ce/theme/theme.dart';
@@ -13,7 +16,33 @@ import 'package:poka_ce/theme/theme.dart';
 /// Category breakdown card with Expense / Income tab toggle, donut chart, and ranked list.
 class ReportCategoryChart extends HookConsumerWidget {
   /// Creates a [ReportCategoryChart].
-  const new({super.key});
+  const new({this.onCategoryTap, super.key});
+
+  /// Optional host override for tapping a category.
+  ///
+  /// When null, the built-in transaction list is opened. Hosts with their own
+  /// transaction route (for example Poka PE) can supply their own navigation.
+  final void Function(ReportCategoryItem item, bool isExpense)? onCategoryTap;
+
+  /// Opens the transaction list scoped to [item]'s category and the active report period.
+  void _openCategoryTransactions(BuildContext context, WidgetRef ref, ReportCategoryItem item, bool isExpense) {
+    if (onCategoryTap != null) {
+      onCategoryTap!(item, isExpense);
+      return;
+    }
+    final (start, end) = ref.read(reportProvider).dateRange;
+    ref
+        .read(transactionListNotifierProvider.notifier)
+        .applyReportFilter(
+          filter: TransactionFilter(
+            categoryIds: {item.categoryId!},
+            types: isExpense ? {TransactionType.expense} : {TransactionType.income},
+          ),
+          startDate: start,
+          endDate: end,
+        );
+    const TransactionListRoute().push<void>(context);
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -106,7 +135,13 @@ class ReportCategoryChart extends HookConsumerWidget {
                         final item = displayItems[index];
                         return Padding(
                           padding: EdgeInsets.only(bottom: index < displayItems.length - 1 ? 10 : 0),
-                          child: CategoryItemTile(item: item, rank: index + 1),
+                          child: CategoryItemTile(
+                            item: item,
+                            rank: index + 1,
+                            onTap: item.categoryId == null
+                                ? null
+                                : () => _openCategoryTransactions(context, ref, item, isExpenseTab.value),
+                          ),
                         );
                       }),
                     ],

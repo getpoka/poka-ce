@@ -104,8 +104,10 @@ void main() {
       // sorted by amount descending
       expect(data.expenseCategoryItems[0].amount, 300.0);
       expect(data.expenseCategoryItems[0].name, 'Food');
+      expect(data.expenseCategoryItems[0].categoryId, 'c1');
 
       expect(data.expenseCategoryItems[1].amount, 200.0);
+      expect(data.expenseCategoryItems[1].categoryId, 'unknown');
 
       expect(data.budgetAllocation.need, 300.0);
       expect(data.budgetAllocation.want, 200.0);
