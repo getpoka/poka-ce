@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:poka_ce/app/providers/multi_currency_provider.dart';
 import 'package:poka_ce/app/providers/repository_providers.dart';
 import 'package:poka_ce/features/settings/presentation/controllers/settings_notifier.dart';

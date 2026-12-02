@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:forui/forui.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A compact, scaled-down [FSwitch] for use inside menu rows and tight layouts.
 ///

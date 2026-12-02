@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:forui/forui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:poka_ce/features/settings/presentation/widgets/sections/data_management_section.dart';
 import 'package:poka_ce/features/settings/presentation/widgets/sections/preferences_section.dart';
 import 'package:poka_ce/features/settings/presentation/widgets/sections/security_section.dart';

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:forui_phosphor/forui_phosphor.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:poka_ce/app/router/router.dart';
 import 'package:poka_ce/features/settings/presentation/widgets/settings_menu_item.dart';
 import 'package:poka_ce/features/settings/presentation/widgets/settings_menu_section.dart';

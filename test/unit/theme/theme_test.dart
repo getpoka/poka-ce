@@ -1,6 +1,6 @@
 import 'dart:ui' show Color, FontFeature;
 
-import 'package:flutter/material.dart' show FontWeight;
+import 'package:material_ui/material_ui.dart' show FontWeight;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:poka_ce/theme/theme.dart';
 

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:forui/forui.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Semantic typography roles extension for Poka CE.
 /// This maps semantic intent to the raw Forui typography scale, ensuring

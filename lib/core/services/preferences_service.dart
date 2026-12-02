@@ -31,7 +31,6 @@ class PreferencesService {
 
   /// Persists a boolean [value] for [key].
   // required by preferences library
-  // ignore: avoid_positional_boolean_parameters
   Future<void> saveBool(String key, bool value) async {
     await _prefs.setBool(key, value);
   }

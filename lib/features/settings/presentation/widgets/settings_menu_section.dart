@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:forui/forui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:poka_ce/shared/widgets/poka_section_label.dart';
 
 class SettingsMenuSection extends StatelessWidget {
