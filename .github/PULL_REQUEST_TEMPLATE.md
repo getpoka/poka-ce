@@ -30,7 +30,7 @@
 - [ ] `rune generate` — codegen up to date (if annotated files changed)
 - [ ] `rune test` — all tests pass
 - [ ] Every new `lib/` file has a matching `test/` file
-- [ ] Updated `CHANGELOG.md` under `[Unreleased]` (with `[internal]` prefix if internal only)
+- [ ] Updated `CHANGELOG.md` under `[Unreleased]` — every CE entry is public, no `[internal]` prefix
 - [ ] My commit messages follow the Conventional Commits format (`feat:`, `fix:`, `ui:`)
 
 ### Code Quality
