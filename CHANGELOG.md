@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v1.1.21] - 2026-12-05
+
+### Fixed
+- Fixed Android release builds failing during lint on JDK 17 by updating the Android Gradle Plugin to 9.3.2.
+
 ## [v1.1.20] - 2026-12-03
 
 ### Added
