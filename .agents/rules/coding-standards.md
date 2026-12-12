@@ -134,6 +134,12 @@ lib/features/accounts/data/account_repository.dart
   - `pubspec.yaml`: `version: <major>.<minor>.<patch>+<build>` (e.g. `version: 1.1.3+7`). **No `-beta` anywhere.**
   - Google Play `versionName`: `<major>.<minor>.<patch>` (e.g. `1.1.3`).
   - Google Play `versionCode`: `<build>` integer (e.g. `7`).
+- **Release barrier (mandatory):**
+  - A release request means "prepare a draft", not "release". Reply with the draft and wait for an explicit `OK`.
+  - The draft states: version, build number, tag name, target commit, release title and notes, the `CHANGELOG.md`
+    block, and every git/GitHub/CI step it will perform.
+  - No tag, push or published release while drafting. Approval covers only the exact draft presented; any change
+    needs a new draft. Silence, an emoji or a question is not approval.
 
 ## 15. Temporal Architecture & Date/Time Standards
 

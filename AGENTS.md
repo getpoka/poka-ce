@@ -41,6 +41,19 @@ Activate relevant skills before working on a task:
   - `version: <major>.<minor>.<patch>+<build>` (e.g. `version: 1.1.3+7`). **No `-beta` anywhere.**
   - `pubspec.yaml` must only contain standard semver + build number.
   - Google Play Console `versionName` is `1.1.3` and `versionCode` is the build integer.
+- **Release barrier (mandatory — draft first, execute only after "OK"):**
+  - A release request is never an instruction to release. It is an instruction to prepare a draft.
+  - The draft must state: version name, build number/`versionCode`, tag name, target commit, full release notes,
+    `CHANGELOG.md` entries, and every step that touches git, GitHub releases, CI or Play — including the upload
+    track and whether it is a draft or a rollout.
+  - The draft must also state which version numbers are free and which are already taken in git and in Play, and
+    which existing tags, releases or drafts would be changed or removed.
+  - Nothing is executed while drafting: no tag, no release, no CI run, no Play upload, no commit that cannot be
+    undone by reverting one local commit.
+  - Execution starts only after the user answers "OK" / "lanjut" / explicit approval. Silence, an emoji, a
+    question, or a remark like "mumpung masih draft" is **not** approval.
+  - Approval covers only the exact draft presented. Any change to version, tag, build number, assets or Play track
+    requires a new draft and a new approval.
 
 ## ⛔ Violations that Trigger Mandatory Rollbacks
 
