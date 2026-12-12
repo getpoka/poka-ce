@@ -1,6 +1,10 @@
 import java.util.Properties
 import java.io.FileInputStream
 
+// CI preview builds (see .github/workflows/apk-preview.yml) get their own
+// application ID and label so they install beside the signed release.
+val isPreviewBuild = System.getenv("POKA_PREVIEW_BUILD") == "true"
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -27,6 +31,11 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+
+        manifestPlaceholders["appLabel"] = if (isPreviewBuild) "Poka CE Dev" else "Poka CE"
+        if (isPreviewBuild) {
+            applicationIdSuffix = ".dev"
+        }
     }
 
     signingConfigs {

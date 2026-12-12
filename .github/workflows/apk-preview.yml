@@ -1,0 +1,87 @@
+name: APK Preview
+
+# Builds an installable APK for every PR and every push to main, so the latest
+# build can be downloaded from the Actions run page without cutting a release.
+# The APK is signed with the debug key and uses the `dev.octopy.poka.ce.dev`
+# application ID ("Poka CE Dev"), so it installs beside the signed release.
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'lib/**'
+      - 'android/**'
+      - 'assets/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - '.github/workflows/apk-preview.yml'
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches:
+      - main
+    paths:
+      - 'lib/**'
+      - 'android/**'
+      - 'assets/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - '.github/workflows/apk-preview.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.event.pull_request.draft != true
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+          cache: 'gradle'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Install Dependencies
+        run: flutter pub get
+
+      - name: Resolve Artifact Name
+        id: meta
+        run: |
+          SHORT_SHA="$(git rev-parse --short HEAD)"
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            SHORT_SHA="$(echo '${{ github.event.pull_request.head.sha }}' | cut -c1-7)"
+            echo "name=poka-ce-dev-pr${{ github.event.pull_request.number }}-${SHORT_SHA}" >> "$GITHUB_OUTPUT"
+          else
+            echo "name=poka-ce-dev-${GITHUB_REF_NAME//\//-}-${SHORT_SHA}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build APK
+        env:
+          POKA_PREVIEW_BUILD: 'true'
+        run: |
+          flutter build apk --release --target-platform android-arm64 \
+            --dart-define=APP_VERSION="${{ steps.meta.outputs.name }}"
+          mv build/app/outputs/flutter-apk/app-release.apk \
+            "build/app/outputs/flutter-apk/${{ steps.meta.outputs.name }}.apk"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.meta.outputs.name }}
+          path: build/app/outputs/flutter-apk/${{ steps.meta.outputs.name }}.apk
+          retention-days: 14
+          if-no-files-found: error
