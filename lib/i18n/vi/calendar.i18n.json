@@ -1,0 +1,18 @@
+{
+  "title": "Lịch chi tiêu",
+  "totalSpending": "Tổng chi tiêu",
+  "income": "Thu nhập",
+  "dailyAverage": "Trung bình mỗi ngày",
+  "spendingDays": "{{count}} ngày chi tiêu",
+  "less": "Ít",
+  "more": "Nhiều",
+  "scheduled": "Đã lên lịch",
+  "noTransactions": "Không có giao dịch",
+  "nothingRecordedOn": "Không có ghi chép nào vào {{date}}.",
+  "recurringLabel": "Định kỳ · {{period}}",
+  "debtDue": "Đến hạn trả nợ",
+  "loanDue": "Đến hạn thu nợ",
+  "heatmapTitle": "Bản đồ nhiệt chi tiêu",
+  "heatmapHint": "12 tháng qua · chạm vào một ngày để mở",
+  "openCalendar": "Lịch"
+}

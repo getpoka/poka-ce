@@ -1,0 +1,18 @@
+{
+  "title": "Kalender Pengeluaran",
+  "totalSpending": "Total pengeluaran",
+  "income": "Pemasukan",
+  "dailyAverage": "Rata-rata harian",
+  "spendingDays": "{{count}} hari belanja",
+  "less": "Sedikit",
+  "more": "Banyak",
+  "scheduled": "Terjadwal",
+  "noTransactions": "Tidak ada transaksi",
+  "nothingRecordedOn": "Tidak ada catatan pada {{date}}.",
+  "recurringLabel": "Berulang · {{period}}",
+  "debtDue": "Jatuh tempo bayar utang",
+  "loanDue": "Jatuh tempo piutang",
+  "heatmapTitle": "Heatmap Pengeluaran",
+  "heatmapHint": "12 bulan terakhir · ketuk hari untuk detail",
+  "openCalendar": "Kalender"
+}

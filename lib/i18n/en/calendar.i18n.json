@@ -1,0 +1,18 @@
+{
+  "title": "Spending Calendar",
+  "totalSpending": "Total spending",
+  "income": "Income",
+  "dailyAverage": "Daily average",
+  "spendingDays": "{{count}} spending days",
+  "less": "Less",
+  "more": "More",
+  "scheduled": "Scheduled",
+  "noTransactions": "No transactions",
+  "nothingRecordedOn": "Nothing recorded on {{date}}.",
+  "recurringLabel": "Recurring · {{period}}",
+  "debtDue": "Debt payment due",
+  "loanDue": "Loan repayment due",
+  "heatmapTitle": "Spending Heatmap",
+  "heatmapHint": "Last 12 months · tap a day for details",
+  "openCalendar": "Calendar"
+}

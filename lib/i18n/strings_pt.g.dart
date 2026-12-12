@@ -43,6 +43,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$app$pt app = _Translations$app$pt._(_root);
 	@override late final _Translations$backup$pt backup = _Translations$backup$pt._(_root);
 	@override late final _Translations$budgets$pt budgets = _Translations$budgets$pt._(_root);
+	@override late final _Translations$calendar$pt calendar = _Translations$calendar$pt._(_root);
 	@override late final _Translations$categories$pt categories = _Translations$categories$pt._(_root);
 	@override late final _Translations$common$pt common = _Translations$common$pt._(_root);
 	@override late final _Translations$dashboard$pt dashboard = _Translations$dashboard$pt._(_root);
@@ -248,6 +249,31 @@ class _Translations$budgets$pt extends Translations$budgets$en {
 	@override String get periodYearly => 'Anual';
 	@override String get periodCustom => 'Personalizado';
 	@override String budgetExceededAlert({required Object percentage, required Object name}) => 'Você utilizou ${percentage}% do seu orçamento de ${name}.';
+}
+
+// Path: calendar
+class _Translations$calendar$pt extends Translations$calendar$en {
+	_Translations$calendar$pt._(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Calendário de gastos';
+	@override String get totalSpending => 'Gasto total';
+	@override String get income => 'Receitas';
+	@override String get dailyAverage => 'Média diária';
+	@override String spendingDays({required Object count}) => '${count} dias com gastos';
+	@override String get less => 'Menos';
+	@override String get more => 'Mais';
+	@override String get scheduled => 'Agendado';
+	@override String get noTransactions => 'Nenhuma transação';
+	@override String nothingRecordedOn({required Object date}) => 'Nada registrado em ${date}.';
+	@override String recurringLabel({required Object period}) => 'Recorrente · ${period}';
+	@override String get debtDue => 'Vencimento de pagamento de dívida';
+	@override String get loanDue => 'Vencimento de recebimento de empréstimo';
+	@override String get heatmapTitle => 'Mapa de calor de gastos';
+	@override String get heatmapHint => 'Últimos 12 meses · toque em um dia para abri-lo';
+	@override String get openCalendar => 'Calendário';
 }
 
 // Path: categories
@@ -1263,6 +1289,22 @@ extension on TranslationsPt {
 			'budgets.periodYearly' => 'Anual',
 			'budgets.periodCustom' => 'Personalizado',
 			'budgets.budgetExceededAlert' => ({required Object percentage, required Object name}) => 'Você utilizou ${percentage}% do seu orçamento de ${name}.',
+			'calendar.title' => 'Calendário de gastos',
+			'calendar.totalSpending' => 'Gasto total',
+			'calendar.income' => 'Receitas',
+			'calendar.dailyAverage' => 'Média diária',
+			'calendar.spendingDays' => ({required Object count}) => '${count} dias com gastos',
+			'calendar.less' => 'Menos',
+			'calendar.more' => 'Mais',
+			'calendar.scheduled' => 'Agendado',
+			'calendar.noTransactions' => 'Nenhuma transação',
+			'calendar.nothingRecordedOn' => ({required Object date}) => 'Nada registrado em ${date}.',
+			'calendar.recurringLabel' => ({required Object period}) => 'Recorrente · ${period}',
+			'calendar.debtDue' => 'Vencimento de pagamento de dívida',
+			'calendar.loanDue' => 'Vencimento de recebimento de empréstimo',
+			'calendar.heatmapTitle' => 'Mapa de calor de gastos',
+			'calendar.heatmapHint' => 'Últimos 12 meses · toque em um dia para abri-lo',
+			'calendar.openCalendar' => 'Calendário',
 			'categories.expense' => 'Despesa',
 			'categories.income' => 'Receita',
 			'categories.categoryName' => 'Nome da categoria',
@@ -1607,6 +1649,8 @@ extension on TranslationsPt {
 			'icons.aliases.shield_plus' => 'health insurance, medical protection, coverage',
 			'icons.aliases.barbell' => 'gym, fitness, workout, weightlifting, exercise',
 			'icons.aliases.student' => 'student, school, college, pupil, learner',
+			_ => null,
+		} ?? switch (path) {
 			'icons.aliases.graduation_cap' => 'graduation, degree, university, education, college',
 			'icons.aliases.book' => 'book, reading, textbook, library',
 			'icons.aliases.book_open' => 'study, learning, coursework, reading',
@@ -1623,8 +1667,6 @@ extension on TranslationsPt {
 			'icons.aliases.monitor_play' => 'streaming, youtube, netflix, video, watch',
 			'icons.aliases.music_notes' => 'music, song, audio, spotify, concert',
 			'icons.aliases.headphones' => 'headphones, headset, audio, podcast, listening',
-			_ => null,
-		} ?? switch (path) {
 			'icons.aliases.palette' => 'art, painting, drawing, hobby, creativity',
 			'icons.aliases.heart' => 'romance, love, partner, family, date',
 			'icons.aliases.smiley' => 'fun, recreation, entertainment, happiness',

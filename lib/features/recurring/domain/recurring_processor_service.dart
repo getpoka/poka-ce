@@ -99,7 +99,7 @@ class RecurringProcessorService {
     }
 
     // Advance next_date by one period.
-    final nextDate = _advance(recurring.nextDate, recurring.period);
+    final nextDate = advance(recurring.nextDate, recurring.period);
     final updated = recurring.copyWith(nextDate: nextDate, updatedAt: now);
 
     final updateResult = await _recurringRepo.updateRecurring(updated);
@@ -116,7 +116,9 @@ class RecurringProcessorService {
   }
 
   /// Computes the next due date after [current] (LocalDate 'YYYY-MM-DD') based on [period].
-  String _advance(String current, RecurringPeriod period) {
+  ///
+  /// Shared with the spending calendar so projected occurrences match what the processor will create.
+  static String advance(String current, RecurringPeriod period) {
     final year = int.parse(current.substring(0, 4));
     final month = int.parse(current.substring(5, 7));
     final day = int.parse(current.substring(8, 10));

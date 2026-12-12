@@ -172,4 +172,20 @@ void main() {
     final reExpanded = tester.widget<FCollapsible>(find.byType(FCollapsible));
     expect(reExpanded.value, 1.0);
   });
+
+  testWidgets('TransactionListPage shows the spending calendar button', (tester) async {
+    final container = ProviderContainer(
+      overrides: [
+        transactionListNotifierProvider.overrideWith(() => MockTransactionListNotifier([], false)),
+        categoryListProvider.overrideWith(() => MockCategoryListNotifier()),
+        categoriesStreamProvider.overrideWith((ref) => const Stream.empty()),
+        accountsStreamProvider.overrideWith((ref) => const Stream.empty()),
+      ],
+    );
+    await tester.pumpWidget(buildTestApp(container));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('transactions_calendar_button')), findsOneWidget);
+    expect(find.byIcon(FPhosphorIcons.calendarDots), findsOneWidget);
+  });
 }

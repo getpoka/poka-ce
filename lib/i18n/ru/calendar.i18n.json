@@ -1,0 +1,18 @@
+{
+  "title": "Календарь расходов",
+  "totalSpending": "Всего расходов",
+  "income": "Доходы",
+  "dailyAverage": "В среднем за день",
+  "spendingDays": "Дней с расходами: {{count}}",
+  "less": "Меньше",
+  "more": "Больше",
+  "scheduled": "Запланировано",
+  "noTransactions": "Нет транзакций",
+  "nothingRecordedOn": "За {{date}} ничего не записано.",
+  "recurringLabel": "Регулярно · {{period}}",
+  "debtDue": "Срок оплаты долга",
+  "loanDue": "Срок возврата займа",
+  "heatmapTitle": "Тепловая карта расходов",
+  "heatmapHint": "Последние 12 месяцев · нажмите на день, чтобы открыть",
+  "openCalendar": "Календарь"
+}

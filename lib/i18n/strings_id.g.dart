@@ -43,6 +43,7 @@ class TranslationsId extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$app$id app = _Translations$app$id._(_root);
 	@override late final _Translations$backup$id backup = _Translations$backup$id._(_root);
 	@override late final _Translations$budgets$id budgets = _Translations$budgets$id._(_root);
+	@override late final _Translations$calendar$id calendar = _Translations$calendar$id._(_root);
 	@override late final _Translations$categories$id categories = _Translations$categories$id._(_root);
 	@override late final _Translations$common$id common = _Translations$common$id._(_root);
 	@override late final _Translations$dashboard$id dashboard = _Translations$dashboard$id._(_root);
@@ -247,6 +248,31 @@ class _Translations$budgets$id extends Translations$budgets$en {
 	@override String get periodYearly => 'Tahunan';
 	@override String get periodCustom => 'Kustom';
 	@override String budgetExceededAlert({required Object percentage, required Object name}) => 'Anda telah menggunakan ${percentage}% dari anggaran ${name} Anda.';
+}
+
+// Path: calendar
+class _Translations$calendar$id extends Translations$calendar$en {
+	_Translations$calendar$id._(TranslationsId root) : this._root = root, super.internal(root);
+
+	final TranslationsId _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kalender Pengeluaran';
+	@override String get totalSpending => 'Total pengeluaran';
+	@override String get income => 'Pemasukan';
+	@override String get dailyAverage => 'Rata-rata harian';
+	@override String spendingDays({required Object count}) => '${count} hari belanja';
+	@override String get less => 'Sedikit';
+	@override String get more => 'Banyak';
+	@override String get scheduled => 'Terjadwal';
+	@override String get noTransactions => 'Tidak ada transaksi';
+	@override String nothingRecordedOn({required Object date}) => 'Tidak ada catatan pada ${date}.';
+	@override String recurringLabel({required Object period}) => 'Berulang · ${period}';
+	@override String get debtDue => 'Jatuh tempo bayar utang';
+	@override String get loanDue => 'Jatuh tempo piutang';
+	@override String get heatmapTitle => 'Heatmap Pengeluaran';
+	@override String get heatmapHint => '12 bulan terakhir · ketuk hari untuk detail';
+	@override String get openCalendar => 'Kalender';
 }
 
 // Path: categories
@@ -1262,6 +1288,22 @@ extension on TranslationsId {
 			'budgets.periodYearly' => 'Tahunan',
 			'budgets.periodCustom' => 'Kustom',
 			'budgets.budgetExceededAlert' => ({required Object percentage, required Object name}) => 'Anda telah menggunakan ${percentage}% dari anggaran ${name} Anda.',
+			'calendar.title' => 'Kalender Pengeluaran',
+			'calendar.totalSpending' => 'Total pengeluaran',
+			'calendar.income' => 'Pemasukan',
+			'calendar.dailyAverage' => 'Rata-rata harian',
+			'calendar.spendingDays' => ({required Object count}) => '${count} hari belanja',
+			'calendar.less' => 'Sedikit',
+			'calendar.more' => 'Banyak',
+			'calendar.scheduled' => 'Terjadwal',
+			'calendar.noTransactions' => 'Tidak ada transaksi',
+			'calendar.nothingRecordedOn' => ({required Object date}) => 'Tidak ada catatan pada ${date}.',
+			'calendar.recurringLabel' => ({required Object period}) => 'Berulang · ${period}',
+			'calendar.debtDue' => 'Jatuh tempo bayar utang',
+			'calendar.loanDue' => 'Jatuh tempo piutang',
+			'calendar.heatmapTitle' => 'Heatmap Pengeluaran',
+			'calendar.heatmapHint' => '12 bulan terakhir · ketuk hari untuk detail',
+			'calendar.openCalendar' => 'Kalender',
 			'categories.expense' => 'Pengeluaran',
 			'categories.income' => 'Pemasukan',
 			'categories.categoryName' => 'Nama Kategori',
@@ -1606,6 +1648,8 @@ extension on TranslationsId {
 			'icons.aliases.shield_plus' => 'asuransi kesehatan, bpjs kesehatan, premi asuransi',
 			'icons.aliases.barbell' => 'gym, fitness, angkat beban, workout, pusat kebugaran',
 			'icons.aliases.student' => 'siswa, pelajar, mahasiswa, murid, anak sekolah',
+			_ => null,
+		} ?? switch (path) {
 			'icons.aliases.graduation_cap' => 'wisuda, sarjana, kuliah, skripsi, kelulusan, toga',
 			'icons.aliases.book' => 'buku, novel, buku pelajaran, bacaan',
 			'icons.aliases.book_open' => 'belajar, membaca, diktat, materi kuliah',
@@ -1622,8 +1666,6 @@ extension on TranslationsId {
 			'icons.aliases.monitor_play' => 'nonton, youtube, netflix, streaming video, vidio',
 			'icons.aliases.music_notes' => 'musik, lagu, spotify, konser musik, audio',
 			'icons.aliases.headphones' => 'headphone, earphone, headset, denger lagu, podcast',
-			_ => null,
-		} ?? switch (path) {
 			'icons.aliases.palette' => 'seni, lukis, menggambar, hobi, kreativitas',
 			'icons.aliases.heart' => 'cinta, pacar, kencan, pasangan, romantis',
 			'icons.aliases.smiley' => 'hiburan, senang, rekreasi, liburan santai',
