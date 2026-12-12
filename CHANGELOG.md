@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v1.2.0] - 2026-12-12
+
 ### Added
 - Spending calendar (open it from the calendar icon on Transactions): each day is tinted by how much you spent, tap a day to see its transactions, and upcoming recurring payments and debt due dates are marked on their dates. Supports the same filters as the transaction list.
 - Spending heatmap for the last 12 months in Reports > Cashflow; tap any day to open it in the calendar.
