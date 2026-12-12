@@ -8,6 +8,7 @@ import 'package:poka_ce/features/accounts/presentation/screens/account_list_page
 import 'package:poka_ce/features/budgets/domain/budget_model.dart';
 import 'package:poka_ce/features/budgets/presentation/screens/budget_detail_page.dart';
 import 'package:poka_ce/features/budgets/presentation/screens/budget_list_page.dart';
+import 'package:poka_ce/features/calendar/presentation/screens/calendar_page.dart';
 import 'package:poka_ce/features/categories/presentation/screens/category_list_page.dart';
 import 'package:poka_ce/features/dashboard/presentation/screens/dashboard_page.dart';
 import 'package:poka_ce/features/debts/domain/debt_model.dart';
@@ -285,6 +286,18 @@ class DebtDetailRoute extends GoRouteData with $DebtDetailRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) => DebtDetailPage(id: id, debt: $extra);
+}
+
+/// Spending calendar with a daily heatmap. [date] (`YYYY-MM-DD`) optionally preselects a day.
+@TypedGoRoute<CalendarRoute>(path: '/calendar')
+class CalendarRoute extends GoRouteData with $CalendarRoute {
+  const new({this.date});
+
+  /// Day to open, formatted as `YYYY-MM-DD`; defaults to today when absent.
+  final String? date;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => CalendarPage(initialDate: date);
 }
 
 @TypedGoRoute<AboutRoute>(path: '/about')

@@ -1,0 +1,18 @@
+{
+  "title": "Kalendar Perbelanjaan",
+  "totalSpending": "Jumlah perbelanjaan",
+  "income": "Pendapatan",
+  "dailyAverage": "Purata harian",
+  "spendingDays": "{{count}} hari berbelanja",
+  "less": "Kurang",
+  "more": "Lebih",
+  "scheduled": "Berjadual",
+  "noTransactions": "Tiada transaksi",
+  "nothingRecordedOn": "Tiada rekod pada {{date}}.",
+  "recurringLabel": "Berulang · {{period}}",
+  "debtDue": "Bayaran hutang perlu dibayar",
+  "loanDue": "Bayaran balik pinjaman perlu diterima",
+  "heatmapTitle": "Peta Haba Perbelanjaan",
+  "heatmapHint": "12 bulan lepas · ketik hari untuk membukanya",
+  "openCalendar": "Kalendar"
+}

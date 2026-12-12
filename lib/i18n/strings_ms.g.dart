@@ -43,6 +43,7 @@ class TranslationsMs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$app$ms app = _Translations$app$ms._(_root);
 	@override late final _Translations$backup$ms backup = _Translations$backup$ms._(_root);
 	@override late final _Translations$budgets$ms budgets = _Translations$budgets$ms._(_root);
+	@override late final _Translations$calendar$ms calendar = _Translations$calendar$ms._(_root);
 	@override late final _Translations$categories$ms categories = _Translations$categories$ms._(_root);
 	@override late final _Translations$common$ms common = _Translations$common$ms._(_root);
 	@override late final _Translations$dashboard$ms dashboard = _Translations$dashboard$ms._(_root);
@@ -248,6 +249,31 @@ class _Translations$budgets$ms extends Translations$budgets$en {
 	@override String get periodYearly => 'Tahunan';
 	@override String get periodCustom => 'Tersuai';
 	@override String budgetExceededAlert({required Object percentage, required Object name}) => 'Anda telah menggunakan ${percentage}% daripada belanjawan ${name} anda.';
+}
+
+// Path: calendar
+class _Translations$calendar$ms extends Translations$calendar$en {
+	_Translations$calendar$ms._(TranslationsMs root) : this._root = root, super.internal(root);
+
+	final TranslationsMs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kalendar Perbelanjaan';
+	@override String get totalSpending => 'Jumlah perbelanjaan';
+	@override String get income => 'Pendapatan';
+	@override String get dailyAverage => 'Purata harian';
+	@override String spendingDays({required Object count}) => '${count} hari berbelanja';
+	@override String get less => 'Kurang';
+	@override String get more => 'Lebih';
+	@override String get scheduled => 'Berjadual';
+	@override String get noTransactions => 'Tiada transaksi';
+	@override String nothingRecordedOn({required Object date}) => 'Tiada rekod pada ${date}.';
+	@override String recurringLabel({required Object period}) => 'Berulang · ${period}';
+	@override String get debtDue => 'Bayaran hutang perlu dibayar';
+	@override String get loanDue => 'Bayaran balik pinjaman perlu diterima';
+	@override String get heatmapTitle => 'Peta Haba Perbelanjaan';
+	@override String get heatmapHint => '12 bulan lepas · ketik hari untuk membukanya';
+	@override String get openCalendar => 'Kalendar';
 }
 
 // Path: categories
@@ -1263,6 +1289,22 @@ extension on TranslationsMs {
 			'budgets.periodYearly' => 'Tahunan',
 			'budgets.periodCustom' => 'Tersuai',
 			'budgets.budgetExceededAlert' => ({required Object percentage, required Object name}) => 'Anda telah menggunakan ${percentage}% daripada belanjawan ${name} anda.',
+			'calendar.title' => 'Kalendar Perbelanjaan',
+			'calendar.totalSpending' => 'Jumlah perbelanjaan',
+			'calendar.income' => 'Pendapatan',
+			'calendar.dailyAverage' => 'Purata harian',
+			'calendar.spendingDays' => ({required Object count}) => '${count} hari berbelanja',
+			'calendar.less' => 'Kurang',
+			'calendar.more' => 'Lebih',
+			'calendar.scheduled' => 'Berjadual',
+			'calendar.noTransactions' => 'Tiada transaksi',
+			'calendar.nothingRecordedOn' => ({required Object date}) => 'Tiada rekod pada ${date}.',
+			'calendar.recurringLabel' => ({required Object period}) => 'Berulang · ${period}',
+			'calendar.debtDue' => 'Bayaran hutang perlu dibayar',
+			'calendar.loanDue' => 'Bayaran balik pinjaman perlu diterima',
+			'calendar.heatmapTitle' => 'Peta Haba Perbelanjaan',
+			'calendar.heatmapHint' => '12 bulan lepas · ketik hari untuk membukanya',
+			'calendar.openCalendar' => 'Kalendar',
 			'categories.expense' => 'Perbelanjaan',
 			'categories.income' => 'Pendapatan',
 			'categories.categoryName' => 'Nama Kategori',
@@ -1607,6 +1649,8 @@ extension on TranslationsMs {
 			'icons.aliases.shield_plus' => 'insurans kesihatan, perubatan',
 			'icons.aliases.barbell' => 'gim, kecergasan, senaman, bina badan',
 			'icons.aliases.student' => 'pelajar, murid, sekolah',
+			_ => null,
+		} ?? switch (path) {
 			'icons.aliases.graduation_cap' => 'konvokesyen, ijazah, universiti, tamat pengajian',
 			'icons.aliases.book' => 'buku, novel, bacaan',
 			'icons.aliases.book_open' => 'belajar, membaca, ulangkaji',
@@ -1623,8 +1667,6 @@ extension on TranslationsMs {
 			'icons.aliases.monitor_play' => 'strim, youtube, netflix, tonton',
 			'icons.aliases.music_notes' => 'muzik, lagu, spotify, konsert',
 			'icons.aliases.headphones' => 'fon kepala, dengar lagu, podcast',
-			_ => null,
-		} ?? switch (path) {
 			'icons.aliases.palette' => 'seni, lukisan, hobi, kreativiti',
 			'icons.aliases.heart' => 'cinta, pasangan, kasih sayang',
 			'icons.aliases.smiley' => 'hiburan, gembira, santai',

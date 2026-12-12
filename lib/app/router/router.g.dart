@@ -19,6 +19,7 @@ List<RouteBase> get $appRoutes => [
   $recurringDetailRoute,
   $debtListRoute,
   $debtDetailRoute,
+  $calendarRoute,
   $aboutRoute,
   $supportFaqRoute,
   $supportTermsRoute,
@@ -412,6 +413,30 @@ mixin $DebtDetailRoute on GoRouteData {
 
   @override
   void replace(BuildContext context) => context.replace(location, extra: _self.$extra);
+}
+
+RouteBase get $calendarRoute =>
+    GoRouteData.$route(path: '/calendar', hasOverriddenOnExit: false, factory: $CalendarRoute._fromState);
+
+mixin $CalendarRoute on GoRouteData {
+  static CalendarRoute _fromState(GoRouterState state) => CalendarRoute(date: state.uri.queryParameters['date']);
+
+  CalendarRoute get _self => this as CalendarRoute;
+
+  @override
+  String get location => GoRouteData.$location('/calendar', queryParams: {if (_self.date != null) 'date': _self.date});
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) => context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
 }
 
 RouteBase get $aboutRoute =>

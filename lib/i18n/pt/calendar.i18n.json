@@ -1,0 +1,18 @@
+{
+  "title": "Calendário de gastos",
+  "totalSpending": "Gasto total",
+  "income": "Receitas",
+  "dailyAverage": "Média diária",
+  "spendingDays": "{{count}} dias com gastos",
+  "less": "Menos",
+  "more": "Mais",
+  "scheduled": "Agendado",
+  "noTransactions": "Nenhuma transação",
+  "nothingRecordedOn": "Nada registrado em {{date}}.",
+  "recurringLabel": "Recorrente · {{period}}",
+  "debtDue": "Vencimento de pagamento de dívida",
+  "loanDue": "Vencimento de recebimento de empréstimo",
+  "heatmapTitle": "Mapa de calor de gastos",
+  "heatmapHint": "Últimos 12 meses · toque em um dia para abri-lo",
+  "openCalendar": "Calendário"
+}

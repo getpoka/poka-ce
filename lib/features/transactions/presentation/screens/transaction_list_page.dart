@@ -2,6 +2,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:poka_ce/app/providers/repository_providers.dart';
+import 'package:poka_ce/app/router/router.dart';
 import 'package:poka_ce/features/accounts/domain/account_model.dart';
 import 'package:poka_ce/features/categories/domain/category_model.dart';
 import 'package:poka_ce/features/transactions/presentation/controllers/transaction_list_notifier.dart';
@@ -76,6 +77,16 @@ class TransactionListPage extends HookConsumerWidget {
                   ),
           ),
           suffixes: [
+            // Spending calendar button
+            GestureDetector(
+              key: const ValueKey('transactions_calendar_button'),
+              onTap: () => const CalendarRoute().push<void>(context),
+              behavior: HitTestBehavior.opaque,
+              child: Padding(
+                padding: const EdgeInsets.only(left: 8),
+                child: Icon(FPhosphorIcons.calendarDots, size: 22, color: context.theme.colors.foreground),
+              ),
+            ),
             // Search button
             GestureDetector(
               onTap: () {

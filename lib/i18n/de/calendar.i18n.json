@@ -1,0 +1,18 @@
+{
+  "title": "Ausgabenkalender",
+  "totalSpending": "Gesamtausgaben",
+  "income": "Einnahmen",
+  "dailyAverage": "Tagesdurchschnitt",
+  "spendingDays": "{{count}} Ausgabentage",
+  "less": "Weniger",
+  "more": "Mehr",
+  "scheduled": "Geplant",
+  "noTransactions": "Keine Transaktionen",
+  "nothingRecordedOn": "Am {{date}} wurde nichts erfasst.",
+  "recurringLabel": "Wiederkehrend · {{period}}",
+  "debtDue": "Schuldenzahlung fällig",
+  "loanDue": "Darlehensrückzahlung fällig",
+  "heatmapTitle": "Ausgaben-Heatmap",
+  "heatmapHint": "Letzte 12 Monate · tippe auf einen Tag zum Öffnen",
+  "openCalendar": "Kalender"
+}

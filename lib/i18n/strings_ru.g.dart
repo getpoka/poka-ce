@@ -43,6 +43,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$app$ru app = _Translations$app$ru._(_root);
 	@override late final _Translations$backup$ru backup = _Translations$backup$ru._(_root);
 	@override late final _Translations$budgets$ru budgets = _Translations$budgets$ru._(_root);
+	@override late final _Translations$calendar$ru calendar = _Translations$calendar$ru._(_root);
 	@override late final _Translations$categories$ru categories = _Translations$categories$ru._(_root);
 	@override late final _Translations$common$ru common = _Translations$common$ru._(_root);
 	@override late final _Translations$dashboard$ru dashboard = _Translations$dashboard$ru._(_root);
@@ -248,6 +249,31 @@ class _Translations$budgets$ru extends Translations$budgets$en {
 	@override String get periodYearly => 'Ежегодный';
 	@override String get periodCustom => 'Особый';
 	@override String budgetExceededAlert({required Object percentage, required Object name}) => 'Вы израсходовали ${percentage}% от бюджета ${name}.';
+}
+
+// Path: calendar
+class _Translations$calendar$ru extends Translations$calendar$en {
+	_Translations$calendar$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Календарь расходов';
+	@override String get totalSpending => 'Всего расходов';
+	@override String get income => 'Доходы';
+	@override String get dailyAverage => 'В среднем за день';
+	@override String spendingDays({required Object count}) => 'Дней с расходами: ${count}';
+	@override String get less => 'Меньше';
+	@override String get more => 'Больше';
+	@override String get scheduled => 'Запланировано';
+	@override String get noTransactions => 'Нет транзакций';
+	@override String nothingRecordedOn({required Object date}) => 'За ${date} ничего не записано.';
+	@override String recurringLabel({required Object period}) => 'Регулярно · ${period}';
+	@override String get debtDue => 'Срок оплаты долга';
+	@override String get loanDue => 'Срок возврата займа';
+	@override String get heatmapTitle => 'Тепловая карта расходов';
+	@override String get heatmapHint => 'Последние 12 месяцев · нажмите на день, чтобы открыть';
+	@override String get openCalendar => 'Календарь';
 }
 
 // Path: categories
@@ -1263,6 +1289,22 @@ extension on TranslationsRu {
 			'budgets.periodYearly' => 'Ежегодный',
 			'budgets.periodCustom' => 'Особый',
 			'budgets.budgetExceededAlert' => ({required Object percentage, required Object name}) => 'Вы израсходовали ${percentage}% от бюджета ${name}.',
+			'calendar.title' => 'Календарь расходов',
+			'calendar.totalSpending' => 'Всего расходов',
+			'calendar.income' => 'Доходы',
+			'calendar.dailyAverage' => 'В среднем за день',
+			'calendar.spendingDays' => ({required Object count}) => 'Дней с расходами: ${count}',
+			'calendar.less' => 'Меньше',
+			'calendar.more' => 'Больше',
+			'calendar.scheduled' => 'Запланировано',
+			'calendar.noTransactions' => 'Нет транзакций',
+			'calendar.nothingRecordedOn' => ({required Object date}) => 'За ${date} ничего не записано.',
+			'calendar.recurringLabel' => ({required Object period}) => 'Регулярно · ${period}',
+			'calendar.debtDue' => 'Срок оплаты долга',
+			'calendar.loanDue' => 'Срок возврата займа',
+			'calendar.heatmapTitle' => 'Тепловая карта расходов',
+			'calendar.heatmapHint' => 'Последние 12 месяцев · нажмите на день, чтобы открыть',
+			'calendar.openCalendar' => 'Календарь',
 			'categories.expense' => 'Расход',
 			'categories.income' => 'Доход',
 			'categories.categoryName' => 'Название категории',
@@ -1607,6 +1649,8 @@ extension on TranslationsRu {
 			'icons.aliases.shield_plus' => 'health insurance, medical protection, coverage',
 			'icons.aliases.barbell' => 'gym, fitness, workout, weightlifting, exercise',
 			'icons.aliases.student' => 'student, school, college, pupil, learner',
+			_ => null,
+		} ?? switch (path) {
 			'icons.aliases.graduation_cap' => 'graduation, degree, university, education, college',
 			'icons.aliases.book' => 'book, reading, textbook, library',
 			'icons.aliases.book_open' => 'study, learning, coursework, reading',
@@ -1623,8 +1667,6 @@ extension on TranslationsRu {
 			'icons.aliases.monitor_play' => 'streaming, youtube, netflix, video, watch',
 			'icons.aliases.music_notes' => 'music, song, audio, spotify, concert',
 			'icons.aliases.headphones' => 'headphones, headset, audio, podcast, listening',
-			_ => null,
-		} ?? switch (path) {
 			'icons.aliases.palette' => 'art, painting, drawing, hobby, creativity',
 			'icons.aliases.heart' => 'romance, love, partner, family, date',
 			'icons.aliases.smiley' => 'fun, recreation, entertainment, happiness',

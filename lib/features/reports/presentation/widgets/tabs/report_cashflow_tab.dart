@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:poka_ce/features/reports/presentation/controllers/report_notifier.dart';
 import 'package:poka_ce/features/reports/presentation/widgets/report_cashflow_chart.dart';
 import 'package:poka_ce/features/reports/presentation/widgets/report_category_chart.dart';
+import 'package:poka_ce/features/reports/presentation/widgets/report_spending_heatmap.dart';
 import 'package:poka_ce/features/reports/presentation/widgets/report_summary_card.dart';
 import 'package:poka_ce/i18n/strings.g.dart';
 import 'package:poka_ce/shared/widgets/poka_section_label.dart';
@@ -42,6 +43,12 @@ class ReportCashflowTab extends ConsumerWidget {
             PokaSectionLabel(title: t.topCategories),
             const SizedBox(height: 8),
             const ReportCategoryChart().animate().fade(duration: 350.ms, delay: 100.ms).slideY(begin: 0.05, end: 0),
+            const SizedBox(height: 20),
+
+            // 4. Spending heatmap (last 12 months, independent of the selected period)
+            PokaSectionLabel(title: context.t.calendar.heatmapTitle),
+            const SizedBox(height: 8),
+            const ReportSpendingHeatmap().animate().fade(duration: 350.ms, delay: 150.ms).slideY(begin: 0.05, end: 0),
             const SizedBox(height: 20),
           ],
         ),

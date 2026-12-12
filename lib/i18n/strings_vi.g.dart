@@ -43,6 +43,7 @@ class TranslationsVi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$app$vi app = _Translations$app$vi._(_root);
 	@override late final _Translations$backup$vi backup = _Translations$backup$vi._(_root);
 	@override late final _Translations$budgets$vi budgets = _Translations$budgets$vi._(_root);
+	@override late final _Translations$calendar$vi calendar = _Translations$calendar$vi._(_root);
 	@override late final _Translations$categories$vi categories = _Translations$categories$vi._(_root);
 	@override late final _Translations$common$vi common = _Translations$common$vi._(_root);
 	@override late final _Translations$dashboard$vi dashboard = _Translations$dashboard$vi._(_root);
@@ -248,6 +249,31 @@ class _Translations$budgets$vi extends Translations$budgets$en {
 	@override String get periodYearly => 'Hằng năm';
 	@override String get periodCustom => 'Tùy chỉnh';
 	@override String budgetExceededAlert({required Object percentage, required Object name}) => 'Bạn đã dùng ${percentage}% ngân sách ${name}.';
+}
+
+// Path: calendar
+class _Translations$calendar$vi extends Translations$calendar$en {
+	_Translations$calendar$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Lịch chi tiêu';
+	@override String get totalSpending => 'Tổng chi tiêu';
+	@override String get income => 'Thu nhập';
+	@override String get dailyAverage => 'Trung bình mỗi ngày';
+	@override String spendingDays({required Object count}) => '${count} ngày chi tiêu';
+	@override String get less => 'Ít';
+	@override String get more => 'Nhiều';
+	@override String get scheduled => 'Đã lên lịch';
+	@override String get noTransactions => 'Không có giao dịch';
+	@override String nothingRecordedOn({required Object date}) => 'Không có ghi chép nào vào ${date}.';
+	@override String recurringLabel({required Object period}) => 'Định kỳ · ${period}';
+	@override String get debtDue => 'Đến hạn trả nợ';
+	@override String get loanDue => 'Đến hạn thu nợ';
+	@override String get heatmapTitle => 'Bản đồ nhiệt chi tiêu';
+	@override String get heatmapHint => '12 tháng qua · chạm vào một ngày để mở';
+	@override String get openCalendar => 'Lịch';
 }
 
 // Path: categories
@@ -1263,6 +1289,22 @@ extension on TranslationsVi {
 			'budgets.periodYearly' => 'Hằng năm',
 			'budgets.periodCustom' => 'Tùy chỉnh',
 			'budgets.budgetExceededAlert' => ({required Object percentage, required Object name}) => 'Bạn đã dùng ${percentage}% ngân sách ${name}.',
+			'calendar.title' => 'Lịch chi tiêu',
+			'calendar.totalSpending' => 'Tổng chi tiêu',
+			'calendar.income' => 'Thu nhập',
+			'calendar.dailyAverage' => 'Trung bình mỗi ngày',
+			'calendar.spendingDays' => ({required Object count}) => '${count} ngày chi tiêu',
+			'calendar.less' => 'Ít',
+			'calendar.more' => 'Nhiều',
+			'calendar.scheduled' => 'Đã lên lịch',
+			'calendar.noTransactions' => 'Không có giao dịch',
+			'calendar.nothingRecordedOn' => ({required Object date}) => 'Không có ghi chép nào vào ${date}.',
+			'calendar.recurringLabel' => ({required Object period}) => 'Định kỳ · ${period}',
+			'calendar.debtDue' => 'Đến hạn trả nợ',
+			'calendar.loanDue' => 'Đến hạn thu nợ',
+			'calendar.heatmapTitle' => 'Bản đồ nhiệt chi tiêu',
+			'calendar.heatmapHint' => '12 tháng qua · chạm vào một ngày để mở',
+			'calendar.openCalendar' => 'Lịch',
 			'categories.expense' => 'Chi tiêu',
 			'categories.income' => 'Thu nhập',
 			'categories.categoryName' => 'Tên danh mục',
@@ -1607,6 +1649,8 @@ extension on TranslationsVi {
 			'icons.aliases.shield_plus' => 'bảo hiểm y tế, sức khỏe',
 			'icons.aliases.barbell' => 'phòng gym, tập thể hình, rèn luyện',
 			'icons.aliases.student' => 'học sinh, sinh viên, trường học',
+			_ => null,
+		} ?? switch (path) {
 			'icons.aliases.graduation_cap' => 'tốt nghiệp, đại học, bằng cấp',
 			'icons.aliases.book' => 'sách, vở, giáo trình, đọc sách',
 			'icons.aliases.book_open' => 'học bài, đọc sách, nghiên cứu',
@@ -1623,8 +1667,6 @@ extension on TranslationsVi {
 			'icons.aliases.monitor_play' => 'xem video, youtube, netflix',
 			'icons.aliases.music_notes' => 'âm nhạc, bài hát, spotify, hòa nhạc',
 			'icons.aliases.headphones' => 'tai nghe, nghe nhạc, podcast',
-			_ => null,
-		} ?? switch (path) {
 			'icons.aliases.palette' => 'nghệ thuật, vẽ tranh, sở thích',
 			'icons.aliases.heart' => 'tình yêu, hẹn hò, cặp đôi',
 			'icons.aliases.smiley' => 'vui chơi, giải trí, hạnh phúc',

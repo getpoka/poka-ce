@@ -178,4 +178,14 @@ void main() {
       });
     });
   });
+
+  group('RecurringProcessorService.advance', () {
+    test('advances by each period with month-end clamping', () {
+      expect(RecurringProcessorService.advance('2025-01-31', RecurringPeriod.daily), '2025-02-01');
+      expect(RecurringProcessorService.advance('2025-01-31', RecurringPeriod.weekly), '2025-02-07');
+      expect(RecurringProcessorService.advance('2025-01-31', RecurringPeriod.monthly), '2025-02-28');
+      expect(RecurringProcessorService.advance('2025-12-15', RecurringPeriod.monthly), '2026-01-15');
+      expect(RecurringProcessorService.advance('2024-02-29', RecurringPeriod.yearly), '2025-02-28');
+    });
+  });
 }
