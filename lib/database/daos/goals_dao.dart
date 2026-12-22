@@ -79,7 +79,7 @@ class GoalsDao extends DatabaseAccessor<AppDatabase> with _$GoalsDaoMixin {
       final goal = await getGoal(goalId);
       if (goal != null) {
         await (delete(goals)..where((g) => g.id.equals(goalId))).go();
-        await (delete(accounts)..where((a) => a.id.equals(goal.accountId))).go();
+        await attachedDatabase.accountsDao.deleteAccount(goal.accountId);
       }
     });
   }

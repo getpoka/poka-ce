@@ -164,10 +164,6 @@ class BackupService {
         }
       }
 
-      // Cleanly teardown any active database handles before modifying files on disk
-      await onBeforeWrite?.call();
-
-      // Overwrite db file
       final docsFolder = await getApplicationDocumentsDirectory();
       final supportFolder = await getApplicationSupportDirectory();
 
@@ -184,21 +180,26 @@ class BackupService {
 
       dbFile ??= File(p.join(supportFolder.path, dbName));
 
-      // Clean up stale WAL and SHM journal files to prevent SQLite from reading cached pages
-      final walFile = File('${dbFile.path}-wal');
-      if (walFile.existsSync()) {
-        try {
-          await walFile.delete();
-        } on Exception catch (_) {}
-      }
-      final shmFile = File('${dbFile.path}-shm');
-      if (shmFile.existsSync()) {
-        try {
-          await shmFile.delete();
-        } on Exception catch (_) {}
-      }
+      // Write the whole backup next to the live database first. If this fails,
+      // for example because storage is full, the current data is untouched.
+      final stagedFile = File('${dbFile.path}.restore');
+      try {
+        await stagedFile.writeAsBytes(clearText, flush: true);
 
-      await dbFile.writeAsBytes(clearText, flush: true);
+        // Closing the database also folds its WAL into the main file.
+        await onBeforeWrite?.call();
+
+        // Remove stale WAL and SHM files so SQLite does not replay old pages.
+        for (final suffix in const ['-wal', '-shm']) {
+          final journal = File('${dbFile.path}$suffix');
+          if (journal.existsSync()) await journal.delete();
+        }
+
+        // Same folder, so the rename replaces the database in a single step.
+        await stagedFile.rename(dbFile.path);
+      } finally {
+        if (stagedFile.existsSync()) await stagedFile.delete();
+      }
 
       return const Success(unit);
     } on Exception catch (e) {

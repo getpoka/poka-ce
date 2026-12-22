@@ -110,6 +110,7 @@ class CalendarAnalyticsService {
       if (allocations.isNotEmpty && !allocations.contains(recurring.allocation)) continue;
 
       var occurrence = todayAsLocalDate(parseDate(recurring.nextDate));
+      final anchorDay = parseDate(occurrence).day;
       for (var i = 0; i < _maxOccurrences && occurrence.compareTo(endKey) <= 0; i++) {
         if (occurrence.compareTo(startKey) >= 0) {
           items.add(
@@ -125,7 +126,7 @@ class CalendarAnalyticsService {
             ),
           );
         }
-        occurrence = RecurringProcessorService.advance(occurrence, recurring.period);
+        occurrence = RecurringProcessorService.advance(occurrence, recurring.period, anchorDay: anchorDay);
       }
     }
 

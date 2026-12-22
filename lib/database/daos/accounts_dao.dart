@@ -1,4 +1,5 @@
 import 'package:drift/drift.dart';
+import 'package:poka_ce/core/enums.dart';
 import 'package:poka_ce/database/database.dart';
 import 'package:poka_ce/database/tables/accounts_table.dart';
 import 'package:poka_ce/database/tables/categories_table.dart';
@@ -33,8 +34,51 @@ class AccountsDao extends DatabaseAccessor<AppDatabase> with _$AccountsDaoMixin 
   Future<int> deactivateAccount(String id) =>
       (update(accounts)..where((t) => t.id.equals(id))).write(const AccountsCompanion(isActive: Value(false)));
 
-  /// Deletes an account by [id].
-  Future<int> deleteAccount(String id) => (delete(accounts)..where((t) => t.id.equals(id))).go();
+  /// Permanently deletes an account, its pockets and their transactions.
+  ///
+  /// Transfers with a remaining account disappear with the deleted side. Their
+  /// effect moves into that account's initial balance, so its current balance
+  /// does not change and still equals the initial balance plus its transactions.
+  Future<int> deleteAccount(String id) {
+    return transaction(() async {
+      final pockets = await (select(accounts)..where((t) => t.parentId.equals(id))).get();
+      final removedIds = {id, ...pockets.map((p) => p.id)};
+
+      final transactions = attachedDatabase.transactions;
+      final transfers =
+          await (select(transactions)..where(
+                (t) =>
+                    t.type.equalsValue(TransactionType.transfer) &
+                    (t.accountId.isIn(removedIds) | t.destinationAccountId.isIn(removedIds)),
+              ))
+              .get();
+
+      final adjustments = <String, int>{};
+      for (final transfer in transfers) {
+        final sourceId = transfer.accountId;
+        final destinationId = transfer.destinationAccountId;
+        if (!removedIds.contains(sourceId)) {
+          adjustments[sourceId] = (adjustments[sourceId] ?? 0) - transfer.amount;
+        } else if (destinationId != null && !removedIds.contains(destinationId)) {
+          adjustments[destinationId] = (adjustments[destinationId] ?? 0) + transfer.amount;
+        }
+      }
+      for (final MapEntry(key: accountId, value: adjustment) in adjustments.entries) {
+        await (update(accounts)..where((t) => t.id.equals(accountId))).write(
+          AccountsCompanion.custom(initialBalance: accounts.initialBalance + Constant(adjustment)),
+        );
+      }
+
+      // A scheduled transfer without a destination would take money out of the
+      // source account and put it nowhere.
+      final recurring = attachedDatabase.recurringTransactions;
+      await (update(recurring)
+            ..where((t) => t.type.equalsValue(TransactionType.transfer) & t.destinationAccountId.isIn(removedIds)))
+          .write(const RecurringTransactionsCompanion(isActive: Value(false)));
+
+      return await (delete(accounts)..where((t) => t.id.equals(id))).go();
+    });
+  }
 
   /// Updates display sorting order for multiple accounts in a single batch.
   Future<void> updateAccountsSort(List<Account> sortedAccounts) async {

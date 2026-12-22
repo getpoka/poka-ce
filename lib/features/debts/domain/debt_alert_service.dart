@@ -10,52 +10,54 @@ import 'package:poka_ce/i18n/strings.g.dart';
 /// Domain service that monitors unsettled debts/loans approaching due dates and schedules reminders.
 class DebtAlertService {
   /// Creates a [DebtAlertService] with the provided [IDebtRepository].
-  const new({required IDebtRepository debtRepository}) : _debtRepo = debtRepository;
+  ///
+  /// `formatAmount` turns stored ISO 4217 minor units into readable text.
+  const new({required IDebtRepository debtRepository, required this._formatAmount}) : _debtRepo = debtRepository;
 
   final IDebtRepository _debtRepo;
+  final Future<String> Function(int minorUnits) _formatAmount;
 
-  /// Checks for debts that are due within the next 3 days or already overdue,
+  /// Checks for unpaid debts that are due within the next 3 days or already overdue,
   /// and triggers a local notification.
   Future<void> checkAlerts() async {
     try {
-      final debtsResult = await _debtRepo.getDebts();
+      final debtsResult = await _debtRepo.getActiveDebts();
       if (debtsResult is! Success<List<DebtModel>, Failure>) return;
 
       final debts = debtsResult.value;
       final now = DateTime.now();
-      // Normalize to start of day for comparison
-      final today = DateTime(now.year, now.month, now.day);
 
       for (final debt in debts) {
         final dueDateStr = debt.dueDate;
         if (dueDateStr == null) continue; // Safety check
         final dueDate = DateTime.parse(dueDateStr);
-        final dueDay = DateTime(dueDate.year, dueDate.month, dueDate.day);
+        // Compared in UTC so that a daylight-saving change cannot shorten a day.
+        final difference = DateTime.utc(
+          dueDate.year,
+          dueDate.month,
+          dueDate.day,
+        ).difference(DateTime.utc(now.year, now.month, now.day)).inDays;
+        if (difference > 3) continue;
 
-        final difference = dueDay.difference(today).inDays;
+        final amount = await _formatAmount(debt.remainingAmount);
 
         final isLoan = debt.type == DebtType.loan;
         final typeString = isLoan ? t.debts.debtTypeLoan : t.debts.debtTypeDebt;
         final actionString = isLoan ? t.debts.actionCollect : t.debts.actionPay;
 
-        if (difference <= 3 && difference >= 0) {
+        if (difference >= 0) {
           final whenString = difference == 0 ? t.debts.today : t.debts.inDays(days: difference);
 
           await notificationService.showNotification(
             id: debt.id.hashCode,
             title: t.debts.reminder(type: typeString, name: debt.personName),
-            body: t.debts.reminderAlert(
-              type: typeString,
-              amount: debt.remainingAmount.toString(),
-              action: actionString,
-              when: whenString,
-            ),
+            body: t.debts.reminderAlert(type: typeString, amount: amount, action: actionString, when: whenString),
           );
-        } else if (difference < 0) {
+        } else {
           await notificationService.showNotification(
             id: debt.id.hashCode,
             title: t.debts.due(type: typeString, name: debt.personName),
-            body: t.debts.overdueAlert(type: typeString, amount: debt.remainingAmount.toString(), action: actionString),
+            body: t.debts.overdueAlert(type: typeString, amount: amount, action: actionString),
           );
         }
       }

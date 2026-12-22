@@ -149,4 +149,34 @@ void main() {
       expect(c.personName, 'b');
     });
   });
+
+  group('editing the total of a debt', () {
+    Future<DebtModel> edit(DebtModel debt, int total) async {
+      final container = createContainer();
+      final n = container.read(debtFormProvider.notifier)..init(debt);
+      n.setAmount(total);
+      await n.save();
+      return verify(() => mockRepo.updateDebt(captureAny())).captured.single as DebtModel;
+    }
+
+    test('keeps what was already paid', () async {
+      final updated = await edit(sample().copyWith(remainingAmount: 600), 2000);
+      expect((updated.amount, updated.remainingAmount, updated.status), (2000, 1600, DebtStatus.active));
+    });
+
+    test('settles the debt when the new total is already covered', () async {
+      final updated = await edit(sample().copyWith(remainingAmount: 600), 300);
+      expect((updated.remainingAmount, updated.status), (0, DebtStatus.paid));
+    });
+
+    test('reopens a paid debt when the total grows', () async {
+      final updated = await edit(sample().copyWith(remainingAmount: 0, status: DebtStatus.paid), 1500);
+      expect((updated.remainingAmount, updated.status), (500, DebtStatus.active));
+    });
+
+    test('leaves a paid debt alone when only other fields change', () async {
+      final updated = await edit(sample().copyWith(remainingAmount: 0, status: DebtStatus.paid), 1000);
+      expect((updated.remainingAmount, updated.status), (0, DebtStatus.paid));
+    });
+  });
 }

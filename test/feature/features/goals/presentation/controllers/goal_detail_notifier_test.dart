@@ -2,6 +2,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
+import 'package:drift/native.dart';
+import 'package:poka_ce/core/extensions/num_extension.dart';
+import 'package:poka_ce/core/extensions/string_extension.dart';
+import 'package:poka_ce/core/services/preferences_service.dart';
+import 'package:poka_ce/database/database.dart' hide Transaction;
+import 'package:poka_ce/features/settings/domain/currency_model.dart';
+import 'package:poka_ce/features/settings/domain/settings_model.dart';
+import 'package:poka_ce/features/settings/presentation/controllers/settings_notifier.dart';
+import 'package:poka_ce/features/transactions/presentation/widgets/forms/transaction_form_sheet.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:poka_ce/app/providers/repository_providers.dart';
 import 'package:poka_ce/core/enums.dart';
 import 'package:poka_ce/core/error/failure.dart';
@@ -32,6 +42,16 @@ class _FakeGoalNotifier extends GoalNotifier {
     updateCalled = true;
     updatedGoal = model;
   }
+}
+
+class _UsdSettings extends SettingsNotifier {
+  @override
+  SettingsState build() => SettingsState(
+    settings: SettingsModel(
+      themeMode: 'light',
+      baseCurrency: CurrencyModel(id: 'usd', code: 'USD', name: 'US Dollar', symbol: r'$', precision: 2),
+    ),
+  );
 }
 
 void main() {
@@ -68,6 +88,44 @@ void main() {
 
     tearDown(() {
       container.dispose();
+    });
+
+    testWidgets('fulfillGoal fills in the target in major units', (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final db = AppDatabase(connection: NativeDatabase.memory());
+      final scope = ProviderContainer(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          databaseProvider.overrideWithValue(db),
+          goalProvider.overrideWith(() => fakeGoalNotifier),
+          settingsProvider.overrideWith(_UsdSettings.new),
+        ],
+      );
+      await tester.pumpWidget(
+        wrap(
+          Consumer(
+            builder: (context, ref, _) => TextButton(
+              onPressed: () =>
+                  ref.read(goalDetailProvider.notifier).fulfillGoal(context, dummyGoal.copyWith(targetAmount: 125050)),
+              child: const Text('fulfill'),
+            ),
+          ),
+          scope,
+        ),
+      );
+      await tester.tap(find.text('fulfill'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+
+      final form = tester.widget<TransactionFormSheet>(find.byType(TransactionFormSheet));
+      expect(form.initialAmount!.toMinorUnits(precision: 2), 125050);
+
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+      scope.dispose();
+      await tester.pumpAndSettle();
+      await db.close();
     });
 
     testWidgets('deleteGoal confirmation true', (tester) async {

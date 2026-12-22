@@ -58,7 +58,7 @@ class AccountGrid extends ConsumerWidget {
               final confirm = await showPokaConfirmDialog(
                 context,
                 title: t.accounts.deleteAccount,
-                body: t.accounts.areYouSureYouWantToDeleteThisAccountItWillBeHiddenFromTheApp,
+                body: t.accounts.deleteAccountWarning,
                 confirmText: t.accounts.delete,
               );
               if (confirm == true) {

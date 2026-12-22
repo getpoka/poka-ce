@@ -4,6 +4,7 @@ import 'package:poka_ce/app/providers/repository_providers.dart';
 import 'package:poka_ce/core/enums.dart';
 import 'package:poka_ce/core/error/failure.dart';
 import 'package:poka_ce/core/error/result.dart';
+import 'package:poka_ce/database/converters/local_date_converter.dart';
 import 'package:poka_ce/features/recurring/domain/i_recurring_repository.dart';
 import 'package:poka_ce/features/recurring/domain/recurring_model.dart';
 import 'package:poka_ce/features/recurring/presentation/controllers/recurring_list_notifier.dart';
@@ -35,6 +36,8 @@ void main() {
   late MockTransactionRepo transactionRepo;
 
   setUpAll(() {
+    registerFallbackValue(<String>{});
+    registerFallbackValue(<TransactionType>{});
     registerFallbackValue(FakeTransactionModel());
     registerFallbackValue(FakeRecurringModel());
   });
@@ -42,6 +45,17 @@ void main() {
   setUp(() {
     recurringRepo = MockRecurringRepo();
     transactionRepo = MockTransactionRepo();
+    when(
+      () => transactionRepo.watchTransactions(
+        startDate: any(named: 'startDate'),
+        endDate: any(named: 'endDate'),
+        accountIds: any(named: 'accountIds'),
+        categoryIds: any(named: 'categoryIds'),
+        types: any(named: 'types'),
+        debtIds: any(named: 'debtIds'),
+        recurringIds: any(named: 'recurringIds'),
+      ),
+    ).thenAnswer((_) => Stream.value(const Success([])));
   });
 
   ProviderContainer containerWith(FakeRecurringListNotifier list) {
@@ -60,7 +74,7 @@ void main() {
     type: TransactionType.expense,
     amount: 50000,
     period: RecurringPeriod.monthly,
-    nextDate: '2026-08-01',
+    nextDate: todayAsLocalDate(DateTime.now()),
     createdAt: DateTime(2026, 1, 1),
     updatedAt: DateTime(2026, 1, 1),
   );

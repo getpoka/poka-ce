@@ -85,7 +85,7 @@ class _Translations$accounts$vi extends Translations$accounts$en {
 	@override String get accounts => 'Tài khoản';
 	@override String get mainAccounts => 'Tài khoản chính';
 	@override String get deleteAccount => 'Xóa tài khoản';
-	@override String get areYouSureYouWantToDeleteThisAccountItWillBeHiddenFromTheApp => 'Bạn có chắc muốn xóa tài khoản này? Tài khoản sẽ bị ẩn khỏi ứng dụng.';
+	@override String get deleteAccountWarning => 'Xóa tài khoản này cùng các ví phụ và mọi giao dịch? Số dư các tài khoản khác không đổi. Không thể hoàn tác thao tác này.';
 	@override String get delete => 'Xóa';
 	@override String get account => 'Tài khoản';
 	@override String get totalBalance => 'Tổng số dư';
@@ -93,7 +93,7 @@ class _Translations$accounts$vi extends Translations$accounts$en {
 	@override String get deletePocket => 'Xóa ví phụ';
 	@override String get cannotDeleteMainPocket => 'Không thể xóa ví phụ chính';
 	@override String get mainPocket => 'Chính';
-	@override String get areYouSureYouWantToDeleteThisPocketItWillBeHiddenFromTheApp => 'Bạn có chắc muốn xóa ví phụ này? Ví phụ sẽ bị ẩn khỏi ứng dụng.';
+	@override String get deletePocketWarning => 'Xóa ví phụ này cùng mọi giao dịch của nó? Số dư các tài khoản khác không đổi. Không thể hoàn tác thao tác này.';
 	@override String get nameCannotBeEmpty => 'Tên không được để trống';
 	@override String get egMainWallet => 'ví dụ: Ví chính';
 	@override String get egPocket => 'ví dụ: Đi chợ, Du lịch';
@@ -1151,7 +1151,7 @@ extension on TranslationsVi {
 			'accounts.accounts' => 'Tài khoản',
 			'accounts.mainAccounts' => 'Tài khoản chính',
 			'accounts.deleteAccount' => 'Xóa tài khoản',
-			'accounts.areYouSureYouWantToDeleteThisAccountItWillBeHiddenFromTheApp' => 'Bạn có chắc muốn xóa tài khoản này? Tài khoản sẽ bị ẩn khỏi ứng dụng.',
+			'accounts.deleteAccountWarning' => 'Xóa tài khoản này cùng các ví phụ và mọi giao dịch? Số dư các tài khoản khác không đổi. Không thể hoàn tác thao tác này.',
 			'accounts.delete' => 'Xóa',
 			'accounts.account' => 'Tài khoản',
 			'accounts.totalBalance' => 'Tổng số dư',
@@ -1159,7 +1159,7 @@ extension on TranslationsVi {
 			'accounts.deletePocket' => 'Xóa ví phụ',
 			'accounts.cannotDeleteMainPocket' => 'Không thể xóa ví phụ chính',
 			'accounts.mainPocket' => 'Chính',
-			'accounts.areYouSureYouWantToDeleteThisPocketItWillBeHiddenFromTheApp' => 'Bạn có chắc muốn xóa ví phụ này? Ví phụ sẽ bị ẩn khỏi ứng dụng.',
+			'accounts.deletePocketWarning' => 'Xóa ví phụ này cùng mọi giao dịch của nó? Số dư các tài khoản khác không đổi. Không thể hoàn tác thao tác này.',
 			'accounts.nameCannotBeEmpty' => 'Tên không được để trống',
 			'accounts.egMainWallet' => 'ví dụ: Ví chính',
 			'accounts.egPocket' => 'ví dụ: Đi chợ, Du lịch',

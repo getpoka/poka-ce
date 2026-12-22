@@ -116,8 +116,8 @@ class Translations$accounts$en {
 	/// en: 'Delete Account'
 	String get deleteAccount => 'Delete Account';
 
-	/// en: 'Are you sure you want to delete this account? It will be hidden from the app.'
-	String get areYouSureYouWantToDeleteThisAccountItWillBeHiddenFromTheApp => 'Are you sure you want to delete this account? It will be hidden from the app.';
+	/// en: 'Delete this account, its pockets and all their transactions? Balances of your other accounts stay the same. This cannot be undone.'
+	String get deleteAccountWarning => 'Delete this account, its pockets and all their transactions? Balances of your other accounts stay the same. This cannot be undone.';
 
 	/// en: 'Delete'
 	String get delete => 'Delete';
@@ -140,8 +140,8 @@ class Translations$accounts$en {
 	/// en: 'Main'
 	String get mainPocket => 'Main';
 
-	/// en: 'Are you sure you want to delete this pocket? It will be hidden from the app.'
-	String get areYouSureYouWantToDeleteThisPocketItWillBeHiddenFromTheApp => 'Are you sure you want to delete this pocket? It will be hidden from the app.';
+	/// en: 'Delete this pocket and all its transactions? Balances of your other accounts stay the same. This cannot be undone.'
+	String get deletePocketWarning => 'Delete this pocket and all its transactions? Balances of your other accounts stay the same. This cannot be undone.';
 
 	/// en: 'Name cannot be empty'
 	String get nameCannotBeEmpty => 'Name cannot be empty';
@@ -2543,7 +2543,7 @@ extension on Translations {
 			'accounts.accounts' => 'Accounts',
 			'accounts.mainAccounts' => 'Main Accounts',
 			'accounts.deleteAccount' => 'Delete Account',
-			'accounts.areYouSureYouWantToDeleteThisAccountItWillBeHiddenFromTheApp' => 'Are you sure you want to delete this account? It will be hidden from the app.',
+			'accounts.deleteAccountWarning' => 'Delete this account, its pockets and all their transactions? Balances of your other accounts stay the same. This cannot be undone.',
 			'accounts.delete' => 'Delete',
 			'accounts.account' => 'Account',
 			'accounts.totalBalance' => 'Total Balance',
@@ -2551,7 +2551,7 @@ extension on Translations {
 			'accounts.deletePocket' => 'Delete Pocket',
 			'accounts.cannotDeleteMainPocket' => 'Main pocket cannot be deleted',
 			'accounts.mainPocket' => 'Main',
-			'accounts.areYouSureYouWantToDeleteThisPocketItWillBeHiddenFromTheApp' => 'Are you sure you want to delete this pocket? It will be hidden from the app.',
+			'accounts.deletePocketWarning' => 'Delete this pocket and all its transactions? Balances of your other accounts stay the same. This cannot be undone.',
 			'accounts.nameCannotBeEmpty' => 'Name cannot be empty',
 			'accounts.egMainWallet' => 'e.g., Main Wallet',
 			'accounts.egPocket' => 'e.g., Groceries, Holiday',

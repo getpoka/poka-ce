@@ -136,4 +136,71 @@ void main() {
       expect(data.trendPoints.length, 6);
     });
   });
+
+  group('period boundaries', () {
+    TransactionModel spend(String date, int amount) => TransactionModel(
+      id: date,
+      accountId: 'a',
+      type: TransactionType.expense,
+      amount: amount,
+      transactionDate: date,
+      createdAt: DateTime(2026),
+      updatedAt: DateTime(2026),
+    );
+
+    test('December is compared with November only', () {
+      final data = ReportAnalyticsService.calculate(
+        [
+          spend('2026-10-31T12:00:00', 1),
+          spend('2026-11-01T00:00:00', 10),
+          spend('2026-11-30T23:59:59', 100),
+          spend('2026-12-01T00:00:00', 1000),
+        ],
+        const [],
+        ReportPeriod.thisMonth,
+        currentTime: DateTime(2026, 12, 22),
+      );
+      expect(data.summary.totalExpense, 1000);
+      expect(data.comparison.prevExpense, 110);
+    });
+
+    test('March is compared with the whole of February', () {
+      final data = ReportAnalyticsService.calculate(
+        [spend('2026-01-31T12:00:00', 1), spend('2026-02-01T08:00:00', 10), spend('2026-02-28T20:00:00', 100)],
+        const [],
+        ReportPeriod.lastMonth,
+        currentTime: DateTime(2026, 4, 3),
+      );
+      expect(data.comparison.prevExpense, 110);
+    });
+
+    test('three months are compared with the three before them', () {
+      final data = ReportAnalyticsService.calculate(
+        [spend('2026-06-30T12:00:00', 1), spend('2026-07-01T00:00:00', 10), spend('2026-09-30T23:00:00', 100)],
+        const [],
+        ReportPeriod.last3Months,
+        currentTime: DateTime(2026, 12, 22),
+      );
+      expect(data.comparison.prevExpense, 110);
+    });
+
+    test('a custom range from the calendar covers its first and last day', () {
+      final data = ReportAnalyticsService.calculate(
+        [
+          spend('2026-03-06T23:59:59', 1),
+          spend('2026-03-07T00:00:00', 10),
+          spend('2026-03-09T23:59:59', 100),
+          spend('2026-03-10T00:00:00', 1000),
+          spend('2026-03-12T23:30:00', 10000),
+          spend('2026-03-13T00:00:00', 100000),
+        ],
+        const [],
+        ReportPeriod.custom,
+        customStart: DateTime.utc(2026, 3, 10),
+        customEnd: DateTime.utc(2026, 3, 12),
+      );
+      expect(data.summary.totalExpense, 11000);
+      expect(data.comparison.prevExpense, 110);
+    });
+  });
 }

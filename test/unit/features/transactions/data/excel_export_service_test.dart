@@ -44,8 +44,10 @@ void main() {
   late MockAccountRepository mockAccRepo;
   late MockCategoryRepository mockCatRepo;
   late ExcelExportService service;
+  var precision = 0;
 
   setUp(() {
+    precision = 0;
     mockTxRepo = MockTransactionRepository();
     mockAccRepo = MockAccountRepository();
     mockCatRepo = MockCategoryRepository();
@@ -54,6 +56,7 @@ void main() {
       transactionRepository: mockTxRepo,
       accountRepository: mockAccRepo,
       categoryRepository: mockCatRepo,
+      resolvePrecision: (accountId) async => precision,
     );
   });
 
@@ -201,5 +204,47 @@ void main() {
       // Clean up after test
       await service.cleanupOldExports();
     });
+  });
+
+  test('writes amounts in major units using the ISO 4217 exponent', () async {
+    final now = DateTime(2026, 9, 8);
+    when(() => mockCatRepo.getCategories()).thenAnswer((_) async => const Success([]));
+    when(() => mockAccRepo.getAccounts()).thenAnswer(
+      (_) async => Success([
+        AccountModel(
+          id: 'a',
+          name: 'a',
+          type: AccountType.assets,
+          balance: -1250,
+          initialBalance: 1250,
+          createdAt: now,
+          updatedAt: now,
+        ),
+      ]),
+    );
+    when(() => mockTxRepo.getTransactions()).thenAnswer(
+      (_) async => Success([
+        TransactionModel(
+          id: 't',
+          accountId: 'a',
+          type: TransactionType.expense,
+          amount: 1250,
+          transactionDate: '2026-09-08T14:30:00',
+          createdAt: now,
+          updatedAt: now,
+        ),
+      ]),
+    );
+
+    for (final (exponent, expected) in [(0, 1250.0), (2, 12.5), (3, 1.25)]) {
+      precision = exponent;
+      final file = (await service.exportToFile() as Success<File, Failure>).value;
+      final excel = Excel.decodeBytes(file.readAsBytesSync());
+      double cell(String sheet, int column) => double.parse(excel[sheet].rows[1][column]!.value.toString());
+      expect(cell('Transactions', 6), expected);
+      expect(cell('Accounts', 3), -expected);
+      expect(cell('Accounts', 4), expected);
+      file.deleteSync();
+    }
   });
 }

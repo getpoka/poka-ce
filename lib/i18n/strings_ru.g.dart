@@ -85,7 +85,7 @@ class _Translations$accounts$ru extends Translations$accounts$en {
 	@override String get accounts => 'Счета';
 	@override String get mainAccounts => 'Основные счета';
 	@override String get deleteAccount => 'Удалить счет';
-	@override String get areYouSureYouWantToDeleteThisAccountItWillBeHiddenFromTheApp => 'Вы уверены, что хотите удалить этот счет? Он будет скрыт в приложении.';
+	@override String get deleteAccountWarning => 'Удалить этот счет вместе с карманами и всеми транзакциями? Балансы других счетов не изменятся. Это действие нельзя отменить.';
 	@override String get delete => 'Удалить';
 	@override String get account => 'Счет';
 	@override String get totalBalance => 'Общий баланс';
@@ -93,7 +93,7 @@ class _Translations$accounts$ru extends Translations$accounts$en {
 	@override String get deletePocket => 'Удалить карман';
 	@override String get cannotDeleteMainPocket => 'Основной карман нельзя удалить';
 	@override String get mainPocket => 'Основной';
-	@override String get areYouSureYouWantToDeleteThisPocketItWillBeHiddenFromTheApp => 'Вы уверены, что хотите удалить этот карман? Он будет скрыт в приложении.';
+	@override String get deletePocketWarning => 'Удалить этот карман вместе со всеми транзакциями? Балансы других счетов не изменятся. Это действие нельзя отменить.';
 	@override String get nameCannotBeEmpty => 'Название не может быть пустым';
 	@override String get egMainWallet => 'напр., Основной кошелек';
 	@override String get egPocket => 'напр., Продукты, Отпуск';
@@ -1151,7 +1151,7 @@ extension on TranslationsRu {
 			'accounts.accounts' => 'Счета',
 			'accounts.mainAccounts' => 'Основные счета',
 			'accounts.deleteAccount' => 'Удалить счет',
-			'accounts.areYouSureYouWantToDeleteThisAccountItWillBeHiddenFromTheApp' => 'Вы уверены, что хотите удалить этот счет? Он будет скрыт в приложении.',
+			'accounts.deleteAccountWarning' => 'Удалить этот счет вместе с карманами и всеми транзакциями? Балансы других счетов не изменятся. Это действие нельзя отменить.',
 			'accounts.delete' => 'Удалить',
 			'accounts.account' => 'Счет',
 			'accounts.totalBalance' => 'Общий баланс',
@@ -1159,7 +1159,7 @@ extension on TranslationsRu {
 			'accounts.deletePocket' => 'Удалить карман',
 			'accounts.cannotDeleteMainPocket' => 'Основной карман нельзя удалить',
 			'accounts.mainPocket' => 'Основной',
-			'accounts.areYouSureYouWantToDeleteThisPocketItWillBeHiddenFromTheApp' => 'Вы уверены, что хотите удалить этот карман? Он будет скрыт в приложении.',
+			'accounts.deletePocketWarning' => 'Удалить этот карман вместе со всеми транзакциями? Балансы других счетов не изменятся. Это действие нельзя отменить.',
 			'accounts.nameCannotBeEmpty' => 'Название не может быть пустым',
 			'accounts.egMainWallet' => 'напр., Основной кошелек',
 			'accounts.egPocket' => 'напр., Продукты, Отпуск',

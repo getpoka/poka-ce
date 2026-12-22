@@ -85,7 +85,7 @@ class _Translations$accounts$de extends Translations$accounts$en {
 	@override String get accounts => 'Konten';
 	@override String get mainAccounts => 'Hauptkonten';
 	@override String get deleteAccount => 'Konto löschen';
-	@override String get areYouSureYouWantToDeleteThisAccountItWillBeHiddenFromTheApp => 'Möchtest du dieses Konto wirklich löschen? Es wird in der App ausgeblendet.';
+	@override String get deleteAccountWarning => 'Dieses Konto mit seinen Pockets und allen Transaktionen löschen? Die Salden deiner anderen Konten bleiben gleich. Das kann nicht rückgängig gemacht werden.';
 	@override String get delete => 'Löschen';
 	@override String get account => 'Konto';
 	@override String get totalBalance => 'Gesamtsaldo';
@@ -93,7 +93,7 @@ class _Translations$accounts$de extends Translations$accounts$en {
 	@override String get deletePocket => 'Pocket löschen';
 	@override String get cannotDeleteMainPocket => 'Haupt-Pocket kann nicht gelöscht werden';
 	@override String get mainPocket => 'Haupt';
-	@override String get areYouSureYouWantToDeleteThisPocketItWillBeHiddenFromTheApp => 'Möchtest du dieses Pocket wirklich löschen? Es wird in der App ausgeblendet.';
+	@override String get deletePocketWarning => 'Dieses Pocket mit allen Transaktionen löschen? Die Salden deiner anderen Konten bleiben gleich. Das kann nicht rückgängig gemacht werden.';
 	@override String get nameCannotBeEmpty => 'Name darf nicht leer sein';
 	@override String get egMainWallet => 'z. B. Haupt-Wallet';
 	@override String get egPocket => 'z. B. Einkäufe, Urlaub';
@@ -1151,7 +1151,7 @@ extension on TranslationsDe {
 			'accounts.accounts' => 'Konten',
 			'accounts.mainAccounts' => 'Hauptkonten',
 			'accounts.deleteAccount' => 'Konto löschen',
-			'accounts.areYouSureYouWantToDeleteThisAccountItWillBeHiddenFromTheApp' => 'Möchtest du dieses Konto wirklich löschen? Es wird in der App ausgeblendet.',
+			'accounts.deleteAccountWarning' => 'Dieses Konto mit seinen Pockets und allen Transaktionen löschen? Die Salden deiner anderen Konten bleiben gleich. Das kann nicht rückgängig gemacht werden.',
 			'accounts.delete' => 'Löschen',
 			'accounts.account' => 'Konto',
 			'accounts.totalBalance' => 'Gesamtsaldo',
@@ -1159,7 +1159,7 @@ extension on TranslationsDe {
 			'accounts.deletePocket' => 'Pocket löschen',
 			'accounts.cannotDeleteMainPocket' => 'Haupt-Pocket kann nicht gelöscht werden',
 			'accounts.mainPocket' => 'Haupt',
-			'accounts.areYouSureYouWantToDeleteThisPocketItWillBeHiddenFromTheApp' => 'Möchtest du dieses Pocket wirklich löschen? Es wird in der App ausgeblendet.',
+			'accounts.deletePocketWarning' => 'Dieses Pocket mit allen Transaktionen löschen? Die Salden deiner anderen Konten bleiben gleich. Das kann nicht rückgängig gemacht werden.',
 			'accounts.nameCannotBeEmpty' => 'Name darf nicht leer sein',
 			'accounts.egMainWallet' => 'z. B. Haupt-Wallet',
 			'accounts.egPocket' => 'z. B. Einkäufe, Urlaub',
