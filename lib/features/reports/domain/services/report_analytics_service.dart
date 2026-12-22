@@ -137,22 +137,23 @@ class ReportAnalyticsService {
 
   /// Computes comprehensive financial report metrics (cashflow, category breakdown, trends, and budget utilization)
   /// for the specified [period] across [allTransactions] and [categories].
+  ///
+  /// [currentTime] replaces the system clock in tests.
   static ReportData calculate(
     List<TransactionModel> allTransactions,
     List<CategoryModel> categories,
     ReportPeriod period, {
     DateTime? customStart,
     DateTime? customEnd,
+    DateTime? currentTime,
   }) {
-    final now = DateTime.now();
+    final now = currentTime ?? DateTime.now();
 
     // ── Date range ────────────────────────────────────────────────────────────
     final (DateTime start, DateTime end) = dateRange(period, now, customStart, customEnd);
 
     // ── Previous period ───────────────────────────────────────────────────────
-    final periodLength = end.difference(start);
-    final prevEnd = start.subtract(const Duration(seconds: 1));
-    final prevStart = prevEnd.subtract(periodLength);
+    final (DateTime prevStart, DateTime prevEnd) = _previousRange(period, start, end);
 
     final txs = _filterTx(allTransactions, start, end);
     final prevTxs = _filterTx(allTransactions, prevStart, prevEnd);
@@ -278,11 +279,36 @@ class ReportAnalyticsService {
         DateTime(now.year, now.month + 1).subtract(const Duration(seconds: 1)),
       ),
       ReportPeriod.custom => (
-        customStart ?? DateTime(now.year, now.month),
-        customEnd ?? DateTime(now.year, now.month + 1).subtract(const Duration(seconds: 1)),
+        _startOfDay(customStart ?? DateTime(now.year, now.month)),
+        _endOfDay(customEnd ?? DateTime(now.year, now.month + 1, 0)),
       ),
     };
   }
+
+  /// The period right before [start]: whole calendar months for month-based
+  /// periods, or the same number of days for a custom range.
+  static (DateTime, DateTime) _previousRange(ReportPeriod period, DateTime start, DateTime end) {
+    final months = switch (period) {
+      ReportPeriod.thisMonth || ReportPeriod.lastMonth => 1,
+      ReportPeriod.last3Months => 3,
+      ReportPeriod.last6Months => 6,
+      ReportPeriod.custom => null,
+    };
+    final prevEnd = _endOfDay(DateTime(start.year, start.month, start.day - 1));
+    if (months != null) return (DateTime(start.year, start.month - months), prevEnd);
+
+    final days = _daysBetween(start, end) + 1;
+    return (DateTime(start.year, start.month, start.day - days), prevEnd);
+  }
+
+  /// Picked dates may arrive as UTC midnights; only their calendar date matters.
+  static DateTime _startOfDay(DateTime date) => DateTime(date.year, date.month, date.day);
+
+  static DateTime _endOfDay(DateTime date) => DateTime(date.year, date.month, date.day, 23, 59, 59);
+
+  /// Calendar days from [a] to [b], unaffected by daylight-saving changes.
+  static int _daysBetween(DateTime a, DateTime b) =>
+      DateTime.utc(b.year, b.month, b.day).difference(DateTime.utc(a.year, a.month, a.day)).inDays;
 
   static List<TransactionModel> _filterTx(List<TransactionModel> txs, DateTime start, DateTime end) {
     return txs.where((t) {
@@ -303,7 +329,7 @@ class ReportAnalyticsService {
     final buckets = List.generate(4, (_) => (income: 0.0, expense: 0.0));
     for (final tx in txs) {
       final d = DateTime.parse(tx.transactionDate);
-      final dayOffset = d.difference(start).inDays;
+      final dayOffset = _daysBetween(start, d);
       final week = (dayOffset ~/ 7).clamp(0, 3);
       if (tx.type == TransactionType.income) {
         buckets[week] = (income: buckets[week].income + tx.amount, expense: buckets[week].expense);

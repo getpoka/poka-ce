@@ -85,7 +85,7 @@ class _Translations$accounts$es extends Translations$accounts$en {
 	@override String get accounts => 'Cuentas';
 	@override String get mainAccounts => 'Cuentas principales';
 	@override String get deleteAccount => 'Eliminar cuenta';
-	@override String get areYouSureYouWantToDeleteThisAccountItWillBeHiddenFromTheApp => '¿Seguro que deseas eliminar esta cuenta? Se ocultará de la aplicación.';
+	@override String get deleteAccountWarning => '¿Eliminar esta cuenta, sus bolsillos y todas sus transacciones? Los saldos de tus otras cuentas no cambian. Esta acción no se puede deshacer.';
 	@override String get delete => 'Eliminar';
 	@override String get account => 'Cuenta';
 	@override String get totalBalance => 'Saldo total';
@@ -93,7 +93,7 @@ class _Translations$accounts$es extends Translations$accounts$en {
 	@override String get deletePocket => 'Eliminar bolsillo';
 	@override String get cannotDeleteMainPocket => 'El bolsillo principal no se puede eliminar';
 	@override String get mainPocket => 'Principal';
-	@override String get areYouSureYouWantToDeleteThisPocketItWillBeHiddenFromTheApp => '¿Seguro que deseas eliminar este bolsillo? Se ocultará de la aplicación.';
+	@override String get deletePocketWarning => '¿Eliminar este bolsillo y todas sus transacciones? Los saldos de tus otras cuentas no cambian. Esta acción no se puede deshacer.';
 	@override String get nameCannotBeEmpty => 'El nombre no puede estar vacío';
 	@override String get egMainWallet => 'p. ej., Billetera principal';
 	@override String get egPocket => 'p. ej., Comestibles, Vacaciones';
@@ -1151,7 +1151,7 @@ extension on TranslationsEs {
 			'accounts.accounts' => 'Cuentas',
 			'accounts.mainAccounts' => 'Cuentas principales',
 			'accounts.deleteAccount' => 'Eliminar cuenta',
-			'accounts.areYouSureYouWantToDeleteThisAccountItWillBeHiddenFromTheApp' => '¿Seguro que deseas eliminar esta cuenta? Se ocultará de la aplicación.',
+			'accounts.deleteAccountWarning' => '¿Eliminar esta cuenta, sus bolsillos y todas sus transacciones? Los saldos de tus otras cuentas no cambian. Esta acción no se puede deshacer.',
 			'accounts.delete' => 'Eliminar',
 			'accounts.account' => 'Cuenta',
 			'accounts.totalBalance' => 'Saldo total',
@@ -1159,7 +1159,7 @@ extension on TranslationsEs {
 			'accounts.deletePocket' => 'Eliminar bolsillo',
 			'accounts.cannotDeleteMainPocket' => 'El bolsillo principal no se puede eliminar',
 			'accounts.mainPocket' => 'Principal',
-			'accounts.areYouSureYouWantToDeleteThisPocketItWillBeHiddenFromTheApp' => '¿Seguro que deseas eliminar este bolsillo? Se ocultará de la aplicación.',
+			'accounts.deletePocketWarning' => '¿Eliminar este bolsillo y todas sus transacciones? Los saldos de tus otras cuentas no cambian. Esta acción no se puede deshacer.',
 			'accounts.nameCannotBeEmpty' => 'El nombre no puede estar vacío',
 			'accounts.egMainWallet' => 'p. ej., Billetera principal',
 			'accounts.egPocket' => 'p. ej., Comestibles, Vacaciones',

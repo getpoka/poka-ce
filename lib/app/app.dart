@@ -17,7 +17,11 @@ import 'package:poka_ce/theme/theme.dart';
 
 /// Root widget for Poka CE.
 class PokaApp extends HookConsumerWidget {
-  const new({super.key});
+  /// Creates the root widget. [now] replaces the system clock in tests.
+  const new({super.key, this.now});
+
+  /// Clock used to measure how long the app stayed in the background.
+  final DateTime Function()? now;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -25,24 +29,27 @@ class PokaApp extends HookConsumerWidget {
     final settingsState = ref.watch(settingsProvider);
 
     // ── App Lock Background Grace Period (1 minute) ──────────────────────────
-    final lifecycleState = useAppLifecycleState();
     final lastBackgroundedAt = useRef<DateTime?>(null);
+    final getCurrentTime = now ?? DateTime.now;
 
-    useEffect(() {
-      if (lifecycleState == AppLifecycleState.paused || lifecycleState == AppLifecycleState.hidden) {
-        lastBackgroundedAt.value = DateTime.now();
-      } else if (lifecycleState == AppLifecycleState.resumed) {
-        if (lastBackgroundedAt.value != null) {
-          final elapsed = DateTime.now().difference(lastBackgroundedAt.value!);
-          final isSuppressed = ref.read(appLockSuppressionProvider);
-          if (!isSuppressed && elapsed >= const Duration(minutes: 1)) {
-            ref.read(appLockControllerProvider.notifier).lock();
-          }
-          lastBackgroundedAt.value = null;
+    // Frames stop while the app is hidden or paused, so this has to react to the
+    // lifecycle event itself: an effect tied to a rebuild never sees those states.
+    useOnAppLifecycleStateChange((previous, current) {
+      if (current == AppLifecycleState.paused || current == AppLifecycleState.hidden) {
+        // `hidden` also fires on the way back, so keep the first timestamp.
+        lastBackgroundedAt.value ??= getCurrentTime();
+      } else if (current == AppLifecycleState.resumed) {
+        final backgroundedAt = lastBackgroundedAt.value;
+        if (backgroundedAt == null) return;
+        lastBackgroundedAt.value = null;
+
+        final elapsed = getCurrentTime().difference(backgroundedAt);
+        final isSuppressed = ref.read(appLockSuppressionProvider);
+        if (!isSuppressed && elapsed >= const Duration(minutes: 1)) {
+          ref.read(appLockControllerProvider.notifier).lock();
         }
       }
-      return null;
-    }, [lifecycleState]);
+    });
 
     var themeMode = ThemeMode.system;
     switch (settingsState.settings?.themeMode) {

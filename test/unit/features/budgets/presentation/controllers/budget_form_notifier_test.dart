@@ -99,6 +99,19 @@ void main() {
       expect(container.read(budgetFormProvider).error, 'Amount must be greater than 0');
     });
 
+    test('rejects a reset day outside 1 to 31', () async {
+      for (final day in [0, -3, 32]) {
+        final container = createContainer();
+        final n = container.read(budgetFormProvider.notifier);
+        n.setName('Test');
+        n.setAmount(100);
+        n.setResetDay(day);
+        await n.save();
+        expect(container.read(budgetFormProvider).error, isNotNull);
+      }
+      verifyNever(() => mockRepo.createBudget(any()));
+    });
+
     test('save create success', () async {
       when(() => mockRepo.createBudget(any())).thenAnswer((_) async => const Success(null));
       final container = createContainer();

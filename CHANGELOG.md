@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Deleting an account or pocket now warns that its transactions are permanently deleted too.
+
+### Fixed
+- Fixed the app lock not returning after the app spent more than a minute in the background.
+- Fixed changing the total of a debt leaving its remaining amount and status out of date.
+- Recurring transactions now catch up on every missed period instead of only one, return to the 29th, 30th or 31st after a shorter month, and no longer stall when clocks go back. Missed periods are added the next time you open the app.
+- Fixed reminders for debts that are already paid, and amounts in debt reminders showing without decimals.
+- Fixed deleting an account making the balances of other accounts disagree with their transactions. Scheduled transfers into a deleted account are paused.
+- Restoring a backup no longer risks the current data when the new file cannot be written completely.
+- Excel exports now show amounts with the correct decimals for currencies such as USD and KWD.
+- Fixed completing a goal filling in an amount 100 times too large for currencies with decimals.
+- Budgets that reset on the 29th, 30th or 31st no longer skip or overlap days in shorter months, and invalid reset days are rejected.
+- Reports now compare a month with the whole previous month, and custom ranges include their full first and last day.
+
 ## [v1.2.0] - 2026-12-12
 
 ### Added

@@ -143,6 +143,32 @@ void main() {
       expect(await dbFile.readAsString(), equals(original));
     });
 
+    test('restoreEncryptedBackup — a failed write leaves the current database untouched', () async {
+      final dbFile = await createFakeDb(content: 'backup-content');
+      final backupFile = (await service.createEncryptedBackup('pass')).getOrThrow();
+      await dbFile.writeAsString('current data');
+      final wal = File('${dbFile.path}-wal')..writeAsStringSync('recent changes');
+      // A folder in the way of the staged file makes the write fail.
+      final blocker = Directory('${dbFile.path}.restore')..createSync();
+      var closed = false;
+
+      final result = await service.restoreEncryptedBackup(
+        backupFile.path,
+        'pass',
+        onBeforeWrite: () async => closed = true,
+      );
+
+      expect(result.isSuccess(), isFalse);
+      expect(closed, isFalse);
+      expect(await dbFile.readAsString(), 'current data');
+      expect(wal.readAsStringSync(), 'recent changes');
+      blocker.deleteSync();
+
+      expect((await service.restoreEncryptedBackup(backupFile.path, 'pass')).isSuccess(), isTrue);
+      expect(await dbFile.readAsString(), contains('backup-content'));
+      expect(File('${dbFile.path}.restore').existsSync(), isFalse);
+    });
+
     test('restoreEncryptedBackup — backup file not found returns Failure', () async {
       final fakePath = p.join(tempDir.path, 'nonexistent.enc.db');
       final result = await service.restoreEncryptedBackup(fakePath, 'pass');

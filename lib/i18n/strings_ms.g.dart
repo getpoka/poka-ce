@@ -85,7 +85,7 @@ class _Translations$accounts$ms extends Translations$accounts$en {
 	@override String get accounts => 'Akaun';
 	@override String get mainAccounts => 'Akaun Utama';
 	@override String get deleteAccount => 'Padam Akaun';
-	@override String get areYouSureYouWantToDeleteThisAccountItWillBeHiddenFromTheApp => 'Adakah anda pasti mahu memadam akaun ini? Akaun akan disembunyikan daripada aplikasi.';
+	@override String get deleteAccountWarning => 'Padam akaun ini bersama poket dan semua transaksinya? Baki akaun lain tidak berubah. Tindakan ini tidak boleh dibatalkan.';
 	@override String get delete => 'Padam';
 	@override String get account => 'Akaun';
 	@override String get totalBalance => 'Jumlah Baki';
@@ -93,7 +93,7 @@ class _Translations$accounts$ms extends Translations$accounts$en {
 	@override String get deletePocket => 'Padam Poket';
 	@override String get cannotDeleteMainPocket => 'Poket utama tidak boleh dipadam';
 	@override String get mainPocket => 'Utama';
-	@override String get areYouSureYouWantToDeleteThisPocketItWillBeHiddenFromTheApp => 'Adakah anda pasti mahu memadam poket ini? Poket akan disembunyikan daripada aplikasi.';
+	@override String get deletePocketWarning => 'Padam poket ini bersama semua transaksinya? Baki akaun lain tidak berubah. Tindakan ini tidak boleh dibatalkan.';
 	@override String get nameCannotBeEmpty => 'Nama tidak boleh kosong';
 	@override String get egMainWallet => 'cth., Dompet Utama';
 	@override String get egPocket => 'cth., Barangan Dapur, Percutian';
@@ -1151,7 +1151,7 @@ extension on TranslationsMs {
 			'accounts.accounts' => 'Akaun',
 			'accounts.mainAccounts' => 'Akaun Utama',
 			'accounts.deleteAccount' => 'Padam Akaun',
-			'accounts.areYouSureYouWantToDeleteThisAccountItWillBeHiddenFromTheApp' => 'Adakah anda pasti mahu memadam akaun ini? Akaun akan disembunyikan daripada aplikasi.',
+			'accounts.deleteAccountWarning' => 'Padam akaun ini bersama poket dan semua transaksinya? Baki akaun lain tidak berubah. Tindakan ini tidak boleh dibatalkan.',
 			'accounts.delete' => 'Padam',
 			'accounts.account' => 'Akaun',
 			'accounts.totalBalance' => 'Jumlah Baki',
@@ -1159,7 +1159,7 @@ extension on TranslationsMs {
 			'accounts.deletePocket' => 'Padam Poket',
 			'accounts.cannotDeleteMainPocket' => 'Poket utama tidak boleh dipadam',
 			'accounts.mainPocket' => 'Utama',
-			'accounts.areYouSureYouWantToDeleteThisPocketItWillBeHiddenFromTheApp' => 'Adakah anda pasti mahu memadam poket ini? Poket akan disembunyikan daripada aplikasi.',
+			'accounts.deletePocketWarning' => 'Padam poket ini bersama semua transaksinya? Baki akaun lain tidak berubah. Tindakan ini tidak boleh dibatalkan.',
 			'accounts.nameCannotBeEmpty' => 'Nama tidak boleh kosong',
 			'accounts.egMainWallet' => 'cth., Dompet Utama',
 			'accounts.egPocket' => 'cth., Barangan Dapur, Percutian',

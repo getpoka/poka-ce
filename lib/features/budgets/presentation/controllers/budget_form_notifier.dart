@@ -106,6 +106,11 @@ class BudgetFormNotifier extends _$BudgetFormNotifier {
       state = state.copyWith(error: t.budgets.amountGreaterThanZero, isSaving: false);
       return;
     }
+    final resetDay = state.resetDay ?? 1;
+    if (state.period == BudgetPeriod.monthly && (resetDay < 1 || resetDay > 31)) {
+      state = state.copyWith(error: t.budgets.resetDay, isSaving: false);
+      return;
+    }
     state = state.copyWith(isSaving: true, error: null);
     final repo = ref.read(budgetRepositoryProvider);
 
@@ -115,7 +120,7 @@ class BudgetFormNotifier extends _$BudgetFormNotifier {
           name: state.name.trim(),
           amount: state.amount,
           period: state.period,
-          resetDay: state.period == BudgetPeriod.monthly ? (state.resetDay ?? 1) : null,
+          resetDay: state.period == BudgetPeriod.monthly ? resetDay : null,
           alertThreshold: state.alertThreshold,
           endDate: state.period == BudgetPeriod.custom && state.endDate != null
               ? todayAsLocalDate(state.endDate)
@@ -130,7 +135,7 @@ class BudgetFormNotifier extends _$BudgetFormNotifier {
           amount: state.amount,
           period: state.period,
           startDate: todayAsLocalDate(),
-          resetDay: state.period == BudgetPeriod.monthly ? (state.resetDay ?? 1) : null,
+          resetDay: state.period == BudgetPeriod.monthly ? resetDay : null,
           alertThreshold: state.alertThreshold,
           endDate: state.period == BudgetPeriod.custom && state.endDate != null
               ? todayAsLocalDate(state.endDate)

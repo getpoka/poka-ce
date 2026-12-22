@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:poka_ce/app/providers/repository_providers.dart';
 import 'package:poka_ce/core/enums.dart';
@@ -128,13 +130,23 @@ class DebtForm extends _$DebtForm {
     final repo = ref.read(debtRepositoryProvider);
 
     final now = DateTimeUtils.nowUtc();
+    final initialDebt = state.initialDebt;
+    // Repayments already made stay valid when the total changes.
+    final remaining = initialDebt == null
+        ? state.amount
+        : math.max(0, state.amount - (initialDebt.amount - initialDebt.remainingAmount));
+    final status = initialDebt == null || initialDebt.amount == state.amount
+        ? state.status
+        : (remaining == 0 ? DebtStatus.paid : DebtStatus.active);
+
     final model =
-        state.initialDebt?.copyWith(
+        initialDebt?.copyWith(
           personName: state.personName.trim(),
           type: state.type,
           amount: state.amount,
           disbursedAmount: state.disbursedAmount,
-          status: state.status,
+          remainingAmount: remaining,
+          status: status,
           dueDate: state.dueDate != null ? todayAsLocalDate(state.dueDate) : null,
           note: state.note,
           updatedAt: now,
@@ -145,8 +157,8 @@ class DebtForm extends _$DebtForm {
           type: state.type,
           amount: state.amount,
           disbursedAmount: state.disbursedAmount,
-          remainingAmount: state.amount,
-          status: state.status,
+          remainingAmount: remaining,
+          status: status,
           dueDate: state.dueDate != null ? todayAsLocalDate(state.dueDate) : null,
           note: state.note,
           createdAt: now,

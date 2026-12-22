@@ -201,6 +201,13 @@ class BudgetFormSheet extends HookConsumerWidget {
                 label: Text(t.budgets.resetDay),
                 hint: '1',
                 keyboardType: TextInputType.number,
+                autovalidateMode: AutovalidateMode.onUserInteraction,
+                validator: (value) {
+                  final text = (value ?? '').trim();
+                  if (text.isEmpty) return null;
+                  final day = int.tryParse(text);
+                  return day == null || day < 1 || day > 31 ? t.budgets.resetDay : null;
+                },
               ),
               const SizedBox(height: 12),
             ],

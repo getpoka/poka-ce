@@ -85,7 +85,7 @@ class _Translations$accounts$pt extends Translations$accounts$en {
 	@override String get accounts => 'Contas';
 	@override String get mainAccounts => 'Contas principais';
 	@override String get deleteAccount => 'Excluir conta';
-	@override String get areYouSureYouWantToDeleteThisAccountItWillBeHiddenFromTheApp => 'Tem certeza de que deseja excluir esta conta? Ela será ocultada no app.';
+	@override String get deleteAccountWarning => 'Excluir esta conta, seus bolsos e todas as transações? Os saldos das suas outras contas não mudam. Esta ação não pode ser desfeita.';
 	@override String get delete => 'Excluir';
 	@override String get account => 'Conta';
 	@override String get totalBalance => 'Saldo total';
@@ -93,7 +93,7 @@ class _Translations$accounts$pt extends Translations$accounts$en {
 	@override String get deletePocket => 'Excluir bolso';
 	@override String get cannotDeleteMainPocket => 'O bolso principal não pode ser excluído';
 	@override String get mainPocket => 'Principal';
-	@override String get areYouSureYouWantToDeleteThisPocketItWillBeHiddenFromTheApp => 'Tem certeza de que deseja excluir este bolso? Ele será ocultado no app.';
+	@override String get deletePocketWarning => 'Excluir este bolso e todas as suas transações? Os saldos das suas outras contas não mudam. Esta ação não pode ser desfeita.';
 	@override String get nameCannotBeEmpty => 'O nome não pode ficar em branco';
 	@override String get egMainWallet => 'ex.: Carteira principal';
 	@override String get egPocket => 'ex.: Mercado, Férias';
@@ -1151,7 +1151,7 @@ extension on TranslationsPt {
 			'accounts.accounts' => 'Contas',
 			'accounts.mainAccounts' => 'Contas principais',
 			'accounts.deleteAccount' => 'Excluir conta',
-			'accounts.areYouSureYouWantToDeleteThisAccountItWillBeHiddenFromTheApp' => 'Tem certeza de que deseja excluir esta conta? Ela será ocultada no app.',
+			'accounts.deleteAccountWarning' => 'Excluir esta conta, seus bolsos e todas as transações? Os saldos das suas outras contas não mudam. Esta ação não pode ser desfeita.',
 			'accounts.delete' => 'Excluir',
 			'accounts.account' => 'Conta',
 			'accounts.totalBalance' => 'Saldo total',
@@ -1159,7 +1159,7 @@ extension on TranslationsPt {
 			'accounts.deletePocket' => 'Excluir bolso',
 			'accounts.cannotDeleteMainPocket' => 'O bolso principal não pode ser excluído',
 			'accounts.mainPocket' => 'Principal',
-			'accounts.areYouSureYouWantToDeleteThisPocketItWillBeHiddenFromTheApp' => 'Tem certeza de que deseja excluir este bolso? Ele será ocultado no app.',
+			'accounts.deletePocketWarning' => 'Excluir este bolso e todas as suas transações? Os saldos das suas outras contas não mudam. Esta ação não pode ser desfeita.',
 			'accounts.nameCannotBeEmpty' => 'O nome não pode ficar em branco',
 			'accounts.egMainWallet' => 'ex.: Carteira principal',
 			'accounts.egPocket' => 'ex.: Mercado, Férias',

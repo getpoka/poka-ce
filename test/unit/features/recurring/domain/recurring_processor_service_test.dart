@@ -23,6 +23,8 @@ void main() {
   late RecurringProcessorService service;
 
   setUpAll(() {
+    registerFallbackValue(<String>{});
+    registerFallbackValue(<TransactionType>{});
     registerFallbackValue(FakeTransactionModel());
     registerFallbackValue(FakeRecurringTransactionModel());
   });
@@ -30,6 +32,17 @@ void main() {
   setUp(() {
     recurringRepo = MockRecurringRepository();
     transactionRepo = MockTransactionRepository();
+    when(
+      () => transactionRepo.watchTransactions(
+        startDate: any(named: 'startDate'),
+        endDate: any(named: 'endDate'),
+        accountIds: any(named: 'accountIds'),
+        categoryIds: any(named: 'categoryIds'),
+        types: any(named: 'types'),
+        debtIds: any(named: 'debtIds'),
+        recurringIds: any(named: 'recurringIds'),
+      ),
+    ).thenAnswer((_) => Stream.value(const Success([])));
     service = RecurringProcessorService(recurringRepository: recurringRepo, transactionRepository: transactionRepo);
   });
 
@@ -187,5 +200,40 @@ void main() {
       expect(RecurringProcessorService.advance('2025-12-15', RecurringPeriod.monthly), '2026-01-15');
       expect(RecurringProcessorService.advance('2024-02-29', RecurringPeriod.yearly), '2025-02-28');
     });
+  });
+
+  group('resolveAnchorDay', () {
+    test('returns to the real day after a short month', () {
+      expect(
+        RecurringProcessorService.resolveAnchorDay('2026-02-28', RecurringPeriod.monthly, {'2025-12-31', '2026-01-31'}),
+        31,
+      );
+      expect(RecurringProcessorService.resolveAnchorDay('2026-02-28', RecurringPeriod.monthly, {'2026-01-30'}), 30);
+    });
+
+    test('keeps a schedule that is really on the 28th or 30th', () {
+      expect(RecurringProcessorService.resolveAnchorDay('2026-02-28', RecurringPeriod.monthly, {'2026-01-28'}), 28);
+      expect(RecurringProcessorService.resolveAnchorDay('2026-04-30', RecurringPeriod.monthly, {'2026-03-28'}), 30);
+      expect(RecurringProcessorService.resolveAnchorDay('2026-02-28', RecurringPeriod.monthly, {}), 28);
+    });
+
+    test('finds 29 February through several common years', () {
+      expect(
+        RecurringProcessorService.resolveAnchorDay('2027-02-28', RecurringPeriod.yearly, {
+          '2024-02-29',
+          '2025-02-28',
+          '2026-02-28',
+        }),
+        29,
+      );
+    });
+  });
+
+  test('advance keeps the anchor day and crosses daylight-saving changes', () {
+    expect(RecurringProcessorService.advance('2026-02-28', RecurringPeriod.monthly, anchorDay: 31), '2026-03-31');
+    expect(RecurringProcessorService.advance('2027-02-28', RecurringPeriod.yearly, anchorDay: 29), '2028-02-29');
+    // Clocks go back on this date in the United States.
+    expect(RecurringProcessorService.advance('2026-11-01', RecurringPeriod.daily), '2026-11-02');
+    expect(RecurringProcessorService.advance('2026-10-26', RecurringPeriod.weekly), '2026-11-02');
   });
 }

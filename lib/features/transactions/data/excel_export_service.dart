@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:isolate';
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:excel/excel.dart';
@@ -16,6 +17,7 @@ import 'package:poka_ce/features/accounts/domain/account_model.dart';
 import 'package:poka_ce/features/accounts/domain/i_account_repository.dart';
 import 'package:poka_ce/features/categories/domain/category_model.dart';
 import 'package:poka_ce/features/categories/domain/i_category_repository.dart';
+import 'package:poka_ce/features/settings/data/settings_repository.dart';
 import 'package:poka_ce/features/transactions/domain/i_transaction_repository.dart';
 import 'package:poka_ce/features/transactions/domain/transaction_model.dart';
 import 'package:share_plus/share_plus.dart';
@@ -25,7 +27,13 @@ final excelExportServiceProvider = Provider<ExcelExportService>((ref) {
   final txRepo = ref.watch(transactionRepositoryProvider);
   final accRepo = ref.watch(accountRepositoryProvider);
   final catRepo = ref.watch(categoryRepositoryProvider);
-  return ExcelExportService(transactionRepository: txRepo, accountRepository: accRepo, categoryRepository: catRepo);
+  final settingsRepo = ref.watch(settingsRepositoryProvider);
+  return ExcelExportService(
+    transactionRepository: txRepo,
+    accountRepository: accRepo,
+    categoryRepository: catRepo,
+    resolvePrecision: (_) => settingsRepo.getSettings().then((s) => s.baseCurrency?.precision ?? 0),
+  );
 });
 
 /// Service responsible for exporting transactions, accounts, and categories
@@ -36,11 +44,15 @@ class ExcelExportService {
     required this._transactionRepository,
     required this._accountRepository,
     required this._categoryRepository,
+    required this._resolvePrecision,
   });
 
   final ITransactionRepository _transactionRepository;
   final IAccountRepository _accountRepository;
   final ICategoryRepository _categoryRepository;
+
+  /// Returns the ISO 4217 decimal exponent for the amounts of an account.
+  final Future<int> Function(String accountId) _resolvePrecision;
 
   /// Generates the Excel workbook and writes it to a temporary file.
   Future<Result<File, Failure>> exportToFile() async {
@@ -86,6 +98,7 @@ class ExcelExportService {
       final dateFormatter = DateFormat('yyyy-MM-dd HH:mm');
       for (final tx in transactions) {
         final dateStr = dateFormatter.format(DateTime.parse(tx.transactionDate));
+        final precision = await _resolvePrecision(tx.accountId);
         final accountName = accountsMap[tx.accountId]?.name ?? tx.accountId;
         final destName = tx.destinationAccountId != null
             ? (accountsMap[tx.destinationAccountId]?.name ?? tx.destinationAccountId!)
@@ -104,7 +117,7 @@ class ExcelExportService {
               TextCellValue(accountName),
               TextCellValue(destName),
               TextCellValue(catName),
-              IntCellValue(item.amount),
+              _amountCell(item.amount, precision),
               TextCellValue(allocationStr),
               TextCellValue(noteStr),
             ]);
@@ -117,7 +130,7 @@ class ExcelExportService {
             TextCellValue(accountName),
             TextCellValue(destName),
             TextCellValue(''),
-            IntCellValue(tx.amount),
+            _amountCell(tx.amount, precision),
             TextCellValue(''),
             TextCellValue(tx.note ?? ''),
           ]);
@@ -135,12 +148,13 @@ class ExcelExportService {
         ]);
 
       for (final acc in accounts) {
+        final precision = await _resolvePrecision(acc.id);
         accSheet.appendRow([
           TextCellValue(acc.id),
           TextCellValue(acc.name),
           TextCellValue(acc.type.name),
-          IntCellValue(acc.balance),
-          IntCellValue(acc.initialBalance),
+          _amountCell(acc.balance, precision),
+          _amountCell(acc.initialBalance, precision),
         ]);
       }
 
@@ -193,6 +207,12 @@ class ExcelExportService {
       talker.handle(e, st, 'ExcelExportService.exportToFile');
       return ErrorResult<File, Failure>(UnexpectedFailure(e.toString()));
     }
+  }
+
+  /// Writes stored minor units as a number in major units (1250 at precision 2 is 12.5).
+  CellValue _amountCell(int minorUnits, int precision) {
+    if (precision <= 0) return IntCellValue(minorUnits);
+    return DoubleCellValue(minorUnits / math.pow(10, precision));
   }
 
   /// Cleans up any previously exported Excel files from the temporary export directory.

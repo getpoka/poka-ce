@@ -85,7 +85,7 @@ class _Translations$accounts$id extends Translations$accounts$en {
 	@override String get accounts => 'Akun';
 	@override String get mainAccounts => 'Akun Utama';
 	@override String get deleteAccount => 'Hapus Akun';
-	@override String get areYouSureYouWantToDeleteThisAccountItWillBeHiddenFromTheApp => 'Apakah Anda yakin ingin menghapus akun ini? Akun akan disembunyikan dari aplikasi.';
+	@override String get deleteAccountWarning => 'Hapus akun ini beserta kantong dan semua transaksinya? Saldo akun lain tidak berubah. Tindakan ini tidak dapat dibatalkan.';
 	@override String get delete => 'Hapus';
 	@override String get account => 'Akun';
 	@override String get totalBalance => 'Total Saldo';
@@ -93,7 +93,7 @@ class _Translations$accounts$id extends Translations$accounts$en {
 	@override String get deletePocket => 'Hapus Kantong';
 	@override String get cannotDeleteMainPocket => 'Kantong utama tidak dapat dihapus';
 	@override String get mainPocket => 'Utama';
-	@override String get areYouSureYouWantToDeleteThisPocketItWillBeHiddenFromTheApp => 'Apakah Anda yakin ingin menghapus kantong ini? Kantong akan disembunyikan dari aplikasi.';
+	@override String get deletePocketWarning => 'Hapus kantong ini beserta semua transaksinya? Saldo akun lain tidak berubah. Tindakan ini tidak dapat dibatalkan.';
 	@override String get nameCannotBeEmpty => 'Nama tidak boleh kosong';
 	@override String get egMainWallet => 'misal, Dompet Utama';
 	@override String get egPocket => 'misal, Belanja, Liburan';
@@ -1150,7 +1150,7 @@ extension on TranslationsId {
 			'accounts.accounts' => 'Akun',
 			'accounts.mainAccounts' => 'Akun Utama',
 			'accounts.deleteAccount' => 'Hapus Akun',
-			'accounts.areYouSureYouWantToDeleteThisAccountItWillBeHiddenFromTheApp' => 'Apakah Anda yakin ingin menghapus akun ini? Akun akan disembunyikan dari aplikasi.',
+			'accounts.deleteAccountWarning' => 'Hapus akun ini beserta kantong dan semua transaksinya? Saldo akun lain tidak berubah. Tindakan ini tidak dapat dibatalkan.',
 			'accounts.delete' => 'Hapus',
 			'accounts.account' => 'Akun',
 			'accounts.totalBalance' => 'Total Saldo',
@@ -1158,7 +1158,7 @@ extension on TranslationsId {
 			'accounts.deletePocket' => 'Hapus Kantong',
 			'accounts.cannotDeleteMainPocket' => 'Kantong utama tidak dapat dihapus',
 			'accounts.mainPocket' => 'Utama',
-			'accounts.areYouSureYouWantToDeleteThisPocketItWillBeHiddenFromTheApp' => 'Apakah Anda yakin ingin menghapus kantong ini? Kantong akan disembunyikan dari aplikasi.',
+			'accounts.deletePocketWarning' => 'Hapus kantong ini beserta semua transaksinya? Saldo akun lain tidak berubah. Tindakan ini tidak dapat dibatalkan.',
 			'accounts.nameCannotBeEmpty' => 'Nama tidak boleh kosong',
 			'accounts.egMainWallet' => 'misal, Dompet Utama',
 			'accounts.egPocket' => 'misal, Belanja, Liburan',

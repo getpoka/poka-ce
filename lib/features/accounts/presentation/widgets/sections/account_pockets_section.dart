@@ -111,7 +111,7 @@ class AccountPocketsSection extends HookConsumerWidget {
                         final confirm = await showPokaConfirmDialog(
                           context,
                           title: t.accounts.deletePocket,
-                          body: t.accounts.areYouSureYouWantToDeleteThisPocketItWillBeHiddenFromTheApp,
+                          body: t.accounts.deletePocketWarning,
                           confirmText: t.accounts.delete,
                         );
                         if (confirm == true) {
