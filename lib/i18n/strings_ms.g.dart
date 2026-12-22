@@ -825,6 +825,12 @@ class _Translations$recurring$ms extends Translations$recurring$en {
 	@override String get recurringExpense => 'Perbelanjaan Berulang';
 	@override String get recurringTransfer => 'Pindahan Berulang';
 	@override String nextDateLabel({required Object date}) => 'Seterusnya: ${date}';
+	@override String get next7Days => '7 hari akan datang';
+	@override String get record => 'Rekod';
+	@override String get skip => 'Langkau';
+	@override String get occurrenceRecorded => 'Direkodkan';
+	@override String occurrenceSkipped({required Object date}) => 'Dilangkau hingga ${date}';
+	@override String get dueTomorrow => 'Perlu dibayar esok';
 }
 
 // Path: reports
@@ -1082,6 +1088,7 @@ class _Translations$transactions$ms extends Translations$transactions$en {
 	@override String get transactionDeleted => 'Transaksi dipadam';
 	@override String get transactionRestored => 'Transaksi dipulihkan';
 	@override String get allocation => 'Peruntukan';
+	@override String get recordAgain => 'Rekod lagi';
 }
 
 // Path: app.nav
@@ -1789,6 +1796,12 @@ extension on TranslationsMs {
 			'recurring.recurringExpense' => 'Perbelanjaan Berulang',
 			'recurring.recurringTransfer' => 'Pindahan Berulang',
 			'recurring.nextDateLabel' => ({required Object date}) => 'Seterusnya: ${date}',
+			'recurring.next7Days' => '7 hari akan datang',
+			'recurring.record' => 'Rekod',
+			'recurring.skip' => 'Langkau',
+			'recurring.occurrenceRecorded' => 'Direkodkan',
+			'recurring.occurrenceSkipped' => ({required Object date}) => 'Dilangkau hingga ${date}',
+			'recurring.dueTomorrow' => 'Perlu dibayar esok',
 			'reports.title' => 'Laporan',
 			'reports.overview' => 'Gambaran Kewangan',
 			'reports.tabCashflow' => 'Aliran Tunai',
@@ -2010,6 +2023,7 @@ extension on TranslationsMs {
 			'transactions.transactionDeleted' => 'Transaksi dipadam',
 			'transactions.transactionRestored' => 'Transaksi dipulihkan',
 			'transactions.allocation' => 'Peruntukan',
+			'transactions.recordAgain' => 'Rekod lagi',
 			_ => null,
 		};
 	}

@@ -67,5 +67,6 @@
   "checkAgain": "Erneut prüfen",
   "transactionDeleted": "Buchung gelöscht",
   "transactionRestored": "Buchung wiederhergestellt",
-  "allocation": "Zuteilung"
+  "allocation": "Zuteilung",
+  "recordAgain": "Erneut erfassen"
 }

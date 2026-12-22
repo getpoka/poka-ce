@@ -1739,6 +1739,24 @@ class Translations$recurring$en {
 
 	/// en: 'Next: {{date}}'
 	String nextDateLabel({required Object date}) => 'Next: ${date}';
+
+	/// en: 'Next 7 days'
+	String get next7Days => 'Next 7 days';
+
+	/// en: 'Record'
+	String get record => 'Record';
+
+	/// en: 'Skip'
+	String get skip => 'Skip';
+
+	/// en: 'Recorded'
+	String get occurrenceRecorded => 'Recorded';
+
+	/// en: 'Skipped until {{date}}'
+	String occurrenceSkipped({required Object date}) => 'Skipped until ${date}';
+
+	/// en: 'Due tomorrow'
+	String get dueTomorrow => 'Due tomorrow';
 }
 
 // Path: reports
@@ -2438,6 +2456,9 @@ class Translations$transactions$en {
 
 	/// en: 'Allocation'
 	String get allocation => 'Allocation';
+
+	/// en: 'Record again'
+	String get recordAgain => 'Record again';
 }
 
 // Path: app.nav
@@ -3181,6 +3202,12 @@ extension on Translations {
 			'recurring.recurringExpense' => 'Recurring Expense',
 			'recurring.recurringTransfer' => 'Recurring Transfer',
 			'recurring.nextDateLabel' => ({required Object date}) => 'Next: ${date}',
+			'recurring.next7Days' => 'Next 7 days',
+			'recurring.record' => 'Record',
+			'recurring.skip' => 'Skip',
+			'recurring.occurrenceRecorded' => 'Recorded',
+			'recurring.occurrenceSkipped' => ({required Object date}) => 'Skipped until ${date}',
+			'recurring.dueTomorrow' => 'Due tomorrow',
 			'reports.title' => 'Reports',
 			'reports.overview' => 'Financial Overview',
 			'reports.tabCashflow' => 'Cashflow',
@@ -3402,6 +3429,7 @@ extension on Translations {
 			'transactions.transactionDeleted' => 'Transaction deleted',
 			'transactions.transactionRestored' => 'Transaction restored',
 			'transactions.allocation' => 'Allocation',
+			'transactions.recordAgain' => 'Record again',
 			_ => null,
 		};
 	}

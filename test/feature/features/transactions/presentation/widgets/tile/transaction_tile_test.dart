@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
+import 'package:forui_phosphor/forui_phosphor.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:poka_ce/core/enums.dart';
 import 'package:poka_ce/features/categories/domain/category_model.dart';
@@ -218,5 +219,50 @@ void main() {
     expect(find.text('Loan'), findsWidgets);
     expect(find.byIcon(FPhosphorIcons.handshake), findsWidgets);
     expect(find.text('Uncategorized'), findsNothing);
+  });
+
+  group('record again', () {
+    Future<int> swipeAndTap(WidgetTester tester, {String? debtId, bool withEdit = true}) async {
+      var calls = 0;
+      final container = ProviderContainer(
+        overrides: [categoryListProvider.overrideWith(() => MockCategoryListNotifier())],
+      );
+      addTearDown(container.dispose);
+      final transaction = TransactionModel(
+        id: 't1',
+        accountId: 'a1',
+        type: TransactionType.expense,
+        amount: 500,
+        debtId: debtId,
+        transactionDate: '2024-01-01T00:00:00',
+        createdAt: DateTime.utc(2024),
+        updatedAt: DateTime.utc(2024),
+      );
+      await tester.pumpWidget(
+        buildTestApp(
+          RecentTransactionTile(
+            transaction: transaction,
+            isBalanceVisible: true,
+            onEdit: withEdit ? () {} : null,
+            onRecordAgain: () => calls++,
+          ),
+          container,
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(FTile), const Offset(-500, 0));
+      await tester.pumpAndSettle();
+      final action = find.byIcon(FPhosphorIcons.copy);
+      if (action.evaluate().isNotEmpty) await tester.tap(action);
+      await tester.pumpAndSettle();
+      return calls;
+    }
+
+    testWidgets('is offered next to edit', (tester) async => expect(await swipeAndTap(tester), 1));
+    testWidgets('is offered without edit', (tester) async => expect(await swipeAndTap(tester, withEdit: false), 1));
+    testWidgets(
+      'is not offered for debt payments',
+      (tester) async => expect(await swipeAndTap(tester, debtId: 'd'), 0),
+    );
   });
 }

@@ -49,5 +49,11 @@
   "recurringIncome": "Receita recorrente",
   "recurringExpense": "Despesa recorrente",
   "recurringTransfer": "Transferência recorrente",
-  "nextDateLabel": "Próximo: {{date}}"
+  "nextDateLabel": "Próximo: {{date}}",
+  "next7Days": "Próximos 7 dias",
+  "record": "Registrar",
+  "skip": "Pular",
+  "occurrenceRecorded": "Registrado",
+  "occurrenceSkipped": "Pulado até {{date}}",
+  "dueTomorrow": "Vence amanhã"
 }

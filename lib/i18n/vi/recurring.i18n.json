@@ -49,5 +49,11 @@
   "recurringIncome": "Thu nhập định kỳ",
   "recurringExpense": "Chi tiêu định kỳ",
   "recurringTransfer": "Chuyển khoản định kỳ",
-  "nextDateLabel": "Tiếp theo: {{date}}"
+  "nextDateLabel": "Tiếp theo: {{date}}",
+  "next7Days": "7 ngày tới",
+  "record": "Ghi",
+  "skip": "Bỏ qua",
+  "occurrenceRecorded": "Đã ghi",
+  "occurrenceSkipped": "Đã bỏ qua đến {{date}}",
+  "dueTomorrow": "Đến hạn ngày mai"
 }

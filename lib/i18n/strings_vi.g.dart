@@ -825,6 +825,12 @@ class _Translations$recurring$vi extends Translations$recurring$en {
 	@override String get recurringExpense => 'Chi tiêu định kỳ';
 	@override String get recurringTransfer => 'Chuyển khoản định kỳ';
 	@override String nextDateLabel({required Object date}) => 'Tiếp theo: ${date}';
+	@override String get next7Days => '7 ngày tới';
+	@override String get record => 'Ghi';
+	@override String get skip => 'Bỏ qua';
+	@override String get occurrenceRecorded => 'Đã ghi';
+	@override String occurrenceSkipped({required Object date}) => 'Đã bỏ qua đến ${date}';
+	@override String get dueTomorrow => 'Đến hạn ngày mai';
 }
 
 // Path: reports
@@ -1082,6 +1088,7 @@ class _Translations$transactions$vi extends Translations$transactions$en {
 	@override String get transactionDeleted => 'Đã xóa giao dịch';
 	@override String get transactionRestored => 'Đã khôi phục giao dịch';
 	@override String get allocation => 'Phân bổ';
+	@override String get recordAgain => 'Ghi lại lần nữa';
 }
 
 // Path: app.nav
@@ -1789,6 +1796,12 @@ extension on TranslationsVi {
 			'recurring.recurringExpense' => 'Chi tiêu định kỳ',
 			'recurring.recurringTransfer' => 'Chuyển khoản định kỳ',
 			'recurring.nextDateLabel' => ({required Object date}) => 'Tiếp theo: ${date}',
+			'recurring.next7Days' => '7 ngày tới',
+			'recurring.record' => 'Ghi',
+			'recurring.skip' => 'Bỏ qua',
+			'recurring.occurrenceRecorded' => 'Đã ghi',
+			'recurring.occurrenceSkipped' => ({required Object date}) => 'Đã bỏ qua đến ${date}',
+			'recurring.dueTomorrow' => 'Đến hạn ngày mai',
 			'reports.title' => 'Báo cáo',
 			'reports.overview' => 'Tổng quan tài chính',
 			'reports.tabCashflow' => 'Dòng tiền',
@@ -2010,6 +2023,7 @@ extension on TranslationsVi {
 			'transactions.transactionDeleted' => 'Đã xóa giao dịch',
 			'transactions.transactionRestored' => 'Đã khôi phục giao dịch',
 			'transactions.allocation' => 'Phân bổ',
+			'transactions.recordAgain' => 'Ghi lại lần nữa',
 			_ => null,
 		};
 	}

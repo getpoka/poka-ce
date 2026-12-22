@@ -118,6 +118,7 @@ class _SliverDateGroupSection extends ConsumerWidget {
                   onEdit: () {
                     TransactionFormSheet.show(context, initialTransaction: tx);
                   },
+                  onRecordAgain: () => TransactionFormSheet.show(context, template: tx),
                   onDelete: () async {
                     final confirmed = await showPokaConfirmDialog(
                       context,

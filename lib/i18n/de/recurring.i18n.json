@@ -49,5 +49,11 @@
   "recurringIncome": "Wiederkehrende Einnahme",
   "recurringExpense": "Wiederkehrende Ausgabe",
   "recurringTransfer": "Wiederkehrende Umbuchung",
-  "nextDateLabel": "Nächste: {{date}}"
+  "nextDateLabel": "Nächste: {{date}}",
+  "next7Days": "Nächste 7 Tage",
+  "record": "Erfassen",
+  "skip": "Überspringen",
+  "occurrenceRecorded": "Erfasst",
+  "occurrenceSkipped": "Übersprungen bis {{date}}",
+  "dueTomorrow": "Morgen fällig"
 }

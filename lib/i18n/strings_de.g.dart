@@ -825,6 +825,12 @@ class _Translations$recurring$de extends Translations$recurring$en {
 	@override String get recurringExpense => 'Wiederkehrende Ausgabe';
 	@override String get recurringTransfer => 'Wiederkehrende Umbuchung';
 	@override String nextDateLabel({required Object date}) => 'Nächste: ${date}';
+	@override String get next7Days => 'Nächste 7 Tage';
+	@override String get record => 'Erfassen';
+	@override String get skip => 'Überspringen';
+	@override String get occurrenceRecorded => 'Erfasst';
+	@override String occurrenceSkipped({required Object date}) => 'Übersprungen bis ${date}';
+	@override String get dueTomorrow => 'Morgen fällig';
 }
 
 // Path: reports
@@ -1082,6 +1088,7 @@ class _Translations$transactions$de extends Translations$transactions$en {
 	@override String get transactionDeleted => 'Buchung gelöscht';
 	@override String get transactionRestored => 'Buchung wiederhergestellt';
 	@override String get allocation => 'Zuteilung';
+	@override String get recordAgain => 'Erneut erfassen';
 }
 
 // Path: app.nav
@@ -1789,6 +1796,12 @@ extension on TranslationsDe {
 			'recurring.recurringExpense' => 'Wiederkehrende Ausgabe',
 			'recurring.recurringTransfer' => 'Wiederkehrende Umbuchung',
 			'recurring.nextDateLabel' => ({required Object date}) => 'Nächste: ${date}',
+			'recurring.next7Days' => 'Nächste 7 Tage',
+			'recurring.record' => 'Erfassen',
+			'recurring.skip' => 'Überspringen',
+			'recurring.occurrenceRecorded' => 'Erfasst',
+			'recurring.occurrenceSkipped' => ({required Object date}) => 'Übersprungen bis ${date}',
+			'recurring.dueTomorrow' => 'Morgen fällig',
 			'reports.title' => 'Berichte',
 			'reports.overview' => 'Finanzübersicht',
 			'reports.tabCashflow' => 'Cashflow',
@@ -2010,6 +2023,7 @@ extension on TranslationsDe {
 			'transactions.transactionDeleted' => 'Buchung gelöscht',
 			'transactions.transactionRestored' => 'Buchung wiederhergestellt',
 			'transactions.allocation' => 'Zuteilung',
+			'transactions.recordAgain' => 'Erneut erfassen',
 			_ => null,
 		};
 	}

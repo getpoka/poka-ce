@@ -825,6 +825,12 @@ class _Translations$recurring$es extends Translations$recurring$en {
 	@override String get recurringExpense => 'Gasto recurrente';
 	@override String get recurringTransfer => 'Transferencia recurrente';
 	@override String nextDateLabel({required Object date}) => 'Siguiente: ${date}';
+	@override String get next7Days => 'Próximos 7 días';
+	@override String get record => 'Registrar';
+	@override String get skip => 'Omitir';
+	@override String get occurrenceRecorded => 'Registrado';
+	@override String occurrenceSkipped({required Object date}) => 'Omitido hasta el ${date}';
+	@override String get dueTomorrow => 'Vence mañana';
 }
 
 // Path: reports
@@ -1082,6 +1088,7 @@ class _Translations$transactions$es extends Translations$transactions$en {
 	@override String get transactionDeleted => 'Transacción eliminada';
 	@override String get transactionRestored => 'Transacción restaurada';
 	@override String get allocation => 'Asignación';
+	@override String get recordAgain => 'Registrar de nuevo';
 }
 
 // Path: app.nav
@@ -1789,6 +1796,12 @@ extension on TranslationsEs {
 			'recurring.recurringExpense' => 'Gasto recurrente',
 			'recurring.recurringTransfer' => 'Transferencia recurrente',
 			'recurring.nextDateLabel' => ({required Object date}) => 'Siguiente: ${date}',
+			'recurring.next7Days' => 'Próximos 7 días',
+			'recurring.record' => 'Registrar',
+			'recurring.skip' => 'Omitir',
+			'recurring.occurrenceRecorded' => 'Registrado',
+			'recurring.occurrenceSkipped' => ({required Object date}) => 'Omitido hasta el ${date}',
+			'recurring.dueTomorrow' => 'Vence mañana',
 			'reports.title' => 'Informes',
 			'reports.overview' => 'Resumen financiero',
 			'reports.tabCashflow' => 'Flujo de caja',
@@ -2010,6 +2023,7 @@ extension on TranslationsEs {
 			'transactions.transactionDeleted' => 'Transacción eliminada',
 			'transactions.transactionRestored' => 'Transacción restaurada',
 			'transactions.allocation' => 'Asignación',
+			'transactions.recordAgain' => 'Registrar de nuevo',
 			_ => null,
 		};
 	}

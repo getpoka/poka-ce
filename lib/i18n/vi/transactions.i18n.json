@@ -67,5 +67,6 @@
   "checkAgain": "Kiểm tra lại",
   "transactionDeleted": "Đã xóa giao dịch",
   "transactionRestored": "Đã khôi phục giao dịch",
-  "allocation": "Phân bổ"
+  "allocation": "Phân bổ",
+  "recordAgain": "Ghi lại lần nữa"
 }
