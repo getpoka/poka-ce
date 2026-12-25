@@ -825,6 +825,12 @@ class _Translations$recurring$ru extends Translations$recurring$en {
 	@override String get recurringExpense => 'Регулярный расход';
 	@override String get recurringTransfer => 'Регулярный перевод';
 	@override String nextDateLabel({required Object date}) => 'Следующий: ${date}';
+	@override String get next7Days => 'Ближайшие 7 дней';
+	@override String get record => 'Записать';
+	@override String get skip => 'Пропустить';
+	@override String get occurrenceRecorded => 'Записано';
+	@override String occurrenceSkipped({required Object date}) => 'Пропущено до ${date}';
+	@override String get dueTomorrow => 'Срок завтра';
 }
 
 // Path: reports
@@ -1082,6 +1088,7 @@ class _Translations$transactions$ru extends Translations$transactions$en {
 	@override String get transactionDeleted => 'Транзакция удалена';
 	@override String get transactionRestored => 'Транзакция восстановлена';
 	@override String get allocation => 'Распределение';
+	@override String get recordAgain => 'Записать снова';
 }
 
 // Path: app.nav
@@ -1789,6 +1796,12 @@ extension on TranslationsRu {
 			'recurring.recurringExpense' => 'Регулярный расход',
 			'recurring.recurringTransfer' => 'Регулярный перевод',
 			'recurring.nextDateLabel' => ({required Object date}) => 'Следующий: ${date}',
+			'recurring.next7Days' => 'Ближайшие 7 дней',
+			'recurring.record' => 'Записать',
+			'recurring.skip' => 'Пропустить',
+			'recurring.occurrenceRecorded' => 'Записано',
+			'recurring.occurrenceSkipped' => ({required Object date}) => 'Пропущено до ${date}',
+			'recurring.dueTomorrow' => 'Срок завтра',
 			'reports.title' => 'Отчеты',
 			'reports.overview' => 'Финансовый обзор',
 			'reports.tabCashflow' => 'Денежный поток',
@@ -2010,6 +2023,7 @@ extension on TranslationsRu {
 			'transactions.transactionDeleted' => 'Транзакция удалена',
 			'transactions.transactionRestored' => 'Транзакция восстановлена',
 			'transactions.allocation' => 'Распределение',
+			'transactions.recordAgain' => 'Записать снова',
 			_ => null,
 		};
 	}

@@ -36,6 +36,7 @@ class TransactionFormSheet extends HookConsumerWidget {
     super.key,
     this.initialType,
     this.initialTransaction,
+    this.template,
     this.initialAmount,
     this.initialNote,
     this.initialAccountId,
@@ -46,6 +47,9 @@ class TransactionFormSheet extends HookConsumerWidget {
 
   final TransactionType? initialType;
   final TransactionModel? initialTransaction;
+
+  /// An existing transaction to record again as a new one, dated now.
+  final TransactionModel? template;
   final String? initialAmount;
   final String? initialNote;
   final String? initialAccountId;
@@ -57,6 +61,7 @@ class TransactionFormSheet extends HookConsumerWidget {
     BuildContext context, {
     TransactionType? initialType,
     TransactionModel? initialTransaction,
+    TransactionModel? template,
     String? initialAmount,
     String? initialNote,
     String? initialAccountId,
@@ -74,6 +79,7 @@ class TransactionFormSheet extends HookConsumerWidget {
         child: TransactionFormSheet(
           initialType: initialType,
           initialTransaction: initialTransaction,
+          template: template,
           initialAmount: initialAmount,
           initialNote: initialNote,
           initialAccountId: initialAccountId,
@@ -95,6 +101,7 @@ class TransactionFormSheet extends HookConsumerWidget {
     final args = TransactionFormArgs(
       initialType: initialType,
       initialTransaction: initialTransaction,
+      template: template,
       initialAmount: initialAmount,
       initialNote: initialNote,
       initialAccountId: initialAccountId,
@@ -112,8 +119,22 @@ class TransactionFormSheet extends HookConsumerWidget {
     final categories = ref.watch(categoryListProvider).value ?? <CategoryModel>[];
 
     useEffect(() {
+      if (template != null && categories.isNotEmpty) {
+        final activeIds = {
+          for (final c in categories)
+            if (c.isActive) c.id,
+        };
+        Future.microtask(() => notifier.keepActiveCategories(activeIds));
+      }
+      return null;
+    }, [categories, provider]);
+
+    // The accounts of a template may be gone since it was recorded.
+    bool isMissing(String? id) => id == null || (template != null && !accounts.any((a) => a.id == id));
+
+    useEffect(() {
       if (accounts.isNotEmpty) {
-        if (state.accountId == null) {
+        if (isMissing(state.accountId)) {
           if (initialTransaction != null) {
             // Editing an existing transaction — honour its stored account directly.
             final acc = accounts.where((a) => a.id == initialTransaction!.accountId).firstOrNull;
@@ -129,7 +150,7 @@ class TransactionFormSheet extends HookConsumerWidget {
             Future.microtask(() => notifier.setAccount(resolved.id));
           }
         }
-        if (state.destinationAccountId == null) {
+        if (isMissing(state.destinationAccountId)) {
           if (initialTransaction != null && initialTransaction!.destinationAccountId != null) {
             final acc = accounts.where((a) => a.id == initialTransaction!.destinationAccountId).firstOrNull;
             if (acc != null) Future.microtask(() => notifier.setDestinationAccount(acc.id));

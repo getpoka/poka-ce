@@ -49,5 +49,11 @@
   "recurringIncome": "Recurring Income",
   "recurringExpense": "Recurring Expense",
   "recurringTransfer": "Recurring Transfer",
-  "nextDateLabel": "Next: {{date}}"
+  "nextDateLabel": "Next: {{date}}",
+  "next7Days": "Next 7 days",
+  "record": "Record",
+  "skip": "Skip",
+  "occurrenceRecorded": "Recorded",
+  "occurrenceSkipped": "Skipped until {{date}}",
+  "dueTomorrow": "Due tomorrow"
 }

@@ -49,5 +49,11 @@
   "recurringIncome": "Регулярный доход",
   "recurringExpense": "Регулярный расход",
   "recurringTransfer": "Регулярный перевод",
-  "nextDateLabel": "Следующий: {{date}}"
+  "nextDateLabel": "Следующий: {{date}}",
+  "next7Days": "Ближайшие 7 дней",
+  "record": "Записать",
+  "skip": "Пропустить",
+  "occurrenceRecorded": "Записано",
+  "occurrenceSkipped": "Пропущено до {{date}}",
+  "dueTomorrow": "Срок завтра"
 }

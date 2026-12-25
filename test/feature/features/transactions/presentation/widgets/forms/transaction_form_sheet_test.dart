@@ -107,6 +107,7 @@ void main() {
   ProviderScope buildApp({
     TransactionType? initialType,
     TransactionModel? initialTransaction,
+    TransactionModel? template,
     List<AccountModel>? accounts,
     List<CategoryModel>? categories,
     SettingsState? settingsState,
@@ -135,7 +136,11 @@ void main() {
           ),
           home: Scaffold(
             body: SingleChildScrollView(
-              child: TransactionFormSheet(initialType: initialType, initialTransaction: initialTransaction),
+              child: TransactionFormSheet(
+                initialType: initialType,
+                initialTransaction: initialTransaction,
+                template: template,
+              ),
             ),
           ),
         ),
@@ -152,6 +157,65 @@ void main() {
     createdAt: DateTime.utc(2024, 1, 1),
     updatedAt: DateTime.utc(2024, 1, 1),
   );
+
+  group('template', () {
+    TransactionModel template({required String accountId, required String categoryId}) => sampleTx().copyWith(
+      accountId: accountId,
+      note: 'Lunch',
+      items: [
+        TransactionItemModel(
+          id: 'i1',
+          transactionId: 't1',
+          amount: 500,
+          categoryId: categoryId,
+          createdAt: DateTime.utc(2024),
+          updatedAt: DateTime.utc(2024),
+        ),
+      ],
+    );
+
+    Future<void> save(WidgetTester tester, TransactionModel source) async {
+      when(
+        () => mockCreate.execute(
+          type: any(named: 'type'),
+          accountId: any(named: 'accountId'),
+          amount: any(named: 'amount'),
+          categoryId: any(named: 'categoryId'),
+          note: any(named: 'note'),
+          allocation: any(named: 'allocation'),
+          splitItems: any(named: 'splitItems'),
+          transactionDate: any(named: 'transactionDate'),
+          debtId: any(named: 'debtId'),
+        ),
+      ).thenAnswer((_) async => const ErrorResult(DatabaseFailure('stop here')));
+      await tester.pumpWidget(buildApp(template: source));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(FPhosphorIcons.check));
+      await tester.pumpAndSettle(const Duration(seconds: 10));
+    }
+
+    void verifyCreated({required String accountId, required String? categoryId}) => verify(
+      () => mockCreate.execute(
+        type: TransactionType.expense,
+        accountId: accountId,
+        amount: 500,
+        categoryId: categoryId,
+        note: 'Lunch',
+        allocation: any(named: 'allocation'),
+        transactionDate: any(named: 'transactionDate'),
+      ),
+    ).called(1);
+
+    testWidgets('records the same details only after confirming', (tester) async {
+      await save(tester, template(accountId: 'a2', categoryId: 'c1'));
+      verifyCreated(accountId: 'a2', categoryId: 'c1');
+    });
+
+    testWidgets('falls back when the account and category are gone', (tester) async {
+      await save(tester, template(accountId: 'gone', categoryId: 'gone'));
+      verifyCreated(accountId: 'a1', categoryId: null);
+    });
+  });
 
   group('TransactionFormSheet', () {
     testWidgets('renders default expense type with account selector and numpad', (tester) async {

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Upcoming payments: Recurring now lists what is due in the next 7 days. Tap one to record it, change the amount first, or skip it. Anything you leave alone is still recorded on its due date.
+- A reminder at 9 AM the day before a scheduled payment is due.
+- Record a transaction again: swipe it left on Transactions and tap copy to open the form with the same details, dated now.
+
 ### Changed
 - Deleting an account or pocket now warns that its transactions are permanently deleted too.
 

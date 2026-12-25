@@ -40,6 +40,7 @@ class RecentTransactionTile extends HookConsumerWidget with FTileMixin {
     this.isSubItem = false,
     this.onTap,
     this.onEdit,
+    this.onRecordAgain,
     this.onDelete,
     super.key,
   });
@@ -66,6 +67,9 @@ class RecentTransactionTile extends HookConsumerWidget with FTileMixin {
   final bool isSubItem;
   final VoidCallback? onTap;
   final VoidCallback? onEdit;
+
+  /// Starts a new transaction with the details of this one.
+  final VoidCallback? onRecordAgain;
   final VoidCallback? onDelete;
 
   @override
@@ -265,7 +269,11 @@ class RecentTransactionTile extends HookConsumerWidget with FTileMixin {
 
     Widget parentWidget = cardContent;
 
-    if (onEdit != null || onDelete != null) {
+    // A copy of a repayment would not count towards its debt.
+    final recordAgain = isDebtLinked ? null : onRecordAgain;
+    final endActionCount = (onEdit != null ? 1 : 0) + (recordAgain != null ? 1 : 0);
+
+    if (endActionCount > 0 || onDelete != null) {
       parentWidget = Slidable(
         key: ValueKey(transaction.id),
         startActionPane: onDelete != null
@@ -282,16 +290,24 @@ class RecentTransactionTile extends HookConsumerWidget with FTileMixin {
                 ],
               )
             : null,
-        endActionPane: onEdit != null
+        endActionPane: endActionCount > 0
             ? ActionPane(
                 motion: const BehindMotion(),
-                extentRatio: 0.22,
+                extentRatio: 0.22 * endActionCount,
                 children: [
-                  PokaSlidableAction(
-                    icon: FPhosphorIcons.pencilSimple,
-                    color: theme.colors.primary,
-                    onPressed: onEdit!,
-                  ),
+                  if (recordAgain != null)
+                    PokaSlidableAction(
+                      icon: FPhosphorIcons.copy,
+                      color: theme.colors.primary,
+                      onPressed: recordAgain,
+                      semanticLabel: t.transactions.recordAgain,
+                    ),
+                  if (onEdit != null)
+                    PokaSlidableAction(
+                      icon: FPhosphorIcons.pencilSimple,
+                      color: theme.colors.primary,
+                      onPressed: onEdit!,
+                    ),
                 ],
               )
             : null,

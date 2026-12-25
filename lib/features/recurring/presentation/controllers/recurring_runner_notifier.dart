@@ -41,6 +41,9 @@ class RecurringRunnerNotifier extends Notifier<RecurringRunnerState> {
   }
 
   Future<void> _run() async {
+    await ref.read(recurringRunnerGateProvider)();
+    if (!ref.mounted) return;
+
     final recurringRepo = ref.read(recurringRepositoryProvider);
     final transactionRepo = ref.read(transactionRepositoryProvider);
 
@@ -68,6 +71,11 @@ class RecurringRunnerNotifier extends Notifier<RecurringRunnerState> {
     }
   }
 }
+
+/// Waited for before overdue transactions are recorded; completes at once by default.
+///
+/// Can be overridden in the root ProviderScope when newer schedules may still arrive.
+final recurringRunnerGateProvider = Provider<Future<void> Function()>((ref) => () async {});
 
 /// Provider that automatically runs recurring processing on first watch.
 final recurringRunnerProvider = NotifierProvider<RecurringRunnerNotifier, RecurringRunnerState>(

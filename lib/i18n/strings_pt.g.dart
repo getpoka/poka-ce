@@ -825,6 +825,12 @@ class _Translations$recurring$pt extends Translations$recurring$en {
 	@override String get recurringExpense => 'Despesa recorrente';
 	@override String get recurringTransfer => 'Transferência recorrente';
 	@override String nextDateLabel({required Object date}) => 'Próximo: ${date}';
+	@override String get next7Days => 'Próximos 7 dias';
+	@override String get record => 'Registrar';
+	@override String get skip => 'Pular';
+	@override String get occurrenceRecorded => 'Registrado';
+	@override String occurrenceSkipped({required Object date}) => 'Pulado até ${date}';
+	@override String get dueTomorrow => 'Vence amanhã';
 }
 
 // Path: reports
@@ -1082,6 +1088,7 @@ class _Translations$transactions$pt extends Translations$transactions$en {
 	@override String get transactionDeleted => 'Transação excluída';
 	@override String get transactionRestored => 'Transação restaurada';
 	@override String get allocation => 'Alocação';
+	@override String get recordAgain => 'Registrar novamente';
 }
 
 // Path: app.nav
@@ -1789,6 +1796,12 @@ extension on TranslationsPt {
 			'recurring.recurringExpense' => 'Despesa recorrente',
 			'recurring.recurringTransfer' => 'Transferência recorrente',
 			'recurring.nextDateLabel' => ({required Object date}) => 'Próximo: ${date}',
+			'recurring.next7Days' => 'Próximos 7 dias',
+			'recurring.record' => 'Registrar',
+			'recurring.skip' => 'Pular',
+			'recurring.occurrenceRecorded' => 'Registrado',
+			'recurring.occurrenceSkipped' => ({required Object date}) => 'Pulado até ${date}',
+			'recurring.dueTomorrow' => 'Vence amanhã',
 			'reports.title' => 'Relatórios',
 			'reports.overview' => 'Visão geral financeira',
 			'reports.tabCashflow' => 'Fluxo de caixa',
@@ -2010,6 +2023,7 @@ extension on TranslationsPt {
 			'transactions.transactionDeleted' => 'Transação excluída',
 			'transactions.transactionRestored' => 'Transação restaurada',
 			'transactions.allocation' => 'Alocação',
+			'transactions.recordAgain' => 'Registrar novamente',
 			_ => null,
 		};
 	}

@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:poka_ce/app/providers/repository_providers.dart';
 import 'package:poka_ce/core/enums.dart';
 import 'package:poka_ce/core/error/result.dart';
 import 'package:poka_ce/core/utils/datetime_utils.dart';
 import 'package:poka_ce/database/converters/local_date_converter.dart';
+import 'package:poka_ce/features/recurring/domain/bill_reminder_service.dart';
 import 'package:poka_ce/features/recurring/domain/recurring_model.dart';
 import 'package:poka_ce/features/recurring/presentation/controllers/recurring_list_notifier.dart';
 import 'package:poka_ce/i18n/strings.g.dart';
@@ -135,6 +138,7 @@ class RecurringFormNotifier extends _$RecurringFormNotifier {
       switch (result) {
         case Success():
           ref.invalidate(recurringListProvider);
+          if (model.isActive) unawaited(ref.read(billReminderServiceProvider).requestPermission());
           if (ref.mounted) {
             state = state.copyWith(isSaving: false, isSuccess: true);
           }

@@ -49,5 +49,11 @@
   "recurringIncome": "Pendapatan Berulang",
   "recurringExpense": "Perbelanjaan Berulang",
   "recurringTransfer": "Pindahan Berulang",
-  "nextDateLabel": "Seterusnya: {{date}}"
+  "nextDateLabel": "Seterusnya: {{date}}",
+  "next7Days": "7 hari akan datang",
+  "record": "Rekod",
+  "skip": "Langkau",
+  "occurrenceRecorded": "Direkodkan",
+  "occurrenceSkipped": "Dilangkau hingga {{date}}",
+  "dueTomorrow": "Perlu dibayar esok"
 }

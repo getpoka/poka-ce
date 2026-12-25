@@ -67,5 +67,6 @@
   "checkAgain": "Проверить снова",
   "transactionDeleted": "Транзакция удалена",
   "transactionRestored": "Транзакция восстановлена",
-  "allocation": "Распределение"
+  "allocation": "Распределение",
+  "recordAgain": "Записать снова"
 }

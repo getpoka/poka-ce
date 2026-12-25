@@ -67,5 +67,6 @@
   "checkAgain": "Comprobar de nuevo",
   "transactionDeleted": "Transacción eliminada",
   "transactionRestored": "Transacción restaurada",
-  "allocation": "Asignación"
+  "allocation": "Asignación",
+  "recordAgain": "Registrar de nuevo"
 }

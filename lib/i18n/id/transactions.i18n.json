@@ -67,5 +67,6 @@
   "checkAgain": "Periksa Kembali",
   "transactionDeleted": "Transaksi dihapus",
   "transactionRestored": "Transaksi dipulihkan",
-  "allocation": "Alokasi"
+  "allocation": "Alokasi",
+  "recordAgain": "Catat lagi"
 }

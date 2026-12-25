@@ -21,6 +21,7 @@ class TransactionFormArgs {
   const new({
     this.initialType,
     this.initialTransaction,
+    this.template,
     this.initialAmount,
     this.initialNote,
     this.initialAccountId,
@@ -32,6 +33,9 @@ class TransactionFormArgs {
 
   final TransactionType? initialType;
   final TransactionModel? initialTransaction;
+
+  /// An existing transaction whose details prefill a new one.
+  final TransactionModel? template;
   final String? initialAmount;
   final String? initialNote;
   final String? initialAccountId;
@@ -47,6 +51,7 @@ class TransactionFormArgs {
           runtimeType == other.runtimeType &&
           initialType == other.initialType &&
           initialTransaction == other.initialTransaction &&
+          template == other.template &&
           initialAmount == other.initialAmount &&
           initialNote == other.initialNote &&
           initialAccountId == other.initialAccountId &&
@@ -59,6 +64,7 @@ class TransactionFormArgs {
   int get hashCode =>
       initialType.hashCode ^
       initialTransaction.hashCode ^
+      template.hashCode ^
       initialAmount.hashCode ^
       initialNote.hashCode ^
       initialAccountId.hashCode ^
@@ -143,12 +149,14 @@ class TransactionFormNotifier extends _$TransactionFormNotifier {
   @override
   TransactionFormState build(TransactionFormArgs args) {
     final initialTransaction = args.initialTransaction;
-    final isInitialSplit = initialTransaction != null && initialTransaction.items.length > 1;
+    final source = initialTransaction ?? args.template;
+    final isInitialSplit = source != null && source.items.length > 1;
     final initialSplits = isInitialSplit
-        ? initialTransaction.items
+        ? source.items
               .map(
                 (i) => SplitItem(
-                  id: i.id,
+                  // Items of a new transaction get their own ids.
+                  id: initialTransaction != null ? i.id : null,
                   categoryId: i.categoryId,
                   amount: i.amount,
                   note: i.note,
@@ -158,29 +166,25 @@ class TransactionFormNotifier extends _$TransactionFormNotifier {
               .toList()
         : null;
 
-    final initialAllocation = initialTransaction != null && initialTransaction.items.isNotEmpty
-        ? initialTransaction.items.first.allocation
-        : null;
+    final firstItem = source?.items.firstOrNull;
 
     final initialDate = initialTransaction != null
         ? DateTime.parse(initialTransaction.transactionDate)
         : (args.initialDate ?? DateTime.now());
 
-    final initialExpr = initialTransaction != null
-        ? initialTransaction.amount.toMajorExpression(precision: args.precision)
+    final initialExpr = source != null
+        ? source.amount.toMajorExpression(precision: args.precision)
         : args.initialAmount ?? '';
 
     return TransactionFormState(
-      type: initialTransaction?.type ?? args.initialType ?? TransactionType.expense,
+      type: source?.type ?? args.initialType ?? TransactionType.expense,
       amountExpression: initialExpr,
-      note: initialTransaction?.note ?? args.initialNote ?? '',
+      note: source?.note ?? args.initialNote ?? '',
       date: initialDate,
-      accountId: initialTransaction?.accountId ?? args.initialAccountId,
-      destinationAccountId: initialTransaction?.destinationAccountId ?? args.initialDestinationAccountId,
-      categoryId: initialTransaction?.items.isNotEmpty == true
-          ? initialTransaction?.items.first.categoryId
-          : args.initialCategoryId,
-      allocation: initialAllocation,
+      accountId: source?.accountId ?? args.initialAccountId,
+      destinationAccountId: source?.destinationAccountId ?? args.initialDestinationAccountId,
+      categoryId: firstItem != null ? firstItem.categoryId : args.initialCategoryId,
+      allocation: firstItem?.allocation,
       splitItems: initialSplits,
     );
   }
@@ -200,6 +204,22 @@ class TransactionFormNotifier extends _$TransactionFormNotifier {
 
   /// Sets the category ID.
   void setCategory(String? id) => state = state.copyWith(categoryId: () => id);
+
+  /// Clears chosen categories that are not in [activeCategoryIds], so a template
+  /// cannot bring back a category that was removed since.
+  void keepActiveCategories(Set<String> activeCategoryIds) {
+    bool isGone(String? id) => id != null && !activeCategoryIds.contains(id);
+    final splits = state.splitItems;
+    state = state.copyWith(
+      categoryId: isGone(state.categoryId) ? () => null : null,
+      splitItems: splits != null && splits.any((i) => isGone(i.categoryId))
+          ? () => [
+              for (final i in splits)
+                if (isGone(i.categoryId)) i.copyWith(categoryId: null, categoryName: null) else i,
+            ]
+          : null,
+    );
+  }
 
   /// Sets the transaction note text.
   void setNote(String note) => state = state.copyWith(note: note);

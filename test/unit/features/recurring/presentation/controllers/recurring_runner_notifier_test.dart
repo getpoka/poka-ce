@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:poka_ce/app/providers/repository_providers.dart';
@@ -155,5 +157,28 @@ void main() {
       verify(() => transactionRepo.createTransaction(any())).called(1);
       verify(() => recurringRepo.getRecurringTransactions()).called(2);
     });
+  });
+
+  test('records nothing until the gate opens', () async {
+    final gate = Completer<void>();
+    when(() => recurringRepo.getDueRecurringTransactions(any()))
+        .thenAnswer((_) async => const Success<List<RecurringTransactionModel>, Failure>([]));
+    final container = ProviderContainer(
+      overrides: [
+        recurringRepositoryProvider.overrideWithValue(recurringRepo),
+        transactionRepositoryProvider.overrideWithValue(transactionRepo),
+        recurringListProvider.overrideWith(FakeRecurringListNotifier.new),
+        recurringRunnerGateProvider.overrideWithValue(() => gate.future),
+      ],
+    );
+    addTearDown(container.dispose);
+    container.listen(recurringRunnerProvider, (_, _) {});
+    await pumpEventQueue();
+    verifyNever(() => recurringRepo.getDueRecurringTransactions(any()));
+
+    gate.complete();
+    await pumpEventQueue();
+    verify(() => recurringRepo.getDueRecurringTransactions(any())).called(1);
+    expect(container.read(recurringRunnerProvider), isA<RecurringRunnerDone>());
   });
 }

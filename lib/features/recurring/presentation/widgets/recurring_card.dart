@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:poka_ce/app/router/router.dart';
 import 'package:poka_ce/core/enums.dart';
 import 'package:poka_ce/features/recurring/domain/recurring_model.dart';
+import 'package:poka_ce/features/recurring/domain/upcoming_recurring.dart';
+import 'package:poka_ce/features/recurring/presentation/controllers/recurring_amount_format_provider.dart';
 import 'package:poka_ce/features/recurring/presentation/controllers/recurring_form_sheet_builder_provider.dart';
 import 'package:poka_ce/features/recurring/presentation/controllers/recurring_list_notifier.dart';
 import 'package:poka_ce/features/recurring/presentation/widgets/recurring_form_sheet.dart';
@@ -29,6 +31,7 @@ class RecurringCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = context.theme;
+    final format = ref.watch(recurringAmountFormatProvider(recurring.accountId));
 
     final incomeColor = theme.colors.app.income;
     final expenseColor = theme.colors.app.expense;
@@ -61,7 +64,7 @@ class RecurringCard extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        recurring.note?.isNotEmpty == true ? recurring.note! : _typeLabel(recurring.type),
+                        recurring.displayName,
                         style: theme.typography.titleCard,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -96,7 +99,13 @@ class RecurringCard extends ConsumerWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                PokaAmountText(amount: recurring.amount, type: recurring.type, style: theme.typography.amountCard),
+                PokaAmountText(
+                  amount: recurring.amount,
+                  type: recurring.type,
+                  currencySymbol: format.symbol,
+                  precision: format.precision,
+                  style: theme.typography.amountCard,
+                ),
                 RecurringNextDateChip(nextDate: recurring.nextDate),
               ],
             ),
@@ -156,10 +165,4 @@ class RecurringCard extends ConsumerWidget {
       ),
     );
   }
-
-  String _typeLabel(TransactionType type) => switch (type) {
-    TransactionType.income => t.recurring.recurringIncome,
-    TransactionType.expense => t.recurring.recurringExpense,
-    TransactionType.transfer => t.recurring.recurringTransfer,
-  };
 }

@@ -14,6 +14,7 @@ import 'package:poka_ce/features/recurring/domain/i_recurring_repository.dart';
 import 'package:poka_ce/features/recurring/domain/recurring_model.dart';
 import 'package:poka_ce/features/transactions/domain/i_transaction_repository.dart';
 import 'package:poka_ce/features/transactions/domain/transaction_model.dart';
+import 'package:poka_ce/i18n/strings.g.dart';
 import 'package:uuid/data.dart';
 import 'package:uuid/uuid.dart';
 
@@ -23,7 +24,7 @@ import 'package:uuid/uuid.dart';
 /// 1. Creates a real `TransactionModel` linked via `recurringTransactionId`.
 /// 2. Advances `RecurringTransactionModel.nextDate` to the next period.
 ///
-/// Returns the number of transactions successfully created.
+/// A single occurrence can also be recorded or skipped before it is due.
 class RecurringProcessorService {
   /// Creates a [RecurringProcessorService].
   const new({required IRecurringRepository recurringRepository, required ITransactionRepository transactionRepository})
@@ -63,8 +64,13 @@ class RecurringProcessorService {
       return 0;
     }
 
-    final history = await _postedDates(recurring.id);
-    if (history == null) return 0;
+    final Set<String> history;
+    switch (await _postedDates(recurring.id)) {
+      case Success(:final value):
+        history = value;
+      case ErrorResult():
+        return 0;
+    }
 
     final anchorDay = resolveAnchorDay(recurring.nextDate, recurring.period, history);
     var current = recurring;
@@ -74,44 +80,125 @@ class RecurringProcessorService {
       // Already posted when an earlier run saved the transaction but could not
       // move the schedule forward.
       if (!history.contains(current.nextDate)) {
-        final ok = await _createOccurrence(current, revision: recurring.updatedAt);
-        if (!ok) break;
+        final result = await _createOccurrence(current, revision: recurring.updatedAt);
+        if (result is ErrorResult) break;
         created++;
       }
 
-      final updated = current.copyWith(
-        nextDate: advance(current.nextDate, current.period, anchorDay: anchorDay),
-        updatedAt: DateTimeUtils.nowUtc(),
-      );
-      final updateResult = await _recurringRepo.updateRecurring(updated);
-      if (updateResult is ErrorResult<void, Failure>) {
-        talker.warning(
-          'RecurringProcessorService: failed to advance nextDate for ${recurring.id}: ${updateResult.error.message}',
-        );
-        break;
-      }
-      current = updated;
+      final moved = await _moveTo(current, advance(current.nextDate, current.period, anchorDay: anchorDay));
+      if (moved is! Success<RecurringTransactionModel, Failure>) break;
+      current = moved.value;
     }
     return created;
   }
 
-  /// Dates (`'YYYY-MM-DD'`) this schedule already has a transaction for, or null
-  /// when they cannot be read.
-  Future<Set<String>?> _postedDates(String recurringId) async {
+  /// Records the occurrence of [recurring] on its `nextDate`, also when that day
+  /// is still ahead, and moves the schedule to the following one.
+  ///
+  /// The transaction keeps the due date and gets the id the automatic run would
+  /// use, so another copy of the ledger does not add it again. [amount] applies
+  /// to this occurrence only.
+  ///
+  /// Returns false when the occurrence was already handled in the meantime.
+  Future<Result<bool, Failure>> recordNext(RecurringTransactionModel recurring, {int? amount}) =>
+      _settleNext(recurring, record: true, amount: amount);
+
+  /// Moves [recurring] past its `nextDate` without recording a transaction.
+  ///
+  /// Returns false when the occurrence was already handled in the meantime.
+  Future<Result<bool, Failure>> skipNext(RecurringTransactionModel recurring) => _settleNext(recurring, record: false);
+
+  /// Brings back the occurrence of [before] that [skipNext] moved past.
+  ///
+  /// Returns false when the schedule was changed since.
+  Future<Result<bool, Failure>> undoSkip(RecurringTransactionModel before, {required String skippedTo}) async {
+    switch (await _recurringRepo.getRecurringById(before.id)) {
+      case ErrorResult(:final error):
+        return ErrorResult(error);
+      case Success(:final value):
+        if (value.nextDate != skippedTo) return const Success(false);
+        return _handled(await _moveTo(value, before.nextDate));
+    }
+  }
+
+  Future<Result<bool, Failure>> _settleNext(
+    RecurringTransactionModel recurring, {
+    required bool record,
+    int? amount,
+  }) async {
+    if (amount != null && amount <= 0) return ErrorResult(ValidationFailure(t.recurring.amountGreaterThanZero));
+
+    final RecurringTransactionModel current;
+    switch (await _recurringRepo.getRecurringById(recurring.id)) {
+      case ErrorResult(:final error):
+        return ErrorResult(error);
+      case Success(:final value):
+        current = value;
+    }
+    if (!current.isActive || current.nextDate != recurring.nextDate) return const Success(false);
+    if (record && current.type == TransactionType.transfer && current.destinationAccountId == null) {
+      return ErrorResult(ValidationFailure(t.recurring.selectDestinationPrompt));
+    }
+
+    final Set<String> history;
+    switch (await _postedDates(current.id)) {
+      case ErrorResult(:final error):
+        return ErrorResult(error);
+      case Success(:final value):
+        history = value;
+    }
+
+    if (record && !history.contains(current.nextDate)) {
+      final created = await _createOccurrence(
+        amount == null ? current : current.copyWith(amount: amount),
+        revision: current.updatedAt,
+      );
+      if (created case ErrorResult(:final error)) return ErrorResult(error);
+    }
+
+    final anchorDay = resolveAnchorDay(current.nextDate, current.period, history);
+    return _handled(await _moveTo(current, advance(current.nextDate, current.period, anchorDay: anchorDay)));
+  }
+
+  static Result<bool, Failure> _handled(Result<RecurringTransactionModel, Failure> moved) => switch (moved) {
+    Success() => const Success(true),
+    ErrorResult(:final error) => ErrorResult(error),
+  };
+
+  /// Saves [recurring] with [nextDate] and returns the saved schedule.
+  Future<Result<RecurringTransactionModel, Failure>> _moveTo(
+    RecurringTransactionModel recurring,
+    String nextDate,
+  ) async {
+    final updated = recurring.copyWith(nextDate: nextDate, updatedAt: DateTimeUtils.nowUtc());
+    switch (await _recurringRepo.updateRecurring(updated)) {
+      case Success():
+        return Success(updated);
+      case ErrorResult(:final error):
+        talker.warning('RecurringProcessorService: failed to move ${recurring.id} to $nextDate: ${error.message}');
+        return ErrorResult(error);
+    }
+  }
+
+  /// Dates (`'YYYY-MM-DD'`) this schedule already has a transaction for.
+  Future<Result<Set<String>, Failure>> _postedDates(String recurringId) async {
     await for (final result in _transactionRepo.watchTransactions(recurringIds: {recurringId})) {
       switch (result) {
         case Success(:final value):
-          return {for (final tx in value) tx.transactionDate.substring(0, 10)};
+          return Success({for (final tx in value) tx.transactionDate.substring(0, 10)});
         case ErrorResult(:final error):
           talker.warning('RecurringProcessorService: failed to read history of $recurringId: ${error.message}');
-          return null;
+          return ErrorResult(error);
       }
     }
-    return const {};
+    return const Success({});
   }
 
   /// Saves the transaction for the occurrence on `recurring.nextDate`.
-  Future<bool> _createOccurrence(RecurringTransactionModel recurring, {required DateTime revision}) async {
+  Future<Result<void, Failure>> _createOccurrence(
+    RecurringTransactionModel recurring, {
+    required DateTime revision,
+  }) async {
     final now = DateTimeUtils.nowUtc();
     final transactionId = _occurrenceId(recurring, revision, 'transaction');
 
@@ -146,15 +233,10 @@ class RecurringProcessorService {
     );
 
     final txResult = await _transactionRepo.createTransaction(transaction);
-    if (txResult is ErrorResult) {
-      talker.warning(
-        'RecurringProcessorService: failed to create tx for ${recurring.id}: '
-        '${(txResult as ErrorResult<void, Failure>).error.message}',
-      );
-      return false;
+    if (txResult case ErrorResult(:final error)) {
+      talker.warning('RecurringProcessorService: failed to create tx for ${recurring.id}: ${error.message}');
     }
-
-    return true;
+    return txResult;
   }
 
   /// A UUIDv7 that is the same wherever this occurrence is created from the same
@@ -172,6 +254,7 @@ class RecurringProcessorService {
   ///
   /// A schedule on the 31st sits on a shorter month's last day for a while.
   /// Following the [postedDates] back through those months finds the real day.
+  /// Months without a transaction, such as skipped ones, are passed over.
   static int resolveAnchorDay(String nextDate, RecurringPeriod period, Set<String> postedDates) {
     var date = DateTime.parse(nextDate);
     var anchor = date.day;
@@ -183,9 +266,16 @@ class RecurringProcessorService {
     if (monthStep == 0) return anchor;
 
     final dayByMonth = {for (final posted in postedDates) posted.substring(0, 7): DateTime.parse(posted).day};
+    if (dayByMonth.isEmpty) return anchor;
+    final firstMonth = dayByMonth.keys.reduce((a, b) => a.compareTo(b) < 0 ? a : b);
+    String monthOf(DateTime value) => todayAsLocalDate(value).substring(0, 7);
+
     while (date.day == DateTime(date.year, date.month + 1, 0).day) {
-      final previousMonth = DateTime(date.year, date.month - monthStep);
-      final previousDay = dayByMonth[todayAsLocalDate(previousMonth).substring(0, 7)];
+      var previousMonth = DateTime(date.year, date.month - monthStep);
+      while (!dayByMonth.containsKey(monthOf(previousMonth)) && monthOf(previousMonth).compareTo(firstMonth) > 0) {
+        previousMonth = DateTime(previousMonth.year, previousMonth.month - monthStep);
+      }
+      final previousDay = dayByMonth[monthOf(previousMonth)];
       if (previousDay == null) break;
       date = DateTime(previousMonth.year, previousMonth.month, previousDay);
       // A shorter day in between means the schedule was changed at that point.

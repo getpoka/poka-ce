@@ -1,5 +1,6 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:poka_ce/core/utils/logger.dart';
+import 'package:timezone/timezone.dart';
 
 /// Service managing native local notification initialization and dispatching.
 class NotificationService {
@@ -147,6 +148,55 @@ class NotificationService {
       );
     } on Object catch (e, st) {
       talker.handle(e, st, 'NotificationService.showBackupReminderNotification');
+    }
+  }
+
+  static const String _billPayloadPrefix = 'bill:';
+
+  /// Schedules a reminder for the payment of schedule [recurringId] at local time [at].
+  ///
+  /// The time is inexact, which needs no extra permission on Android.
+  Future<void> scheduleBillReminder({
+    required String recurringId,
+    required String title,
+    required String body,
+    required DateTime at,
+  }) async {
+    try {
+      const details = NotificationDetails(
+        android: AndroidNotificationDetails(
+          'poka_ce_bill_reminders',
+          'Upcoming Bills',
+          channelDescription: 'Reminders the day before a scheduled payment is due',
+        ),
+        iOS: DarwinNotificationDetails(),
+      );
+      final payload = '$_billPayloadPrefix$recurringId';
+      await _flutterLocalNotificationsPlugin.zonedSchedule(
+        id: payload.hashCode & 0x7fffffff,
+        title: title,
+        body: body,
+        scheduledDate: TZDateTime.from(at, UTC),
+        notificationDetails: details,
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        payload: payload,
+      );
+    } on Object catch (e, st) {
+      talker.handle(e, st, 'NotificationService.scheduleBillReminder');
+    }
+  }
+
+  /// Cancels every reminder made with [scheduleBillReminder] that is still pending.
+  Future<void> cancelBillReminders() async {
+    try {
+      final pending = await _flutterLocalNotificationsPlugin.pendingNotificationRequests();
+      for (final request in pending) {
+        if (request.payload?.startsWith(_billPayloadPrefix) ?? false) {
+          await _flutterLocalNotificationsPlugin.cancel(id: request.id);
+        }
+      }
+    } on Object catch (e, st) {
+      talker.handle(e, st, 'NotificationService.cancelBillReminders');
     }
   }
 }

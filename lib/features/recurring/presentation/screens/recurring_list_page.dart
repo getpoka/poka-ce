@@ -14,6 +14,7 @@ import 'package:poka_ce/features/recurring/presentation/controllers/recurring_li
 import 'package:poka_ce/features/recurring/presentation/widgets/recurring_card.dart';
 import 'package:poka_ce/features/recurring/presentation/widgets/recurring_form_sheet.dart';
 import 'package:poka_ce/features/recurring/presentation/widgets/recurring_summary_card.dart';
+import 'package:poka_ce/features/recurring/presentation/widgets/upcoming_recurring_section.dart';
 import 'package:poka_ce/i18n/strings.g.dart';
 import 'package:poka_ce/shared/widgets/poka_empty_view.dart';
 import 'package:poka_ce/shared/widgets/poka_header.dart';
@@ -74,6 +75,7 @@ class _RecurringContent extends ConsumerWidget {
                 .slideY(begin: 0.05, end: 0),
           ),
           const SliverToBoxAdapter(child: SizedBox(height: 20)),
+          SliverToBoxAdapter(child: UpcomingRecurringSection(recurrings: recurrings)),
           SliverToBoxAdapter(
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,

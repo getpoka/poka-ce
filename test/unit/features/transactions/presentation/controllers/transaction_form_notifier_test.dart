@@ -696,4 +696,119 @@ void main() {
       expect(container.read(transactionFormProvider(args)).isLoading, false);
     });
   });
+
+  group('template', () {
+    TransactionModel template({TransactionType type = TransactionType.expense, int items = 1}) => TransactionModel(
+      id: 'old',
+      accountId: 'a1',
+      destinationAccountId: type == TransactionType.transfer ? 'a2' : null,
+      type: type,
+      amount: 1250 * items,
+      transactionDate: '2024-01-01T10:00:00',
+      note: 'Lunch',
+      recurringTransactionId: 'r1',
+      createdAt: DateTime.utc(2024),
+      updatedAt: DateTime.utc(2024),
+      items: [
+        for (var i = 0; i < items; i++)
+          TransactionItemModel(
+            id: 'i$i',
+            transactionId: 'old',
+            amount: 1250,
+            categoryId: 'c$i',
+            allocation: TransactionAllocation.want,
+            note: 'n$i',
+            createdAt: DateTime.utc(2024),
+            updatedAt: DateTime.utc(2024),
+          ),
+      ],
+    );
+
+    TransactionFormState stateFor(ProviderContainer c, TransactionFormArgs args) {
+      c.listen(transactionFormProvider(args), (_, _) {});
+      return c.read(transactionFormProvider(args));
+    }
+
+    test('copies the details but not the date', () {
+      final before = DateTime.now();
+      final state = stateFor(createContainer(), TransactionFormArgs(template: template(), precision: 2));
+      expect(state.type, TransactionType.expense);
+      expect(state.accountId, 'a1');
+      expect(state.categoryId, 'c0');
+      expect(state.amountExpression, '12.5');
+      expect(state.note, 'Lunch');
+      expect(state.allocation, TransactionAllocation.want);
+      expect(state.splitItems, isNull);
+      expect(state.date.isBefore(before), isFalse);
+    });
+
+    test('copies both accounts of a transfer', () {
+      final state = stateFor(
+        createContainer(),
+        TransactionFormArgs(template: template(type: TransactionType.transfer)),
+      );
+      expect((state.type, state.accountId, state.destinationAccountId), (TransactionType.transfer, 'a1', 'a2'));
+    });
+
+    test('copies split items without their ids', () {
+      final state = stateFor(createContainer(), TransactionFormArgs(template: template(items: 3)));
+      expect(state.splitItems!.map((i) => (i.id, i.categoryId, i.amount, i.note, i.allocation)), [
+        for (var i = 0; i < 3; i++) (null, 'c$i', 1250, 'n$i', TransactionAllocation.want),
+      ]);
+    });
+
+    test('drops categories that no longer exist', () {
+      final c = createContainer();
+      final simple = TransactionFormArgs(template: template());
+      stateFor(c, simple);
+      c.read(transactionFormProvider(simple).notifier).keepActiveCategories({'c0'});
+      expect(c.read(transactionFormProvider(simple)).categoryId, 'c0');
+      c.read(transactionFormProvider(simple).notifier).keepActiveCategories({'other'});
+      expect(c.read(transactionFormProvider(simple)).categoryId, isNull);
+
+      final split = TransactionFormArgs(template: template(items: 2));
+      stateFor(c, split);
+      c.read(transactionFormProvider(split).notifier).keepActiveCategories({'c1'});
+      final items = c.read(transactionFormProvider(split)).splitItems!;
+      expect(items.map((i) => (i.categoryId, i.amount)), [(null, 1250), ('c1', 1250)]);
+    });
+
+    test('saves a new transaction and leaves the old one unchanged', () async {
+      when(
+        () => mockCreate.execute(
+          amount: any(named: 'amount'),
+          type: any(named: 'type'),
+          accountId: any(named: 'accountId'),
+          categoryId: any(named: 'categoryId'),
+          note: any(named: 'note'),
+          transactionDate: any(named: 'transactionDate'),
+          allocation: any(named: 'allocation'),
+          splitItems: any(named: 'splitItems'),
+        ),
+      ).thenAnswer((_) async => Success(template()));
+      final c = createContainer();
+      final args = TransactionFormArgs(template: template(), precision: 2);
+      stateFor(c, args);
+      verifyZeroInteractions(mockCreate);
+
+      await c.read(transactionFormProvider(args).notifier).save();
+
+      expect(c.read(transactionFormProvider(args)).isSuccess, isTrue);
+      final date =
+          verify(
+                () => mockCreate.execute(
+                  amount: 1250,
+                  type: TransactionType.expense,
+                  accountId: 'a1',
+                  categoryId: 'c0',
+                  note: 'Lunch',
+                  transactionDate: captureAny(named: 'transactionDate'),
+                  allocation: TransactionAllocation.want,
+                ),
+              ).captured.single
+              as String;
+      expect(date.substring(0, 4), isNot('2024'));
+      verifyZeroInteractions(mockUpdate);
+    });
+  });
 }

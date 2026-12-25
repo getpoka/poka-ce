@@ -67,5 +67,6 @@
   "checkAgain": "Check Again",
   "transactionDeleted": "Transaction deleted",
   "transactionRestored": "Transaction restored",
-  "allocation": "Allocation"
+  "allocation": "Allocation",
+  "recordAgain": "Record again"
 }

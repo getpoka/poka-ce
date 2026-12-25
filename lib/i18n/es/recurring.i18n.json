@@ -49,5 +49,11 @@
   "recurringIncome": "Ingreso recurrente",
   "recurringExpense": "Gasto recurrente",
   "recurringTransfer": "Transferencia recurrente",
-  "nextDateLabel": "Siguiente: {{date}}"
+  "nextDateLabel": "Siguiente: {{date}}",
+  "next7Days": "Próximos 7 días",
+  "record": "Registrar",
+  "skip": "Omitir",
+  "occurrenceRecorded": "Registrado",
+  "occurrenceSkipped": "Omitido hasta el {{date}}",
+  "dueTomorrow": "Vence mañana"
 }
