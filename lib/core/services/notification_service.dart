@@ -18,7 +18,7 @@ class NotificationService {
     if (_initialized) return;
 
     try {
-      const initializationSettingsAndroid = AndroidInitializationSettings('@mipmap/ic_launcher');
+      const initializationSettingsAndroid = AndroidInitializationSettings('ic_stat_notification');
       const initializationSettingsDarwin = DarwinInitializationSettings();
 
       const initializationSettings = InitializationSettings(
