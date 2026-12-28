@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Record a transaction again: swipe it left on Transactions and tap copy to open the form with the same details, dated now.
 
 ### Changed
+- New Poka CE logo on the app icon, splash screen, About page and README. The app icon now adapts to the launcher's shape and supports themed icons on Android 13 and later.
+- Notifications now use a one-color Poka CE icon.
 - Deleting an account or pocket now warns that its transactions are permanently deleted too.
 
 ### Fixed
