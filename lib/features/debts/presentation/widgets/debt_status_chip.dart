@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:poka_ce/core/enums.dart';
+import 'package:poka_ce/i18n/strings.g.dart';
 import 'package:poka_ce/theme/theme.dart';
 
 class DebtStatusChip extends StatelessWidget {
@@ -19,7 +20,10 @@ class DebtStatusChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: theme.style.borderRadius.sm),
-      child: Text(status.name.toUpperCase(), style: theme.typography.labelBadge.copyWith(color: color)),
+      child: Text(
+        (isPaid ? t.debts.paid : t.debts.active).toUpperCase(),
+        style: theme.typography.labelBadge.copyWith(color: color),
+      ),
     );
   }
 }

@@ -37,7 +37,7 @@ class BudgetSummaryCard extends ConsumerWidget {
       pills: [
         PokaHeroCardPill(
           icon: FPhosphorIcons.chartPieSlice,
-          label: '${budgets.length} budget${budgets.length > 1 ? 's' : ''}',
+          label: t.budgets.budgetsCount(count: budgets.length),
         ),
         if (isOverLimit) PokaHeroCardPill(icon: FPhosphorIcons.warning, label: t.budgets.overLimit),
       ],

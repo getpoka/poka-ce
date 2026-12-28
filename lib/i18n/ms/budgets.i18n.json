@@ -18,6 +18,8 @@
   "account": "Akaun",
   "overLimit": "Melebihi had",
   "remaining": "Baki",
+  "left": "berbaki",
+  "over": "melebihi",
   "totalSpent": "Jumlah dibelanjakan",
   "totalLimit": "Jumlah had",
   "selectEndDate": "Pilih tarikh tamat",
@@ -29,7 +31,10 @@
   "setSpendingLimitsToTrackWhereYourMoneyGoesEachPeriod": "Tetapkan had perbelanjaan untuk menjejaki ke mana wang anda dibelanjakan setiap tempoh.",
   "budgetAlert": "Amaran Belanjawan: {{name}}",
   "percentOf": "{{percent}}% daripada ",
-  "budgetsCount": "{{count}} belanjawan",
+  "budgetsCount(param=count)": {
+    "one": "{{count}} belanjawan",
+    "other": "{{count}} belanjawan"
+  },
   "editBudget": "Edit Belanjawan",
   "newBudget": "Belanjawan Baharu",
   "nameCannotBeEmpty": "Nama tidak boleh kosong",

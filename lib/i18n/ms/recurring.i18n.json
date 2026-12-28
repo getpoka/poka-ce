@@ -24,6 +24,7 @@
   "scheduleHistorySubtitle": "Transaksi yang dijana daripada jadual ini akan dipaparkan di sini.",
   "allocation": "Peruntukan",
   "active": "Aktif",
+  "paused": "Dijeda",
   "eachTimeTheAppOpensOverdueRecurringTransactionsAre": "Setiap kali aplikasi dibuka, transaksi berulang yang tertunggak akan direkodkan secara automatik dalam lejar anda.",
   "schedulesCount": "{{count}} jadual",
   "pausedCount": "{{count}} dijeda",

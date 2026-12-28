@@ -24,6 +24,7 @@
   "scheduleHistorySubtitle": "Generierte Buchungen erscheinen hier.",
   "allocation": "Aufteilung",
   "active": "Aktiv",
+  "paused": "Pausiert",
   "eachTimeTheAppOpensOverdueRecurringTransactionsAre": "Bei jedem Öffnen der App werden fällige Daueraufträge automatisch im Buchungsjournal erfasst.",
   "schedulesCount": "{{count}} Daueraufträge",
   "pausedCount": "{{count}} pausiert",

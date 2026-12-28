@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:poka_ce/i18n/strings.g.dart';
 import 'package:poka_ce/theme/theme.dart';
 
 class RecurringStatusChip extends StatelessWidget {
@@ -16,7 +17,10 @@ class RecurringStatusChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: theme.style.borderRadius.sm),
-      child: Text(isActive ? 'ACTIVE' : 'PAUSED', style: theme.typography.labelBadge.copyWith(color: color)),
+      child: Text(
+        (isActive ? t.recurring.active : t.recurring.paused).toUpperCase(),
+        style: theme.typography.labelBadge.copyWith(color: color),
+      ),
     );
   }
 }

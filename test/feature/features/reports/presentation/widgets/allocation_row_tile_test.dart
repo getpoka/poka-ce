@@ -4,16 +4,23 @@ import 'package:forui/forui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:poka_ce/features/dashboard/presentation/controllers/balance_visibility_provider.dart';
 import 'package:poka_ce/features/reports/presentation/widgets/allocation_row_tile.dart';
+import 'package:poka_ce/features/settings/domain/currency_model.dart';
+import 'package:poka_ce/features/settings/presentation/controllers/settings_notifier.dart';
 import 'package:poka_ce/i18n/strings.g.dart';
 import 'package:poka_ce/theme/theme.dart';
+
+import '../../../../../support/fake_settings_notifier.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() => LocaleSettings.setLocaleSync(AppLocale.en));
 
-  Widget wrap({bool? isVisible, bool isBalanceVisible = true}) {
+  Widget wrap({bool? isVisible, bool isBalanceVisible = true, CurrencyModel currency = idr}) {
     return ProviderScope(
-      overrides: [balanceVisibilityProvider.overrideWithValue(isBalanceVisible)],
+      overrides: [
+        settingsProvider.overrideWith(() => FakeSettingsNotifier(currency)),
+        balanceVisibilityProvider.overrideWithValue(isBalanceVisible),
+      ],
       child: TranslationProvider(
         child: MaterialApp(
           builder: (context, child) => FTheme(data: lightTheme, child: child!),
@@ -56,6 +63,13 @@ void main() {
       await tester.pumpWidget(wrap(isVisible: false));
 
       expect(find.text('••••••'), findsOneWidget);
+      expect(find.text('5.0K'), findsNothing);
+    });
+
+    testWidgets('converts cents to dollars for a currency with decimals', (tester) async {
+      await tester.pumpWidget(wrap(currency: usd));
+
+      expect(find.text('50'), findsOneWidget);
       expect(find.text('5.0K'), findsNothing);
     });
   });

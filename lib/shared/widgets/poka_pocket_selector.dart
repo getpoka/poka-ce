@@ -3,6 +3,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:poka_ce/core/enums.dart';
 import 'package:poka_ce/core/extensions/string_extension.dart';
+import 'package:poka_ce/core/extensions/type_label_extension.dart';
 import 'package:poka_ce/core/utils/icon_util.dart';
 import 'package:poka_ce/features/accounts/domain/account_model.dart';
 import 'package:poka_ce/features/accounts/presentation/controllers/account_balance_builder_provider.dart';
@@ -114,7 +115,7 @@ class PokaPocketSelector extends HookConsumerWidget {
                                   children: [
                                     Text(parent.name, style: context.theme.typography.titleItem),
                                     Text(
-                                      parent.type.name.toUpperCase(),
+                                      parent.type.label.toUpperCase(),
                                       style: context.theme.typography.caption.copyWith(
                                         color: context.theme.colors.mutedForeground,
                                       ),
@@ -200,7 +201,7 @@ class PokaPocketSelector extends HookConsumerWidget {
                               children: [
                                 Text(child.name, style: context.theme.typography.titleItem),
                                 Text(
-                                  child.type.name.toUpperCase(),
+                                  child.type.label.toUpperCase(),
                                   style: context.theme.typography.caption.copyWith(
                                     color: context.theme.colors.mutedForeground,
                                   ),

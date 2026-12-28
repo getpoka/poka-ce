@@ -106,7 +106,7 @@ class BudgetCard extends ConsumerWidget {
                       style: theme.typography.amountCard,
                     ),
                     Text(
-                      remaining >= 0 ? 'left' : 'over',
+                      remaining >= 0 ? t.budgets.left : t.budgets.over,
                       style: theme.typography.bodySecondary.copyWith(
                         color: remaining >= 0 ? theme.colors.mutedForeground : theme.colors.destructive,
                       ),

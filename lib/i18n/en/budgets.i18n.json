@@ -18,6 +18,8 @@
   "account": "Account",
   "overLimit": "Over limit",
   "remaining": "Remaining",
+  "left": "left",
+  "over": "over",
   "totalSpent": "Total spent",
   "totalLimit": "Total limit",
   "selectEndDate": "Select end date",
@@ -29,7 +31,10 @@
   "setSpendingLimitsToTrackWhereYourMoneyGoesEachPeriod": "Set spending limits to track where your money goes each period.",
   "budgetAlert": "Budget Alert: {{name}}",
   "percentOf": "{{percent}}% of ",
-  "budgetsCount": "{{count}} budget(s)",
+  "budgetsCount(param=count)": {
+    "one": "{{count}} budget",
+    "other": "{{count}} budgets"
+  },
   "editBudget": "Edit Budget",
   "newBudget": "New Budget",
   "nameCannotBeEmpty": "Name cannot be empty",

@@ -18,6 +18,8 @@
   "account": "Tài khoản",
   "overLimit": "Vượt hạn mức",
   "remaining": "Còn lại",
+  "left": "còn lại",
+  "over": "vượt mức",
   "totalSpent": "Tổng đã chi",
   "totalLimit": "Tổng hạn mức",
   "selectEndDate": "Chọn ngày kết thúc",
@@ -29,7 +31,10 @@
   "setSpendingLimitsToTrackWhereYourMoneyGoesEachPeriod": "Đặt hạn mức chi tiêu để theo dõi tiền của bạn mỗi kỳ.",
   "budgetAlert": "Cảnh báo ngân sách: {{name}}",
   "percentOf": "{{percent}}% của ",
-  "budgetsCount": "{{count}} ngân sách",
+  "budgetsCount(param=count)": {
+    "one": "{{count}} ngân sách",
+    "other": "{{count}} ngân sách"
+  },
   "editBudget": "Sửa ngân sách",
   "newBudget": "Ngân sách mới",
   "nameCannotBeEmpty": "Tên không được để trống",

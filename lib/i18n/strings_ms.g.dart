@@ -223,6 +223,8 @@ class _Translations$budgets$ms extends Translations$budgets$en {
 	@override String get account => 'Akaun';
 	@override String get overLimit => 'Melebihi had';
 	@override String get remaining => 'Baki';
+	@override String get left => 'berbaki';
+	@override String get over => 'melebihi';
 	@override String get totalSpent => 'Jumlah dibelanjakan';
 	@override String get totalLimit => 'Jumlah had';
 	@override String get selectEndDate => 'Pilih tarikh tamat';
@@ -234,7 +236,10 @@ class _Translations$budgets$ms extends Translations$budgets$en {
 	@override String get setSpendingLimitsToTrackWhereYourMoneyGoesEachPeriod => 'Tetapkan had perbelanjaan untuk menjejaki ke mana wang anda dibelanjakan setiap tempoh.';
 	@override String budgetAlert({required Object name}) => 'Amaran Belanjawan: ${name}';
 	@override String percentOf({required Object percent}) => '${percent}% daripada ';
-	@override String budgetsCount({required Object count}) => '${count} belanjawan';
+	@override String budgetsCount({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ms'))(count,
+		one: '${count} belanjawan',
+		other: '${count} belanjawan',
+	);
 	@override String get editBudget => 'Edit Belanjawan';
 	@override String get newBudget => 'Belanjawan Baharu';
 	@override String get nameCannotBeEmpty => 'Nama tidak boleh kosong';
@@ -426,6 +431,7 @@ class _Translations$debts$ms extends Translations$debts$en {
 	@override String get selectDueDate => 'Pilih tarikh akhir';
 	@override String get outstanding => 'Belum Selesai';
 	@override String get paid => 'Dibayar';
+	@override String get active => 'Aktif';
 	@override String get principal => 'Pokok';
 	@override String get actionDenied => 'Tindakan Ditolak';
 	@override String get paymentCannotExceedRemaining => 'Jumlah bayaran tidak boleh melebihi baki hutang.';
@@ -799,6 +805,7 @@ class _Translations$recurring$ms extends Translations$recurring$en {
 	@override String get scheduleHistorySubtitle => 'Transaksi yang dijana daripada jadual ini akan dipaparkan di sini.';
 	@override String get allocation => 'Peruntukan';
 	@override String get active => 'Aktif';
+	@override String get paused => 'Dijeda';
 	@override String get eachTimeTheAppOpensOverdueRecurringTransactionsAre => 'Setiap kali aplikasi dibuka, transaksi berulang yang tertunggak akan direkodkan secara automatik dalam lejar anda.';
 	@override String schedulesCount({required Object count}) => '${count} jadual';
 	@override String pausedCount({required Object count}) => '${count} dijeda';
@@ -1270,6 +1277,8 @@ extension on TranslationsMs {
 			'budgets.account' => 'Akaun',
 			'budgets.overLimit' => 'Melebihi had',
 			'budgets.remaining' => 'Baki',
+			'budgets.left' => 'berbaki',
+			'budgets.over' => 'melebihi',
 			'budgets.totalSpent' => 'Jumlah dibelanjakan',
 			'budgets.totalLimit' => 'Jumlah had',
 			'budgets.selectEndDate' => 'Pilih tarikh tamat',
@@ -1281,7 +1290,7 @@ extension on TranslationsMs {
 			'budgets.setSpendingLimitsToTrackWhereYourMoneyGoesEachPeriod' => 'Tetapkan had perbelanjaan untuk menjejaki ke mana wang anda dibelanjakan setiap tempoh.',
 			'budgets.budgetAlert' => ({required Object name}) => 'Amaran Belanjawan: ${name}',
 			'budgets.percentOf' => ({required Object percent}) => '${percent}% daripada ',
-			'budgets.budgetsCount' => ({required Object count}) => '${count} belanjawan',
+			'budgets.budgetsCount' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ms'))(count, one: '${count} belanjawan', other: '${count} belanjawan', ), 
 			'budgets.editBudget' => 'Edit Belanjawan',
 			'budgets.newBudget' => 'Belanjawan Baharu',
 			'budgets.nameCannotBeEmpty' => 'Nama tidak boleh kosong',
@@ -1439,6 +1448,7 @@ extension on TranslationsMs {
 			'debts.selectDueDate' => 'Pilih tarikh akhir',
 			'debts.outstanding' => 'Belum Selesai',
 			'debts.paid' => 'Dibayar',
+			'debts.active' => 'Aktif',
 			'debts.principal' => 'Pokok',
 			'debts.actionDenied' => 'Tindakan Ditolak',
 			'debts.paymentCannotExceedRemaining' => 'Jumlah bayaran tidak boleh melebihi baki hutang.',
@@ -1653,11 +1663,11 @@ extension on TranslationsMs {
 			'icons.aliases.activity' => 'kecergasan, aktiviti, gaya hidup sihat',
 			'icons.aliases.tooth' => 'gigi, doktor gigi, tampalan',
 			'icons.aliases.shield_check' => 'insurans, perlindungan, jaminan',
+			_ => null,
+		} ?? switch (path) {
 			'icons.aliases.shield_plus' => 'insurans kesihatan, perubatan',
 			'icons.aliases.barbell' => 'gim, kecergasan, senaman, bina badan',
 			'icons.aliases.student' => 'pelajar, murid, sekolah',
-			_ => null,
-		} ?? switch (path) {
 			'icons.aliases.graduation_cap' => 'konvokesyen, ijazah, universiti, tamat pengajian',
 			'icons.aliases.book' => 'buku, novel, bacaan',
 			'icons.aliases.book_open' => 'belajar, membaca, ulangkaji',
@@ -1770,6 +1780,7 @@ extension on TranslationsMs {
 			'recurring.scheduleHistorySubtitle' => 'Transaksi yang dijana daripada jadual ini akan dipaparkan di sini.',
 			'recurring.allocation' => 'Peruntukan',
 			'recurring.active' => 'Aktif',
+			'recurring.paused' => 'Dijeda',
 			'recurring.eachTimeTheAppOpensOverdueRecurringTransactionsAre' => 'Setiap kali aplikasi dibuka, transaksi berulang yang tertunggak akan direkodkan secara automatik dalam lejar anda.',
 			'recurring.schedulesCount' => ({required Object count}) => '${count} jadual',
 			'recurring.pausedCount' => ({required Object count}) => '${count} dijeda',

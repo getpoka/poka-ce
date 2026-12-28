@@ -25,6 +25,7 @@
   "selectDueDate": "Pilih tanggal jatuh tempo",
   "outstanding": "Belum Lunas",
   "paid": "Lunas",
+  "active": "Aktif",
   "principal": "Pokok",
   "actionDenied": "Aksi Ditolak",
   "paymentCannotExceedRemaining": "Jumlah pembayaran tidak boleh melebihi sisa utang.",

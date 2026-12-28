@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:poka_ce/core/enums.dart';
 import 'package:poka_ce/core/extensions/string_extension.dart';
+import 'package:poka_ce/core/extensions/type_label_extension.dart';
 import 'package:poka_ce/core/utils/icon_util.dart';
 import 'package:poka_ce/features/accounts/domain/account_model.dart';
 import 'package:poka_ce/i18n/strings.g.dart';
@@ -110,7 +111,7 @@ class AccountMiniCard extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(color: theme.colors.muted, borderRadius: theme.style.borderRadius.sm),
                         child: Text(
-                          account.type.name.toUpperCase(),
+                          account.type.label.toUpperCase(),
                           style: theme.typography.labelBadge.copyWith(color: theme.colors.mutedForeground),
                         ),
                       ),
