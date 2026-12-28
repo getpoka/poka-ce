@@ -1,6 +1,7 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:poka_ce/core/enums.dart';
+import 'package:poka_ce/core/extensions/type_label_extension.dart';
 import 'package:poka_ce/features/accounts/domain/account_model.dart';
 import 'package:poka_ce/features/dashboard/presentation/controllers/balance_visibility_provider.dart';
 import 'package:poka_ce/i18n/strings.g.dart';
@@ -56,7 +57,7 @@ class AccountHeroCard extends ConsumerWidget {
             borderRadius: BorderRadius.circular(20),
           ),
           child: Text(
-            account.type.name.toUpperCase(),
+            account.type.label.toUpperCase(),
             style: theme.typography.labelBadge.copyWith(color: theme.colors.primaryForeground.withValues(alpha: 0.9)),
           ),
         ),

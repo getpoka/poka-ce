@@ -25,6 +25,7 @@
   "selectDueDate": "Select due date",
   "outstanding": "Outstanding",
   "paid": "Paid",
+  "active": "Active",
   "principal": "Principal",
   "actionDenied": "Action Denied",
   "paymentCannotExceedRemaining": "Payment amount cannot exceed the remaining debt.",

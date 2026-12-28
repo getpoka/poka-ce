@@ -18,6 +18,8 @@
   "account": "Счет",
   "overLimit": "Превышение",
   "remaining": "Осталось",
+  "left": "осталось",
+  "over": "превышено",
   "totalSpent": "Всего потрачено",
   "totalLimit": "Общий лимит",
   "selectEndDate": "Выберите дату окончания",
@@ -29,7 +31,10 @@
   "setSpendingLimitsToTrackWhereYourMoneyGoesEachPeriod": "Установите лимиты расходов, чтобы контролировать траты за каждый период.",
   "budgetAlert": "Внимание, бюджет: {{name}}",
   "percentOf": "{{percent}}% от ",
-  "budgetsCount": "Бюджетов: {{count}}",
+  "budgetsCount(param=count)": {
+    "one": "Бюджетов: {{count}}",
+    "other": "Бюджетов: {{count}}"
+  },
   "editBudget": "Редактировать бюджет",
   "newBudget": "Новый бюджет",
   "nameCannotBeEmpty": "Название не может быть пустым",

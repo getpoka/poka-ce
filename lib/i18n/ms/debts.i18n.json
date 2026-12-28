@@ -25,6 +25,7 @@
   "selectDueDate": "Pilih tarikh akhir",
   "outstanding": "Belum Selesai",
   "paid": "Dibayar",
+  "active": "Aktif",
   "principal": "Pokok",
   "actionDenied": "Tindakan Ditolak",
   "paymentCannotExceedRemaining": "Jumlah bayaran tidak boleh melebihi baki hutang.",

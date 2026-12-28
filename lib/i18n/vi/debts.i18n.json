@@ -25,6 +25,7 @@
   "selectDueDate": "Chọn ngày đến hạn",
   "outstanding": "Còn nợ",
   "paid": "Đã trả",
+  "active": "Còn nợ",
   "principal": "Tiền gốc",
   "actionDenied": "Hành động bị từ chối",
   "paymentCannotExceedRemaining": "Số tiền trả không được vượt quá số nợ còn lại.",

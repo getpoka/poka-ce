@@ -24,6 +24,7 @@
   "scheduleHistorySubtitle": "Các giao dịch tạo từ lịch này sẽ hiện ở đây.",
   "allocation": "Phân bổ",
   "active": "Đang bật",
+  "paused": "Tạm dừng",
   "eachTimeTheAppOpensOverdueRecurringTransactionsAre": "Mỗi lần mở ứng dụng, các giao dịch định kỳ quá hạn sẽ tự động được ghi vào sổ.",
   "schedulesCount": "{{count}} lịch",
   "pausedCount": "{{count}} đã tạm dừng",

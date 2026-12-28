@@ -18,6 +18,8 @@
   "account": "Cuenta",
   "overLimit": "Excedido",
   "remaining": "Restante",
+  "left": "restante",
+  "over": "excedido",
   "totalSpent": "Total gastado",
   "totalLimit": "Límite total",
   "selectEndDate": "Seleccionar fecha final",
@@ -29,7 +31,10 @@
   "setSpendingLimitsToTrackWhereYourMoneyGoesEachPeriod": "Fija límites de gasto para controlar a dónde va tu dinero en cada periodo.",
   "budgetAlert": "Alerta de presupuesto: {{name}}",
   "percentOf": "{{percent}}% de ",
-  "budgetsCount": "{{count}} presupuesto(s)",
+  "budgetsCount(param=count)": {
+    "one": "{{count}} presupuesto",
+    "other": "{{count}} presupuestos"
+  },
   "editBudget": "Editar presupuesto",
   "newBudget": "Nuevo presupuesto",
   "nameCannotBeEmpty": "El nombre no puede estar vacío",

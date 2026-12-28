@@ -172,6 +172,25 @@ void main() {
       expect(find.text('Over limit'), findsNothing);
     });
 
+    testWidgets('translates the budget count and the left and over labels', (tester) async {
+      tester.view.physicalSize = const Size(800, 1400);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() => tester.view.resetPhysicalSize());
+      LocaleSettings.setLocaleSync(AppLocale.id);
+      addTearDown(() => LocaleSettings.setLocaleSync(AppLocale.en));
+
+      final budgets = [
+        _budget('1', 'Makan', 1000, BudgetPeriod.monthly),
+        _budget('2', 'Transportasi', 100, BudgetPeriod.monthly),
+      ];
+      await tester.pumpWidget(wrapBudget(budgets, spentValue: 200));
+      await tester.pumpAndSettle();
+
+      expect(find.text('2 anggaran'), findsOneWidget);
+      expect(find.text('tersisa'), findsOneWidget);
+      expect(find.text('melebihi'), findsOneWidget);
+    });
+
     testWidgets('handles budgetRepository error gracefully shows 0 spent', (tester) async {
       final b = _budget('1', 'Err Budget', 1000, BudgetPeriod.monthly);
 

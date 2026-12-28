@@ -25,6 +25,7 @@
   "selectDueDate": "Seleccionar fecha límite",
   "outstanding": "Pendiente",
   "paid": "Pagado",
+  "active": "Activa",
   "principal": "Principal",
   "actionDenied": "Acción denegada",
   "paymentCannotExceedRemaining": "El pago no puede superar la deuda pendiente.",

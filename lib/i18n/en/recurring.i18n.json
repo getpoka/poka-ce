@@ -24,6 +24,7 @@
   "scheduleHistorySubtitle": "Transactions generated from this schedule will appear here.",
   "allocation": "Allocation",
   "active": "Active",
+  "paused": "Paused",
   "eachTimeTheAppOpensOverdueRecurringTransactionsAre": "Each time the app opens, overdue recurring transactions are automatically recorded in your ledger.",
   "schedulesCount": "{{count}} schedules",
   "pausedCount": "{{count}} paused",

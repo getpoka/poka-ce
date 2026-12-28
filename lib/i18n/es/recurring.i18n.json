@@ -24,6 +24,7 @@
   "scheduleHistorySubtitle": "Las transacciones generadas aparecerán aquí.",
   "allocation": "Distribución",
   "active": "Activo",
+  "paused": "En pausa",
   "eachTimeTheAppOpensOverdueRecurringTransactionsAre": "Cada vez que abras la app, las transacciones recurrentes vencidas se registrarán automáticamente.",
   "schedulesCount": "{{count}} programaciones",
   "pausedCount": "{{count}} en pausa",

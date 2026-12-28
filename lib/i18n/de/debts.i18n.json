@@ -25,6 +25,7 @@
   "selectDueDate": "Fälligkeitsdatum wählen",
   "outstanding": "Offen",
   "paid": "Bezahlt",
+  "active": "Aktiv",
   "principal": "Kapital",
   "actionDenied": "Aktion verweigert",
   "paymentCannotExceedRemaining": "Zahlungsbetrag darf die verbleibende Schuld nicht übersteigen.",

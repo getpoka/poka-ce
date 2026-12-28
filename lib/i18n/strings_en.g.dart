@@ -469,6 +469,12 @@ class Translations$budgets$en {
 	/// en: 'Remaining'
 	String get remaining => 'Remaining';
 
+	/// en: 'left'
+	String get left => 'left';
+
+	/// en: 'over'
+	String get over => 'over';
+
 	/// en: 'Total spent'
 	String get totalSpent => 'Total spent';
 
@@ -502,8 +508,11 @@ class Translations$budgets$en {
 	/// en: '{{percent}}% of '
 	String percentOf({required Object percent}) => '${percent}% of ';
 
-	/// en: '{{count}} budget(s)'
-	String budgetsCount({required Object count}) => '${count} budget(s)';
+	/// en: '(one) {{{count}} budget} (other) {{{count}} budgets}'
+	String budgetsCount({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count,
+		one: '${count} budget',
+		other: '${count} budgets',
+	);
 
 	/// en: 'Edit Budget'
 	String get editBudget => 'Edit Budget';
@@ -984,6 +993,9 @@ class Translations$debts$en {
 
 	/// en: 'Paid'
 	String get paid => 'Paid';
+
+	/// en: 'Active'
+	String get active => 'Active';
 
 	/// en: 'Principal'
 	String get principal => 'Principal';
@@ -1661,6 +1673,9 @@ class Translations$recurring$en {
 
 	/// en: 'Active'
 	String get active => 'Active';
+
+	/// en: 'Paused'
+	String get paused => 'Paused';
 
 	/// en: 'Each time the app opens, overdue recurring transactions are automatically recorded in your ledger.'
 	String get eachTimeTheAppOpensOverdueRecurringTransactionsAre => 'Each time the app opens, overdue recurring transactions are automatically recorded in your ledger.';
@@ -2676,6 +2691,8 @@ extension on Translations {
 			'budgets.account' => 'Account',
 			'budgets.overLimit' => 'Over limit',
 			'budgets.remaining' => 'Remaining',
+			'budgets.left' => 'left',
+			'budgets.over' => 'over',
 			'budgets.totalSpent' => 'Total spent',
 			'budgets.totalLimit' => 'Total limit',
 			'budgets.selectEndDate' => 'Select end date',
@@ -2687,7 +2704,7 @@ extension on Translations {
 			'budgets.setSpendingLimitsToTrackWhereYourMoneyGoesEachPeriod' => 'Set spending limits to track where your money goes each period.',
 			'budgets.budgetAlert' => ({required Object name}) => 'Budget Alert: ${name}',
 			'budgets.percentOf' => ({required Object percent}) => '${percent}% of ',
-			'budgets.budgetsCount' => ({required Object count}) => '${count} budget(s)',
+			'budgets.budgetsCount' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count, one: '${count} budget', other: '${count} budgets', ), 
 			'budgets.editBudget' => 'Edit Budget',
 			'budgets.newBudget' => 'New Budget',
 			'budgets.nameCannotBeEmpty' => 'Name cannot be empty',
@@ -2845,6 +2862,7 @@ extension on Translations {
 			'debts.selectDueDate' => 'Select due date',
 			'debts.outstanding' => 'Outstanding',
 			'debts.paid' => 'Paid',
+			'debts.active' => 'Active',
 			'debts.principal' => 'Principal',
 			'debts.actionDenied' => 'Action Denied',
 			'debts.paymentCannotExceedRemaining' => 'Payment amount cannot exceed the remaining debt.',
@@ -3059,11 +3077,11 @@ extension on Translations {
 			'icons.aliases.activity' => 'activity, wellness, vitals, tracking, health',
 			'icons.aliases.tooth' => 'dentist, dental, teeth, tooth, oral care',
 			'icons.aliases.shield_check' => 'insurance, policy, security, guarantee, protection',
+			_ => null,
+		} ?? switch (path) {
 			'icons.aliases.shield_plus' => 'health insurance, medical protection, coverage',
 			'icons.aliases.barbell' => 'gym, fitness, workout, weightlifting, exercise',
 			'icons.aliases.student' => 'student, school, college, pupil, learner',
-			_ => null,
-		} ?? switch (path) {
 			'icons.aliases.graduation_cap' => 'graduation, degree, university, education, college',
 			'icons.aliases.book' => 'book, reading, textbook, library',
 			'icons.aliases.book_open' => 'study, learning, coursework, reading',
@@ -3176,6 +3194,7 @@ extension on Translations {
 			'recurring.scheduleHistorySubtitle' => 'Transactions generated from this schedule will appear here.',
 			'recurring.allocation' => 'Allocation',
 			'recurring.active' => 'Active',
+			'recurring.paused' => 'Paused',
 			'recurring.eachTimeTheAppOpensOverdueRecurringTransactionsAre' => 'Each time the app opens, overdue recurring transactions are automatically recorded in your ledger.',
 			'recurring.schedulesCount' => ({required Object count}) => '${count} schedules',
 			'recurring.pausedCount' => ({required Object count}) => '${count} paused',

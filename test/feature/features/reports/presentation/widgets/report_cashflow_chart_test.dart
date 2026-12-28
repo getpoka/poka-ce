@@ -6,17 +6,22 @@ import 'package:poka_ce/features/dashboard/presentation/controllers/balance_visi
 import 'package:poka_ce/features/reports/domain/services/report_analytics_service.dart';
 import 'package:poka_ce/features/reports/presentation/controllers/report_notifier.dart';
 import 'package:poka_ce/features/reports/presentation/widgets/report_cashflow_chart.dart';
+import 'package:poka_ce/features/settings/domain/currency_model.dart';
+import 'package:poka_ce/features/settings/presentation/controllers/settings_notifier.dart';
 import 'package:poka_ce/i18n/strings.g.dart';
 import 'package:poka_ce/theme/theme.dart';
+
+import '../../../../../support/fake_settings_notifier.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() => LocaleSettings.setLocaleSync(AppLocale.en));
 
-  Widget wrap(ReportData data, {bool isBalanceVisible = true}) {
+  Widget wrap(ReportData data, {bool isBalanceVisible = true, CurrencyModel currency = idr}) {
     return ProviderScope(
       overrides: [
         reportProvider.overrideWithValue(ReportState(isLoading: false, data: data)),
+        settingsProvider.overrideWith(() => FakeSettingsNotifier(currency)),
         balanceVisibilityProvider.overrideWithValue(isBalanceVisible),
       ],
       child: TranslationProvider(
@@ -71,6 +76,22 @@ void main() {
 
       expect(find.text('••••••'), findsWidgets);
       expect(find.text('600'), findsNothing);
+    });
+
+    testWidgets('converts cents to dollars in the average and the axis', (tester) async {
+      final data = ReportData(
+        summary: const ReportSummary(totalExpense: 120000),
+        trendPoints: const [
+          ReportTrendPoint(label: 'W1', income: 50000, expense: 40000),
+          ReportTrendPoint(label: 'W2', income: 70000, expense: 80000),
+        ],
+      );
+      await tester.pumpWidget(wrap(data, currency: usd));
+      await tester.pumpAndSettle();
+
+      // average = 120000 / 2 cents = 600 dollars
+      expect(find.text('600'), findsWidgets);
+      expect(find.textContaining('K'), findsNothing);
     });
   });
 }

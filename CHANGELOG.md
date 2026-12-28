@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Deleting an account or pocket now warns that its transactions are permanently deleted too.
 
 ### Fixed
+- Fixed the Cash Flow, Categories and Budget cards on Home and the amounts in Reports showing 100 times too much for currencies with decimals, such as USD.
+- Budgets, debts, recurring, accounts and categories no longer show English labels such as "left", "ACTIVE" and "ASSETS" in other languages.
 - Fixed the app lock not returning after the app spent more than a minute in the background.
 - Fixed changing the total of a debt leaving its remaining amount and status out of date.
 - Recurring transactions now catch up on every missed period instead of only one, return to the 29th, 30th or 31st after a shorter month, and no longer stall when clocks go back. Missed periods are added the next time you open the app.

@@ -6,11 +6,15 @@ import 'package:poka_ce/features/dashboard/presentation/widgets/cards/views/caro
 import 'package:poka_ce/features/dashboard/presentation/widgets/cards/views/dashboard_categories_view.dart';
 import 'package:poka_ce/shared/widgets/poka_donut_chart.dart';
 import 'package:poka_ce/theme/theme.dart';
+import 'package:poka_ce/features/settings/domain/currency_model.dart';
+import 'package:poka_ce/features/settings/presentation/controllers/settings_notifier.dart';
 import 'package:poka_ce/i18n/strings.g.dart';
 import 'package:poka_ce/features/dashboard/presentation/controllers/dashboard_notifier.dart';
 import 'package:poka_ce/features/dashboard/domain/services/dashboard_analytics_service.dart';
 
 import 'package:poka_ce/features/dashboard/presentation/controllers/balance_visibility_provider.dart';
+
+import '../../../../../../../support/fake_settings_notifier.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -19,9 +23,10 @@ void main() {
     LocaleSettings.setLocaleSync(AppLocale.en);
   });
 
-  Widget createWidget(DashboardState state, {bool isVisible = true}) {
+  Widget createWidget(DashboardState state, {bool isVisible = true, CurrencyModel currency = idr}) {
     return ProviderScope(
       overrides: [
+        settingsProvider.overrideWith(() => FakeSettingsNotifier(currency)),
         dashboardProvider.overrideWith(() => _FakeDashboardNotifier(state)),
         balanceVisibilityProvider.overrideWith(() => _FakeBalanceVisibilityNotifier(isVisible)),
       ],
@@ -163,6 +168,28 @@ void main() {
       expect(find.text('••••••'), findsNWidgets(2));
       expect(find.text('500'), findsNothing);
       expect(find.text('300'), findsNothing);
+    });
+
+    testWidgets('converts cents to dollars, also for Other', (tester) async {
+      await tester.pumpWidget(
+        createWidget(
+          DashboardState(
+            totalExpense: 100000,
+            categoryExpenses: [
+              CategoryExpenseItem('A', '#FF0000', 40000),
+              CategoryExpenseItem('B', '#00FF00', 30000),
+              CategoryExpenseItem('C', '#0000FF', 20000),
+              CategoryExpenseItem('D', '#FFFF00', 10000),
+            ],
+          ),
+          currency: usd,
+        ),
+      );
+      await tester.pump();
+
+      expect(find.text('400'), findsOneWidget);
+      expect(find.text('Other'), findsOneWidget);
+      expect(find.text('100'), findsOneWidget);
     });
   });
 }
