@@ -24,6 +24,7 @@
   "scheduleHistorySubtitle": "Транзакции, созданные этим расписанием, появятся здесь.",
   "allocation": "Распределение",
   "active": "Активно",
+  "paused": "На паузе",
   "eachTimeTheAppOpensOverdueRecurringTransactionsAre": "При каждом открытии приложения наступившие регулярные платежи автоматически вносятся в журнал.",
   "schedulesCount": "Расписаний: {{count}}",
   "pausedCount": "На паузе: {{count}}",

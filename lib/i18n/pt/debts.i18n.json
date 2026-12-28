@@ -25,6 +25,7 @@
   "selectDueDate": "Selecionar data de vencimento",
   "outstanding": "Em aberto",
   "paid": "Pago",
+  "active": "Ativa",
   "principal": "Principal",
   "actionDenied": "Ação negada",
   "paymentCannotExceedRemaining": "O pagamento não pode exceder o saldo restante da dívida.",

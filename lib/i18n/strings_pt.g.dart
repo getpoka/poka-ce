@@ -223,6 +223,8 @@ class _Translations$budgets$pt extends Translations$budgets$en {
 	@override String get account => 'Conta';
 	@override String get overLimit => 'Estourado';
 	@override String get remaining => 'Restante';
+	@override String get left => 'restante';
+	@override String get over => 'excedido';
 	@override String get totalSpent => 'Total gasto';
 	@override String get totalLimit => 'Limite total';
 	@override String get selectEndDate => 'Selecionar data de término';
@@ -234,7 +236,10 @@ class _Translations$budgets$pt extends Translations$budgets$en {
 	@override String get setSpendingLimitsToTrackWhereYourMoneyGoesEachPeriod => 'Defina limites de gastos para controlar para onde vai seu dinheiro em cada período.';
 	@override String budgetAlert({required Object name}) => 'Alerta de orçamento: ${name}';
 	@override String percentOf({required Object percent}) => '${percent}% de ';
-	@override String budgetsCount({required Object count}) => '${count} orçamento(s)';
+	@override String budgetsCount({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(count,
+		one: '${count} orçamento',
+		other: '${count} orçamentos',
+	);
 	@override String get editBudget => 'Editar orçamento';
 	@override String get newBudget => 'Novo orçamento';
 	@override String get nameCannotBeEmpty => 'O nome não pode ficar em branco';
@@ -426,6 +431,7 @@ class _Translations$debts$pt extends Translations$debts$en {
 	@override String get selectDueDate => 'Selecionar data de vencimento';
 	@override String get outstanding => 'Em aberto';
 	@override String get paid => 'Pago';
+	@override String get active => 'Ativa';
 	@override String get principal => 'Principal';
 	@override String get actionDenied => 'Ação negada';
 	@override String get paymentCannotExceedRemaining => 'O pagamento não pode exceder o saldo restante da dívida.';
@@ -799,6 +805,7 @@ class _Translations$recurring$pt extends Translations$recurring$en {
 	@override String get scheduleHistorySubtitle => 'As transações criadas por este agendamento aparecerão aqui.';
 	@override String get allocation => 'Alocação';
 	@override String get active => 'Ativo';
+	@override String get paused => 'Em pausa';
 	@override String get eachTimeTheAppOpensOverdueRecurringTransactionsAre => 'Cada vez que o app for aberto, as transações recorrentes vencidas serão registradas automaticamente.';
 	@override String schedulesCount({required Object count}) => '${count} agendamentos';
 	@override String pausedCount({required Object count}) => '${count} em pausa';
@@ -1270,6 +1277,8 @@ extension on TranslationsPt {
 			'budgets.account' => 'Conta',
 			'budgets.overLimit' => 'Estourado',
 			'budgets.remaining' => 'Restante',
+			'budgets.left' => 'restante',
+			'budgets.over' => 'excedido',
 			'budgets.totalSpent' => 'Total gasto',
 			'budgets.totalLimit' => 'Limite total',
 			'budgets.selectEndDate' => 'Selecionar data de término',
@@ -1281,7 +1290,7 @@ extension on TranslationsPt {
 			'budgets.setSpendingLimitsToTrackWhereYourMoneyGoesEachPeriod' => 'Defina limites de gastos para controlar para onde vai seu dinheiro em cada período.',
 			'budgets.budgetAlert' => ({required Object name}) => 'Alerta de orçamento: ${name}',
 			'budgets.percentOf' => ({required Object percent}) => '${percent}% de ',
-			'budgets.budgetsCount' => ({required Object count}) => '${count} orçamento(s)',
+			'budgets.budgetsCount' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(count, one: '${count} orçamento', other: '${count} orçamentos', ), 
 			'budgets.editBudget' => 'Editar orçamento',
 			'budgets.newBudget' => 'Novo orçamento',
 			'budgets.nameCannotBeEmpty' => 'O nome não pode ficar em branco',
@@ -1439,6 +1448,7 @@ extension on TranslationsPt {
 			'debts.selectDueDate' => 'Selecionar data de vencimento',
 			'debts.outstanding' => 'Em aberto',
 			'debts.paid' => 'Pago',
+			'debts.active' => 'Ativa',
 			'debts.principal' => 'Principal',
 			'debts.actionDenied' => 'Ação negada',
 			'debts.paymentCannotExceedRemaining' => 'O pagamento não pode exceder o saldo restante da dívida.',
@@ -1653,11 +1663,11 @@ extension on TranslationsPt {
 			'icons.aliases.activity' => 'activity, wellness, vitals, tracking, health',
 			'icons.aliases.tooth' => 'dentist, dental, teeth, tooth, oral care',
 			'icons.aliases.shield_check' => 'insurance, policy, security, guarantee, protection',
+			_ => null,
+		} ?? switch (path) {
 			'icons.aliases.shield_plus' => 'health insurance, medical protection, coverage',
 			'icons.aliases.barbell' => 'gym, fitness, workout, weightlifting, exercise',
 			'icons.aliases.student' => 'student, school, college, pupil, learner',
-			_ => null,
-		} ?? switch (path) {
 			'icons.aliases.graduation_cap' => 'graduation, degree, university, education, college',
 			'icons.aliases.book' => 'book, reading, textbook, library',
 			'icons.aliases.book_open' => 'study, learning, coursework, reading',
@@ -1770,6 +1780,7 @@ extension on TranslationsPt {
 			'recurring.scheduleHistorySubtitle' => 'As transações criadas por este agendamento aparecerão aqui.',
 			'recurring.allocation' => 'Alocação',
 			'recurring.active' => 'Ativo',
+			'recurring.paused' => 'Em pausa',
 			'recurring.eachTimeTheAppOpensOverdueRecurringTransactionsAre' => 'Cada vez que o app for aberto, as transações recorrentes vencidas serão registradas automaticamente.',
 			'recurring.schedulesCount' => ({required Object count}) => '${count} agendamentos',
 			'recurring.pausedCount' => ({required Object count}) => '${count} em pausa',

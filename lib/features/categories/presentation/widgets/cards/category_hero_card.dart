@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:poka_ce/core/enums.dart';
 import 'package:poka_ce/core/extensions/string_extension.dart';
+import 'package:poka_ce/core/extensions/type_label_extension.dart';
 import 'package:poka_ce/core/utils/icon_util.dart';
 import 'package:poka_ce/features/categories/domain/category_model.dart';
 import 'package:poka_ce/shared/widgets/poka_switch.dart';
@@ -56,7 +57,7 @@ class CategoryHeroCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    category.type.name.toUpperCase(),
+                    category.type.label.toUpperCase(),
                     style: theme.typography.labelBadge.copyWith(
                       color: theme.colors.primaryForeground.withValues(alpha: 0.9),
                     ),

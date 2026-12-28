@@ -5,11 +5,15 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:poka_ce/features/dashboard/presentation/widgets/cards/views/dashboard_budget_view.dart';
 import 'package:poka_ce/shared/widgets/poka_donut_chart.dart';
 import 'package:poka_ce/theme/theme.dart';
+import 'package:poka_ce/features/settings/domain/currency_model.dart';
+import 'package:poka_ce/features/settings/presentation/controllers/settings_notifier.dart';
 import 'package:poka_ce/i18n/strings.g.dart';
 import 'package:poka_ce/features/dashboard/presentation/controllers/dashboard_notifier.dart';
 import 'package:poka_ce/core/enums.dart';
 
 import 'package:poka_ce/features/dashboard/presentation/controllers/balance_visibility_provider.dart';
+
+import '../../../../../../../support/fake_settings_notifier.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -18,9 +22,10 @@ void main() {
     LocaleSettings.setLocaleSync(AppLocale.en);
   });
 
-  Widget createWidget(DashboardState state, {bool isVisible = true}) {
+  Widget createWidget(DashboardState state, {bool isVisible = true, CurrencyModel currency = idr}) {
     return ProviderScope(
       overrides: [
+        settingsProvider.overrideWith(() => FakeSettingsNotifier(currency)),
         dashboardProvider.overrideWith(() => _FakeDashboardNotifier(state)),
         balanceVisibilityProvider.overrideWith(() => _FakeBalanceVisibilityNotifier(isVisible)),
       ],
@@ -146,6 +151,26 @@ void main() {
       expect(find.text('500'), findsNothing);
       expect(find.text('300'), findsNothing);
       expect(find.text('200'), findsNothing);
+    });
+
+    testWidgets('converts cents to dollars for a currency with decimals', (tester) async {
+      await tester.pumpWidget(
+        createWidget(
+          DashboardState(
+            budgetAllocations: {
+              TransactionAllocation.need: 50000,
+              TransactionAllocation.want: 30000,
+              TransactionAllocation.saving: 20000,
+            },
+          ),
+          currency: usd,
+        ),
+      );
+      await tester.pump();
+
+      expect(find.text('500'), findsOneWidget);
+      expect(find.text('300'), findsOneWidget);
+      expect(find.text('200'), findsOneWidget);
     });
   });
 }

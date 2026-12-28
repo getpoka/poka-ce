@@ -25,6 +25,7 @@
   "selectDueDate": "Выберите срок погашения",
   "outstanding": "Остаток",
   "paid": "Выплачено",
+  "active": "Активен",
   "principal": "Сумма долга",
   "actionDenied": "Действие отклонено",
   "paymentCannotExceedRemaining": "Сумма платежа не может превышать остаток долга.",

@@ -24,6 +24,7 @@
   "scheduleHistorySubtitle": "Transaksi yang dibuat dari jadwal ini akan muncul di sini.",
   "allocation": "Alokasi",
   "active": "Aktif",
+  "paused": "Dijeda",
   "eachTimeTheAppOpensOverdueRecurringTransactionsAre": "Setiap kali aplikasi dibuka, transaksi berulang yang telah lewat jatuh tempo akan otomatis dicatat dalam buku kas Anda.",
   "schedulesCount": "{{count}} jadwal",
   "pausedCount": "{{count}} dijeda",

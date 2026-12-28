@@ -6,17 +6,22 @@ import 'package:poka_ce/features/dashboard/presentation/controllers/balance_visi
 import 'package:poka_ce/features/reports/domain/services/report_analytics_service.dart';
 import 'package:poka_ce/features/reports/presentation/controllers/report_notifier.dart';
 import 'package:poka_ce/features/reports/presentation/widgets/report_spending_allocation.dart';
+import 'package:poka_ce/features/settings/domain/currency_model.dart';
+import 'package:poka_ce/features/settings/presentation/controllers/settings_notifier.dart';
 import 'package:poka_ce/i18n/strings.g.dart';
 import 'package:poka_ce/theme/theme.dart';
+
+import '../../../../../support/fake_settings_notifier.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() => LocaleSettings.setLocaleSync(AppLocale.en));
 
-  Widget wrap(ReportBudgetAllocation allocation, {bool isBalanceVisible = true}) {
+  Widget wrap(ReportBudgetAllocation allocation, {bool isBalanceVisible = true, CurrencyModel currency = idr}) {
     return ProviderScope(
       overrides: [
         reportProvider.overrideWithValue(ReportState(isLoading: false, data: ReportData(budgetAllocation: allocation))),
+        settingsProvider.overrideWith(() => FakeSettingsNotifier(currency)),
         balanceVisibilityProvider.overrideWithValue(isBalanceVisible),
       ],
       child: TranslationProvider(
@@ -65,6 +70,18 @@ void main() {
       expect(find.text('500'), findsNothing);
       expect(find.text('300'), findsNothing);
       expect(find.text('200'), findsNothing);
+    });
+
+    testWidgets('converts cents to dollars in the total and the rows', (tester) async {
+      await tester.pumpWidget(
+        wrap(const ReportBudgetAllocation(need: 50000, want: 30000, saving: 20000), currency: usd),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('1.0K'), findsOneWidget);
+      expect(find.text('500'), findsOneWidget);
+      expect(find.text('300'), findsOneWidget);
+      expect(find.text('200'), findsOneWidget);
     });
   });
 }

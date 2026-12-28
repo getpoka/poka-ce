@@ -24,6 +24,7 @@
   "scheduleHistorySubtitle": "As transações criadas por este agendamento aparecerão aqui.",
   "allocation": "Alocação",
   "active": "Ativo",
+  "paused": "Em pausa",
   "eachTimeTheAppOpensOverdueRecurringTransactionsAre": "Cada vez que o app for aberto, as transações recorrentes vencidas serão registradas automaticamente.",
   "schedulesCount": "{{count}} agendamentos",
   "pausedCount": "{{count}} em pausa",

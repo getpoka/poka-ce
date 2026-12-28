@@ -223,6 +223,8 @@ class _Translations$budgets$ru extends Translations$budgets$en {
 	@override String get account => 'Счет';
 	@override String get overLimit => 'Превышение';
 	@override String get remaining => 'Осталось';
+	@override String get left => 'осталось';
+	@override String get over => 'превышено';
 	@override String get totalSpent => 'Всего потрачено';
 	@override String get totalLimit => 'Общий лимит';
 	@override String get selectEndDate => 'Выберите дату окончания';
@@ -234,7 +236,10 @@ class _Translations$budgets$ru extends Translations$budgets$en {
 	@override String get setSpendingLimitsToTrackWhereYourMoneyGoesEachPeriod => 'Установите лимиты расходов, чтобы контролировать траты за каждый период.';
 	@override String budgetAlert({required Object name}) => 'Внимание, бюджет: ${name}';
 	@override String percentOf({required Object percent}) => '${percent}% от ';
-	@override String budgetsCount({required Object count}) => 'Бюджетов: ${count}';
+	@override String budgetsCount({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(count,
+		one: 'Бюджетов: ${count}',
+		other: 'Бюджетов: ${count}',
+	);
 	@override String get editBudget => 'Редактировать бюджет';
 	@override String get newBudget => 'Новый бюджет';
 	@override String get nameCannotBeEmpty => 'Название не может быть пустым';
@@ -426,6 +431,7 @@ class _Translations$debts$ru extends Translations$debts$en {
 	@override String get selectDueDate => 'Выберите срок погашения';
 	@override String get outstanding => 'Остаток';
 	@override String get paid => 'Выплачено';
+	@override String get active => 'Активен';
 	@override String get principal => 'Сумма долга';
 	@override String get actionDenied => 'Действие отклонено';
 	@override String get paymentCannotExceedRemaining => 'Сумма платежа не может превышать остаток долга.';
@@ -799,6 +805,7 @@ class _Translations$recurring$ru extends Translations$recurring$en {
 	@override String get scheduleHistorySubtitle => 'Транзакции, созданные этим расписанием, появятся здесь.';
 	@override String get allocation => 'Распределение';
 	@override String get active => 'Активно';
+	@override String get paused => 'На паузе';
 	@override String get eachTimeTheAppOpensOverdueRecurringTransactionsAre => 'При каждом открытии приложения наступившие регулярные платежи автоматически вносятся в журнал.';
 	@override String schedulesCount({required Object count}) => 'Расписаний: ${count}';
 	@override String pausedCount({required Object count}) => 'На паузе: ${count}';
@@ -1270,6 +1277,8 @@ extension on TranslationsRu {
 			'budgets.account' => 'Счет',
 			'budgets.overLimit' => 'Превышение',
 			'budgets.remaining' => 'Осталось',
+			'budgets.left' => 'осталось',
+			'budgets.over' => 'превышено',
 			'budgets.totalSpent' => 'Всего потрачено',
 			'budgets.totalLimit' => 'Общий лимит',
 			'budgets.selectEndDate' => 'Выберите дату окончания',
@@ -1281,7 +1290,7 @@ extension on TranslationsRu {
 			'budgets.setSpendingLimitsToTrackWhereYourMoneyGoesEachPeriod' => 'Установите лимиты расходов, чтобы контролировать траты за каждый период.',
 			'budgets.budgetAlert' => ({required Object name}) => 'Внимание, бюджет: ${name}',
 			'budgets.percentOf' => ({required Object percent}) => '${percent}% от ',
-			'budgets.budgetsCount' => ({required Object count}) => 'Бюджетов: ${count}',
+			'budgets.budgetsCount' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(count, one: 'Бюджетов: ${count}', other: 'Бюджетов: ${count}', ), 
 			'budgets.editBudget' => 'Редактировать бюджет',
 			'budgets.newBudget' => 'Новый бюджет',
 			'budgets.nameCannotBeEmpty' => 'Название не может быть пустым',
@@ -1439,6 +1448,7 @@ extension on TranslationsRu {
 			'debts.selectDueDate' => 'Выберите срок погашения',
 			'debts.outstanding' => 'Остаток',
 			'debts.paid' => 'Выплачено',
+			'debts.active' => 'Активен',
 			'debts.principal' => 'Сумма долга',
 			'debts.actionDenied' => 'Действие отклонено',
 			'debts.paymentCannotExceedRemaining' => 'Сумма платежа не может превышать остаток долга.',
@@ -1653,11 +1663,11 @@ extension on TranslationsRu {
 			'icons.aliases.activity' => 'activity, wellness, vitals, tracking, health',
 			'icons.aliases.tooth' => 'dentist, dental, teeth, tooth, oral care',
 			'icons.aliases.shield_check' => 'insurance, policy, security, guarantee, protection',
+			_ => null,
+		} ?? switch (path) {
 			'icons.aliases.shield_plus' => 'health insurance, medical protection, coverage',
 			'icons.aliases.barbell' => 'gym, fitness, workout, weightlifting, exercise',
 			'icons.aliases.student' => 'student, school, college, pupil, learner',
-			_ => null,
-		} ?? switch (path) {
 			'icons.aliases.graduation_cap' => 'graduation, degree, university, education, college',
 			'icons.aliases.book' => 'book, reading, textbook, library',
 			'icons.aliases.book_open' => 'study, learning, coursework, reading',
@@ -1770,6 +1780,7 @@ extension on TranslationsRu {
 			'recurring.scheduleHistorySubtitle' => 'Транзакции, созданные этим расписанием, появятся здесь.',
 			'recurring.allocation' => 'Распределение',
 			'recurring.active' => 'Активно',
+			'recurring.paused' => 'На паузе',
 			'recurring.eachTimeTheAppOpensOverdueRecurringTransactionsAre' => 'При каждом открытии приложения наступившие регулярные платежи автоматически вносятся в журнал.',
 			'recurring.schedulesCount' => ({required Object count}) => 'Расписаний: ${count}',
 			'recurring.pausedCount' => ({required Object count}) => 'На паузе: ${count}',

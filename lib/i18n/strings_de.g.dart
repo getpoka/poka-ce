@@ -223,6 +223,8 @@ class _Translations$budgets$de extends Translations$budgets$en {
 	@override String get account => 'Konto';
 	@override String get overLimit => 'Überschritten';
 	@override String get remaining => 'Verbleibend';
+	@override String get left => 'übrig';
+	@override String get over => 'überzogen';
 	@override String get totalSpent => 'Insgesamt ausgegeben';
 	@override String get totalLimit => 'Gesamtlimit';
 	@override String get selectEndDate => 'Enddatum auswählen';
@@ -234,7 +236,10 @@ class _Translations$budgets$de extends Translations$budgets$en {
 	@override String get setSpendingLimitsToTrackWhereYourMoneyGoesEachPeriod => 'Lege Limits fest, um zu verfolgen, wohin dein Geld in jedem Zeitraum fließt.';
 	@override String budgetAlert({required Object name}) => 'Budget-Warnung: ${name}';
 	@override String percentOf({required Object percent}) => '${percent}% von ';
-	@override String budgetsCount({required Object count}) => '${count} Budget(s)';
+	@override String budgetsCount({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(count,
+		one: '${count} Budget',
+		other: '${count} Budgets',
+	);
 	@override String get editBudget => 'Budget bearbeiten';
 	@override String get newBudget => 'Neues Budget';
 	@override String get nameCannotBeEmpty => 'Name darf nicht leer sein';
@@ -426,6 +431,7 @@ class _Translations$debts$de extends Translations$debts$en {
 	@override String get selectDueDate => 'Fälligkeitsdatum wählen';
 	@override String get outstanding => 'Offen';
 	@override String get paid => 'Bezahlt';
+	@override String get active => 'Aktiv';
 	@override String get principal => 'Kapital';
 	@override String get actionDenied => 'Aktion verweigert';
 	@override String get paymentCannotExceedRemaining => 'Zahlungsbetrag darf die verbleibende Schuld nicht übersteigen.';
@@ -799,6 +805,7 @@ class _Translations$recurring$de extends Translations$recurring$en {
 	@override String get scheduleHistorySubtitle => 'Generierte Buchungen erscheinen hier.';
 	@override String get allocation => 'Aufteilung';
 	@override String get active => 'Aktiv';
+	@override String get paused => 'Pausiert';
 	@override String get eachTimeTheAppOpensOverdueRecurringTransactionsAre => 'Bei jedem Öffnen der App werden fällige Daueraufträge automatisch im Buchungsjournal erfasst.';
 	@override String schedulesCount({required Object count}) => '${count} Daueraufträge';
 	@override String pausedCount({required Object count}) => '${count} pausiert';
@@ -1270,6 +1277,8 @@ extension on TranslationsDe {
 			'budgets.account' => 'Konto',
 			'budgets.overLimit' => 'Überschritten',
 			'budgets.remaining' => 'Verbleibend',
+			'budgets.left' => 'übrig',
+			'budgets.over' => 'überzogen',
 			'budgets.totalSpent' => 'Insgesamt ausgegeben',
 			'budgets.totalLimit' => 'Gesamtlimit',
 			'budgets.selectEndDate' => 'Enddatum auswählen',
@@ -1281,7 +1290,7 @@ extension on TranslationsDe {
 			'budgets.setSpendingLimitsToTrackWhereYourMoneyGoesEachPeriod' => 'Lege Limits fest, um zu verfolgen, wohin dein Geld in jedem Zeitraum fließt.',
 			'budgets.budgetAlert' => ({required Object name}) => 'Budget-Warnung: ${name}',
 			'budgets.percentOf' => ({required Object percent}) => '${percent}% von ',
-			'budgets.budgetsCount' => ({required Object count}) => '${count} Budget(s)',
+			'budgets.budgetsCount' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(count, one: '${count} Budget', other: '${count} Budgets', ), 
 			'budgets.editBudget' => 'Budget bearbeiten',
 			'budgets.newBudget' => 'Neues Budget',
 			'budgets.nameCannotBeEmpty' => 'Name darf nicht leer sein',
@@ -1439,6 +1448,7 @@ extension on TranslationsDe {
 			'debts.selectDueDate' => 'Fälligkeitsdatum wählen',
 			'debts.outstanding' => 'Offen',
 			'debts.paid' => 'Bezahlt',
+			'debts.active' => 'Aktiv',
 			'debts.principal' => 'Kapital',
 			'debts.actionDenied' => 'Aktion verweigert',
 			'debts.paymentCannotExceedRemaining' => 'Zahlungsbetrag darf die verbleibende Schuld nicht übersteigen.',
@@ -1653,11 +1663,11 @@ extension on TranslationsDe {
 			'icons.aliases.activity' => 'activity, wellness, vitals, tracking, health',
 			'icons.aliases.tooth' => 'dentist, dental, teeth, tooth, oral care',
 			'icons.aliases.shield_check' => 'insurance, policy, security, guarantee, protection',
+			_ => null,
+		} ?? switch (path) {
 			'icons.aliases.shield_plus' => 'health insurance, medical protection, coverage',
 			'icons.aliases.barbell' => 'gym, fitness, workout, weightlifting, exercise',
 			'icons.aliases.student' => 'student, school, college, pupil, learner',
-			_ => null,
-		} ?? switch (path) {
 			'icons.aliases.graduation_cap' => 'graduation, degree, university, education, college',
 			'icons.aliases.book' => 'book, reading, textbook, library',
 			'icons.aliases.book_open' => 'study, learning, coursework, reading',
@@ -1770,6 +1780,7 @@ extension on TranslationsDe {
 			'recurring.scheduleHistorySubtitle' => 'Generierte Buchungen erscheinen hier.',
 			'recurring.allocation' => 'Aufteilung',
 			'recurring.active' => 'Aktiv',
+			'recurring.paused' => 'Pausiert',
 			'recurring.eachTimeTheAppOpensOverdueRecurringTransactionsAre' => 'Bei jedem Öffnen der App werden fällige Daueraufträge automatisch im Buchungsjournal erfasst.',
 			'recurring.schedulesCount' => ({required Object count}) => '${count} Daueraufträge',
 			'recurring.pausedCount' => ({required Object count}) => '${count} pausiert',

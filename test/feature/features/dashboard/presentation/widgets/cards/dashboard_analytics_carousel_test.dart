@@ -4,10 +4,13 @@ import 'package:forui/forui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:poka_ce/features/dashboard/presentation/widgets/cards/dashboard_analytics_carousel.dart';
 import 'package:poka_ce/theme/theme.dart';
+import 'package:poka_ce/features/settings/presentation/controllers/settings_notifier.dart';
 import 'package:poka_ce/i18n/strings.g.dart';
 import 'package:poka_ce/features/dashboard/presentation/controllers/dashboard_notifier.dart';
 import 'package:poka_ce/core/enums.dart';
 import 'package:poka_ce/features/dashboard/domain/services/dashboard_analytics_service.dart';
+
+import '../../../../../../support/fake_settings_notifier.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -18,7 +21,10 @@ void main() {
 
   Widget createWidget(DashboardState state) {
     return ProviderScope(
-      overrides: [dashboardProvider.overrideWith(() => _FakeDashboardNotifier(state))],
+      overrides: [
+        settingsProvider.overrideWith(() => FakeSettingsNotifier()),
+        dashboardProvider.overrideWith(() => _FakeDashboardNotifier(state)),
+      ],
       child: TranslationProvider(
         child: MaterialApp(
           builder: (context, child) => FTheme(data: lightTheme, child: child!),

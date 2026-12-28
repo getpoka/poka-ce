@@ -18,6 +18,8 @@
   "account": "Akun",
   "overLimit": "Melebihi batas",
   "remaining": "Tersisa",
+  "left": "tersisa",
+  "over": "melebihi",
   "totalSpent": "Total terpakai",
   "totalLimit": "Total batas",
   "selectEndDate": "Pilih tanggal berakhir",
@@ -29,7 +31,9 @@
   "setSpendingLimitsToTrackWhereYourMoneyGoesEachPeriod": "Tetapkan batas pengeluaran untuk melacak pengeluaran Anda setiap periode.",
   "budgetAlert": "Peringatan Anggaran: {{name}}",
   "percentOf": "{{percent}}% dari ",
-  "budgetsCount": "{{count}} anggaran",
+  "budgetsCount(param=count)": {
+    "other": "{{count}} anggaran"
+  },
   "editBudget": "Edit Anggaran",
   "newBudget": "Anggaran Baru",
   "nameCannotBeEmpty": "Nama tidak boleh kosong",

@@ -223,6 +223,8 @@ class _Translations$budgets$vi extends Translations$budgets$en {
 	@override String get account => 'Tài khoản';
 	@override String get overLimit => 'Vượt hạn mức';
 	@override String get remaining => 'Còn lại';
+	@override String get left => 'còn lại';
+	@override String get over => 'vượt mức';
 	@override String get totalSpent => 'Tổng đã chi';
 	@override String get totalLimit => 'Tổng hạn mức';
 	@override String get selectEndDate => 'Chọn ngày kết thúc';
@@ -234,7 +236,10 @@ class _Translations$budgets$vi extends Translations$budgets$en {
 	@override String get setSpendingLimitsToTrackWhereYourMoneyGoesEachPeriod => 'Đặt hạn mức chi tiêu để theo dõi tiền của bạn mỗi kỳ.';
 	@override String budgetAlert({required Object name}) => 'Cảnh báo ngân sách: ${name}';
 	@override String percentOf({required Object percent}) => '${percent}% của ';
-	@override String budgetsCount({required Object count}) => '${count} ngân sách';
+	@override String budgetsCount({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(count,
+		one: '${count} ngân sách',
+		other: '${count} ngân sách',
+	);
 	@override String get editBudget => 'Sửa ngân sách';
 	@override String get newBudget => 'Ngân sách mới';
 	@override String get nameCannotBeEmpty => 'Tên không được để trống';
@@ -426,6 +431,7 @@ class _Translations$debts$vi extends Translations$debts$en {
 	@override String get selectDueDate => 'Chọn ngày đến hạn';
 	@override String get outstanding => 'Còn nợ';
 	@override String get paid => 'Đã trả';
+	@override String get active => 'Còn nợ';
 	@override String get principal => 'Tiền gốc';
 	@override String get actionDenied => 'Hành động bị từ chối';
 	@override String get paymentCannotExceedRemaining => 'Số tiền trả không được vượt quá số nợ còn lại.';
@@ -799,6 +805,7 @@ class _Translations$recurring$vi extends Translations$recurring$en {
 	@override String get scheduleHistorySubtitle => 'Các giao dịch tạo từ lịch này sẽ hiện ở đây.';
 	@override String get allocation => 'Phân bổ';
 	@override String get active => 'Đang bật';
+	@override String get paused => 'Tạm dừng';
 	@override String get eachTimeTheAppOpensOverdueRecurringTransactionsAre => 'Mỗi lần mở ứng dụng, các giao dịch định kỳ quá hạn sẽ tự động được ghi vào sổ.';
 	@override String schedulesCount({required Object count}) => '${count} lịch';
 	@override String pausedCount({required Object count}) => '${count} đã tạm dừng';
@@ -1270,6 +1277,8 @@ extension on TranslationsVi {
 			'budgets.account' => 'Tài khoản',
 			'budgets.overLimit' => 'Vượt hạn mức',
 			'budgets.remaining' => 'Còn lại',
+			'budgets.left' => 'còn lại',
+			'budgets.over' => 'vượt mức',
 			'budgets.totalSpent' => 'Tổng đã chi',
 			'budgets.totalLimit' => 'Tổng hạn mức',
 			'budgets.selectEndDate' => 'Chọn ngày kết thúc',
@@ -1281,7 +1290,7 @@ extension on TranslationsVi {
 			'budgets.setSpendingLimitsToTrackWhereYourMoneyGoesEachPeriod' => 'Đặt hạn mức chi tiêu để theo dõi tiền của bạn mỗi kỳ.',
 			'budgets.budgetAlert' => ({required Object name}) => 'Cảnh báo ngân sách: ${name}',
 			'budgets.percentOf' => ({required Object percent}) => '${percent}% của ',
-			'budgets.budgetsCount' => ({required Object count}) => '${count} ngân sách',
+			'budgets.budgetsCount' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(count, one: '${count} ngân sách', other: '${count} ngân sách', ), 
 			'budgets.editBudget' => 'Sửa ngân sách',
 			'budgets.newBudget' => 'Ngân sách mới',
 			'budgets.nameCannotBeEmpty' => 'Tên không được để trống',
@@ -1439,6 +1448,7 @@ extension on TranslationsVi {
 			'debts.selectDueDate' => 'Chọn ngày đến hạn',
 			'debts.outstanding' => 'Còn nợ',
 			'debts.paid' => 'Đã trả',
+			'debts.active' => 'Còn nợ',
 			'debts.principal' => 'Tiền gốc',
 			'debts.actionDenied' => 'Hành động bị từ chối',
 			'debts.paymentCannotExceedRemaining' => 'Số tiền trả không được vượt quá số nợ còn lại.',
@@ -1653,11 +1663,11 @@ extension on TranslationsVi {
 			'icons.aliases.activity' => 'vận động, thể chất, sức khỏe',
 			'icons.aliases.tooth' => 'răng, nha khoa, khám răng',
 			'icons.aliases.shield_check' => 'bảo hiểm, an toàn, bảo vệ',
+			_ => null,
+		} ?? switch (path) {
 			'icons.aliases.shield_plus' => 'bảo hiểm y tế, sức khỏe',
 			'icons.aliases.barbell' => 'phòng gym, tập thể hình, rèn luyện',
 			'icons.aliases.student' => 'học sinh, sinh viên, trường học',
-			_ => null,
-		} ?? switch (path) {
 			'icons.aliases.graduation_cap' => 'tốt nghiệp, đại học, bằng cấp',
 			'icons.aliases.book' => 'sách, vở, giáo trình, đọc sách',
 			'icons.aliases.book_open' => 'học bài, đọc sách, nghiên cứu',
@@ -1770,6 +1780,7 @@ extension on TranslationsVi {
 			'recurring.scheduleHistorySubtitle' => 'Các giao dịch tạo từ lịch này sẽ hiện ở đây.',
 			'recurring.allocation' => 'Phân bổ',
 			'recurring.active' => 'Đang bật',
+			'recurring.paused' => 'Tạm dừng',
 			'recurring.eachTimeTheAppOpensOverdueRecurringTransactionsAre' => 'Mỗi lần mở ứng dụng, các giao dịch định kỳ quá hạn sẽ tự động được ghi vào sổ.',
 			'recurring.schedulesCount' => ({required Object count}) => '${count} lịch',
 			'recurring.pausedCount' => ({required Object count}) => '${count} đã tạm dừng',
