@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v1.3.0] - 2026-12-29
+
 ### Added
 - Upcoming payments: Recurring now lists what is due in the next 7 days. Tap one to record it, change the amount first, or skip it. Anything you leave alone is still recorded on its due date.
 - A reminder at 9 AM the day before a scheduled payment is due.
